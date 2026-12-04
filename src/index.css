@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Instrument Serif', Georgia, serif;
+
+    /* Light Mode — Luxury Minimalist Monochrome */
+    --color-background: #FAFAF9;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #F5F5F4;
+    --color-fg: #141414;
+    --color-fg-secondary: #292524;
+    --color-muted: #78716C;
+    --color-border: #E7E5E4;
+    --color-border-subtle: #F5F5F4;
+    --color-primary: #141414;
+    --color-primary-fg: #FFFFFF;
+    --color-primary-hover: #292524;
+    --shadow-lux: 0 2px 10px rgba(20, 20, 20, 0.03), 0 18px 40px -20px rgba(20, 20, 20, 0.08);
+
+    /* Limited Semantic Colors (Light) */
+    --color-income: #15803D;
+    --color-expense: #B91C1C;
+    --color-warning: #B45309;
+    --color-transfer: #525252;
+  }
+
+  .dark {
+    /* Dark Mode — Luxury Minimalist Monochrome */
+    --color-background: #101010;
+    --color-surface: #181818;
+    --color-surface-elevated: #222222;
+    --color-fg: #F5F5F5;
+    --color-fg-secondary: #D4D4D4;
+    --color-muted: #A3A3A3;
+    --color-border: #303030;
+    --color-border-subtle: #242424;
+    --color-primary: #F5F5F5;
+    --color-primary-fg: #141414;
+    --color-primary-hover: #E5E5E5;
+    --shadow-lux: 0 4px 16px rgba(0, 0, 0, 0.35), 0 20px 44px -18px rgba(0, 0, 0, 0.6);
+
+    /* Limited Semantic Colors (Dark) */
+    --color-income: #4ADE80;
+    --color-expense: #F87171;
+    --color-warning: #FBBF24;
+    --color-transfer: #A3A3A3;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-fg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Tabular numerals in primary Swiss sans-serif (Inter), NOT monospace */
+  .font-numeric,
+  .font-mono-numeric {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'cv05' 1;
+  }
+
+  /* Custom minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 108, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 113, 108, 0.6);
+  }
+}

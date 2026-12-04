@@ -1,0 +1,30 @@
+# AUTONOMOUS MULTI-AGENT WORKFLOW — ARTA V2 (`arta-finance-rebuild`)
+
+Project-level working instructions for all agents (`@feature-analyst`, `@web-designer`, `@front-dev`, `@back-dev`) continuing work on **Arta V2** in `C:\Users\ammar\.gemini\antigravity\scratch\arta-finance-rebuild`.
+
+## 1. Project Identity & Baseline
+- **Supabase Project:** `tcmngkjrgkmtvdnyydqc`
+- **Existing Production URL:** `https://pencatatan-keuangan-phi.vercel.app/`
+- **Vercel Project:** `catatankeunganammar/pencatatan-keuangan` (`prj_cDUcSLSYk7UcxRhm4zGdBzwIbGCE`)
+- **Design Direction:** Alternative C — Luxury Minimalist (`prototypes/alt-c-luxury-minimalist.html`)
+- **Shared Source of Truth:** `docs/TASK_BOARD.md`, `docs/HANDOFF.md`, `docs/VERCEL_PREVIEW_REPORT.md`
+
+## 2. Autonomous Execution & Handoff Protocol
+1. Do not stop after completing a single task or milestone; immediately hand off to the next responsible agent using the standard format (`HANDOFF TO`, `TASK COMPLETED`, `VERIFICATION`, `NEXT TASK`, `STATUS`).
+2. Receiving agents must continue immediately without waiting for additional user prompts.
+3. Keep `docs/TASK_BOARD.md` and `docs/HANDOFF.md` updated at each milestone.
+4. Only ask the user when human action is strictly required (OAuth, paid upgrades, destructive risks outside scope, or unresolvable blockers).
+
+## 3. Role Ownership
+- **@feature-analyst:** Orchestrator, acceptance criteria, dependency/bug triage, final acceptance & consolidated report.
+- **@web-designer:** UI/UX QA (Alternative C fidelity, desktop/tablet/mobile, Light/Dark, accessibility).
+- **@front-dev:** Frontend bug fixes, feature/responsive QA, console/network zero-error checks, `npm run build` & `vitest`.
+- **@back-dev:** Supabase integration, RLS & security, cloud persistence, Vercel env/preview/production deployment, rollback & post-deploy verification.
+
+## 4. Permanent Restrictions
+- Never delete user data, reset database, or weaken RLS policies.
+- Never expose credentials, tokens, database passwords, or `service_role` keys.
+- Never purchase paid upgrades or create new Vercel/Supabase projects without approval.
+- Never delete V1 rollback deployments (`dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY`).
+- Never modify global Hermes or 9Router configuration.
+- Never use Desktop Computer Use or PyAutoGUI; use Chrome DevTools / headed browser automation.

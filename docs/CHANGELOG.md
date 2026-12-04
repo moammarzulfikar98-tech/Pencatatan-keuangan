@@ -1,0 +1,102 @@
+# CHANGELOG — ARTA V2 (arta-finance-rebuild)
+
+## [v2.5.0] — 2026-12-04 (GitHub Portfolio Integration, CI & v2.5.0 Release)
+
+### Added & Verified
+- **GitHub Repository & Release (`T12.1`–`T12.8`):**
+  - Public repository **`https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan`** (branch `main`, terhubung ke Vercel `pencatatan-keuangan`), GitHub Release **`v2.5.0`**, deskripsi, homepage `https://pencatatan-keuangan-phi.vercel.app/`, dan 10 topics.
+  - **`README.md`:** Dokumentasi bahasa Inggris profesional dengan SVG banner (`docs/screenshots/banner.svg`), 10 screenshot demonstrasi sintetis (`docs/screenshots/*.png`), Mermaid architecture diagram, database setup transparency note, security, testing, dan roadmap.
+  - **Repository Hygiene & Security:** `.gitignore`, `.env.example` placeholder, sanitasi PII/credentials pada 11 file dokumentasi (`0` secret matches di `src/` & `docs/`).
+  - **GitHub Actions CI (`.github/workflows/ci.yml`):** Terverifikasi **completed success** (`29/29` Vitest PASS & `npm run build` PASS).
+
+---
+
+## [v2.5.0] — 2026-12-03 (Analytics Charts & Real-Time Savings Progress Preview)
+
+### Added & Improved
+- **Donut Chart Distribusi Pengeluaran (`AnalyticsPage.tsx`):** Palet 8 muted colors deterministik per kategori (`getCategoryColor()`), center label Total Pengeluaran, legend + persentase + nominal, `paddingAngle={3}`, serta `privacyMode`.
+- **Tren Arus Kas 6 Bulan (`AnalyticsPage.tsx`):** Mengganti `BarChart` menjadi Dual-Line Spline `AreaChart` (`#648C78` Pemasukan & `#CB8580` Pengeluaran dengan gradient area fill transparan), Y-axis mulai `0`, eksklusi transfer internal, dan 6 bulan berurutan.
+- **Real-Time Savings Progress Preview (`GoalsPage.tsx`, `src/lib/savingsProgress.ts`):** Preview segmented progress bar 3 bagian secara lokal & real-time pada modal Setor dan Tarik, format ribuan otomatis, badge `"Target tercapai!"`, validasi saldo & input, serta 6 unit tests baru (**29/29 Vitest PASS**).
+- **Production Deployment (`T11.6`):** Live di **`https://pencatatan-keuangan-phi.vercel.app/`** (`dpl_4J7xMAN4grZRN4Nx16Xmjz5qLchc`).
+
+---
+
+## [v2.4.0] — 2026-12-03 (Production Cutover to https://pencatatan-keuangan-phi.vercel.app/)
+
+### Deployed & Verified
+- **Production Deployment (`T10.3`):** `npx vercel deploy --prod --yes` (`dpl_DjEZ29GGUjLLpf3XakkB5Nft4LuS`) aktif di **`https://pencatatan-keuangan-phi.vercel.app/`** dengan Alternative C — Luxury Minimalist, `Cloud Sync (Supabase)`, dan `320px` mobile dock fix.
+- **Rollback Target Preserved:** Deployment V1 `dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY` tetap utuh di Vercel.
+
+---
+
+## [v2.3.1] — 2026-12-02 (Critical RLS Security Remediation)
+
+### Security
+- **Remediation Migration (`T8.8` — `version: 20261202170007`):** Menghapus seluruh policy permisif `{public}`/`{anon}` warisan V1 pada `public.transactions` dan `public.budgets`, mempertahankan strict owner-only policy `((select auth.uid()) = user_id)` untuk `authenticated`.
+- **Verification & Tests (`T8.9`–`T8.10`):** Menambahkan `src/services/rlsSecurity.test.ts` (**22/22 Vitest PASS**), memverifikasi live Anon/User-A/User-B isolation, memverifikasi kompatibilitas V1 & V2 di Chrome, dan merilis `docs/SECURITY_REMEDIATION_REPORT.md`.
+
+---
+
+## [v2.3.0] — 2026-11-29 (Supabase Production Migration & Cloud Sync)
+
+### Added & Migrated
+- **Production Database Migration (`T7.3`):** Menjalankan `supabase/migrations/20261128_create_accounts_table.sql` (`version: 20261129112758`) di Supabase production (`tcmngkjrgkmtvdnyydqc`), membuat tabel `public.accounts` (UUID PK, RLS `auth.uid() = user_id`) dan RPC `public.rename_user_account(UUID, TEXT)`.
+- **Dynamic Accounts Cloud Persistence (`T7.4`–`T7.5`):** Memperbarui `src/services/accountRepository.ts` agar menyimpan rekening custom langsung ke Supabase (`accountPersistenceMode = 'supabase'`), merekonsiliasi akun legacy secara idempoten, dan tidak lagi memaksakan daftar bank default kepada pengguna baru.
+- **Verification & Reporting (`T8.1`–`T8.4`):** Terverifikasi RLS cross-tenant, sinkronisasi lintas perangkat, `npm run build` PASS, `20/20` Vitest PASS, serta merilis `SUPABASE_MIGRATION_REPORT.md`.
+
+---
+
+## [v2.2.0] — 2026-11-29 (Alternative C — Luxury Minimalist Final Implementation)
+
+### Changed & Implemented
+- **Approved Visual Direction (`prototypes/alt-c-luxury-minimalist.html`):**
+  - Menerapkan desain **Alternative C — Luxury Minimalist** (*Wealthsimple / Private Wealth Editorial*) ke seluruh aplikasi utama `src/`.
+  - Tipografi `Instrument Serif` (editorial display & wordmark `Arta.`) + `Plus Jakarta Sans` (UI & tabular numbers `.font-numeric`).
+  - Token radius & elevasi: `rounded-lux` (`20px`), `rounded-wallet` (`14px`), `rounded-card` (`16px`), `rounded-control` (`10px`), dan `--shadow-lux`.
+- **AppShell & Dashboard (`T6.1`–`T6.2`):**
+  - Mengganti sidebar admin menjadi **Floating Pill Navigation Dock** (akses penuh 10 modul lewat `Ikhtisar`, `Mutasi`, `Portofolio`, dropdown `Perencanaan`, dropdown `Analitik`) + **Mobile Floating Pill Dock**.
+  - **Split Luxury Hero** dengan Net Worth editorial, 3-kolom metrik arus kas, **Recharts Dual-Line Spline Chart** 6 bulan (`buildSixMonthSeries()`, legend jelas, sumbu-Y mulai `0`), quick-entry chips di dekat `+ Catat / Transfer`, **Layered Wallet Stack**, dan **Arta Insight** akurat berbasis data aktual.
+- **T6.5 Visual Fidelity Fixes & Regression Tests:**
+  - **FIX 1:** Kartu rekening aktif pada Dark Mode memakai `bg-arta-elevated border border-arta-fg/20 border-l-2 border-l-arta-fg` (bebas glare `#F5F5F5`).
+  - **FIX 2:** `buildSixMonthSeries()` deterministik + `isAnimationActive={false}` + `pb-[calc(9rem+env(safe-area-inset-bottom))]` agar 6 bulan (`Jun 26`–`Nov 26`) dan clearance dock mobile `375px` sempurna.
+  - **FIX 3:** Komponen `SelectField` (`appearance-none` + custom SVG chevron) di seluruh form/modal dan `flex-wrap` untuk chip 1-Tap.
+  - Menambahkan `src/lib/chartSeries.test.ts` (total **19/19 Vitest PASS**).
+- **Launcher & Documentation (`T6.6`):**
+  - Memperbarui `START_ARTA.bat` dengan pengecekan port otomatis (`5173`/`5174`/`5175`), dan merilis `FINAL_PROJECT_REPORT.md`.
+
+---
+
+## [v2.1.0] — 2026-11-29 (Swiss Monochrome Major UI/UX Redesign)
+
+### Changed & Redesigned
+- **Swiss Monochrome Design System (`docs/DESIGN_SYSTEM.md`, `index.html`, `tailwind.config.js`, `src/index.css`):**
+  - Menghapus total identitas warna sky/blue/slate/navy, gradient dekoratif, backdrop blur, `JetBrains Mono`, dan `rounded-2xl`/`rounded-3xl` berlebihan.
+  - Menerapkan palet **Swiss Monochrome**: Light Mode (`#FAFAF9` / `#FFFFFF` / `#141414`) & Dark Mode (`#101010` / `#181818` / `#F5F5F5`) dengan warna semantik terbatas (Income, Expense, Warning) dan custom account colors.
+  - Mengganti tipografi menjadi single sans-serif family **`Inter`** dengan tabular lining figures (`font-numeric`), serta menghapus `user-scalable=no` untuk aksesibilitas zoom.
+- **Editorial Broadsheet Grid & Refactor 19 Komponen/Halaman (`T5.3`–`T5.5`):**
+  - Merombak `AppShell.tsx`, `AuthPage.tsx`, `DashboardPage.tsx` (Alternatif A: Net Worth masif, hairline `divide-x`/`divide-y`, unboxed ledger, unboxed `Arta Insight`), seluruh modal, serta 9 halaman lainnya (`AccountsPage`, `TransactionsPage`, `BudgetsPage`, `GoalsPage`, `RemindersPage`, `GiftsPage`, `AnalyticsPage`, `ArchivePage`, `SettingsPage`).
+- **Backend Hardening (`T5.2`):**
+  - Menambahkan `accountPersistenceMode` (`'supabase' | 'local_fallback'`), cascade rename (`transactions.account` & `goals.account`), delete protection guard, atomic transfer validation, rapid double-submit protection (`assertNotDuplicate`), serta compensation rollback untuk Goals & Reminders.
+  - Menambahkan RPC `public.rename_user_account(UUID, TEXT)` pada draf migrasi `supabase/migrations/20261128_create_accounts_table.sql`.
+- **Developer Experience:**
+  - Menambahkan `START_ARTA.bat` untuk peluncuran instan di Windows.
+
+---
+
+## [v2.0.0] — 2026-11-28 (Total Rebuild)
+
+### Added
+- **Arsitektur Modern:** Membangun ulang aplikasi dengan React 19, TypeScript (strict), Vite 8, Tailwind CSS v3, Lucide Icons, Recharts, dan Zod.
+- **Design System Premium Minimalist Fintech (`docs/DESIGN_SYSTEM.md`):**
+  - Dual Mode: *Swiss Clean Studio* (Light Mode) dan *Obsidian Vault Fintech* (Dark Mode).
+  - Tipografi monospaced tabular (`JetBrains Mono`) untuk presisi kolom angka Rupiah.
+  - Navigasi adaptif: Collapsible Desktop Sidebar (`260px`/`72px`) + Ergonomic Mobile Bottom Navigation Bar + Slide-up Sheet.
+- **Dynamic Accounts & Wallets (`accountRepository.ts`, `AccountsPage.tsx`):**
+  - Manajemen rekening kustom per pengguna (Bank, Tunai, E-Wallet, Tabungan, Investasi, Deposito, Kartu Kredit/Kewajiban, atau jenis custom).
+  - Kustomisasi institusi manual + autocomplete, icon picker, color swatches, saldo awal, penyesuaian saldo, arsip/restore tanpa menghapus riwayat transaksi.
+  - Fallback kompatibilitas penuh terhadap akun legacy V1 yang tersimpan sebagai string di `transactions.account`.
+- **Ledger & Business Logic Engine (`ledgerEngine.ts`):**
+  - Kalkulasi saldo per rekening, total likuiditas, kewajiban, dan Net Worth (`Aset - Kewajiban`).
+  - Eksklusi transaksi `Transfer` dari laporan pemasukan/pengeluaran untuk mencegah double-counting.
+- **Fitur Lengkap:** Dashboard, Catat Instan 1-Tap, Transactions CRUD & Filter, Budget Monitor, Financial Goals (Setor/Tarik), Gift Planner, Payment Reminders & Cicilan, Recharts Analytics, Archive Bulanan, Arta Insight, Settings (Export CSV, Backup JSON, Privacy Mode).
+- **Dokumentasi & Pengujian:** 18 dokumen arsitektur/audit/QA lengkap di `docs/` + 15 unit/schema/repository tests di Vitest (`100% PASS`) + E2E Browser Automation (`100% PASS`).

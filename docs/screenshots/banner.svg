@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Arta. Personal Wealth &amp; Cash Flow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141414" />
+      <stop offset="60%" stop-color="#181818" />
+      <stop offset="100%" stop-color="#101010" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#648C78" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#F5F5F5" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect width="1200" height="320" rx="20" fill="url(#bgGrad)" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="19.5" fill="none" stroke="#303030" />
+
+  <!-- Subtle Architectural Grid & Concentric Accents -->
+  <circle cx="1040" cy="160" r="210" fill="none" stroke="#242424" stroke-width="1" />
+  <circle cx="1040" cy="160" r="140" fill="none" stroke="#292524" stroke-width="1" />
+  <circle cx="1040" cy="160" r="70" fill="none" stroke="#303030" stroke-width="1" />
+
+  <!-- Subtle Spline Accent -->
+  <path d="M 740 245 C 810 245, 850 185, 920 190 C 985 195, 1020 110, 1110 95" fill="none" stroke="url(#lineGrad)" stroke-width="2" stroke-linecap="round" />
+  <circle cx="1110" cy="95" r="4" fill="#648C78" />
+
+  <!-- Monogram Mark -->
+  <rect x="72" y="76" width="44" height="44" rx="22" fill="#181818" stroke="#303030" />
+  <path d="M94 87 L84 108 H88.5 L94 96 L99.5 108 H104 L94 87 Z" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M89.5 102 H98.5" stroke="#F5F5F5" stroke-width="1.6" stroke-linecap="round" />
+
+  <!-- Editorial Wordmark & Tagline -->
+  <text x="132" y="109" fill="#F5F5F5" font-family="Georgia, 'Times New Roman', serif" font-size="38" letter-spacing="-0.5">Arta.</text>
+
+  <text x="72" y="182" fill="#F5F5F5" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="600" letter-spacing="-0.8">Personal Wealth &amp; Cash Flow</text>
+  <text x="72" y="218" fill="#A3A3A3" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="400">Luxury Minimalist Personal Finance · Dynamic Wallets · Analytics · Supabase RLS</text>
+
+  <!-- Bottom Minimal Metadata Pill -->
+  <rect x="72" y="246" width="168" height="28" rx="14" fill="#222222" stroke="#303030" />
+  <circle cx="88" cy="260" r="3.5" fill="#648C78" />
+  <text x="100" y="264.5" fill="#D4D4D4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="600">Release v2.5.0 · Live</text>
+</svg>

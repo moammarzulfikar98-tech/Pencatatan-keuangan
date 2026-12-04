@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+docs/qa_shots
+docs/qa_shots_alt_c
+docs/qa_shots_alt_c_v2
+docs/qa_shots_nav
+prototypes

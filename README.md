@@ -1,69 +1,288 @@
-# Catatan Keuangan — Editorial Mobile Neo-Banking
+<p align="center">
+  <img src="docs/screenshots/banner.svg" alt="Arta — Personal Wealth & Cash Flow" width="100%" />
+</p>
 
-Aplikasi pencatatan keuangan pribadi modern berbasis web dengan konsep desain **Editorial Mobile Neo-Banking**, terintegrasi penuh secara real-time dengan Supabase (PostgreSQL Database & Authentication), Chart.js, Tailwind CSS, Lucide Icons, serta font editorial Plus Jakarta Sans dan JetBrains Mono.
+<p align="center">
+  <strong>Personal Wealth &amp; Cash Flow</strong> — A Luxury Minimalist personal finance web application with dynamic accounts, real-time savings progress previews, interactive analytics, and Supabase cloud synchronization.
+</p>
 
----
-
-## 🎨 Konsep Desain: Editorial Mobile Neo-Banking
-
-Aplikasi ini menggunakan sistem desain *Editorial Mobile Neo-Banking* yang terinspirasi dari aplikasi neo-banking modern dan publikasi finansial premium:
-
-- **Palet Warna Utama:**
-  - **Bordeaux (`#6B1D2F` / `#8E2940` / `#F5E8EB`):** Aksen editorial elegan dan identitas brand.
-  - **Linen (`#F7F3EC` / `#FFFDF9` / `#E4DDD0`):** Latar belakang dan kartu Light Mode bernuansa hangat dan tenang.
-  - **Obsidian (`#0F0D0C` / `#191614` / `#312B27`):** Latar belakang dan kartu Dark Mode dengan kontras tinggi yang nyaman di mata.
-  - **Jade Green (`#15803D` / `#DCFCE7`):** Pemasukan, saldo surplus, dan progres tabungan.
-  - **Crimson Red (`#B91C1C` / `#FEE2E2`):** Pengeluaran dan tagihan jatuh tempo mendesak.
-  - **Amberwarm (`#D97706` / `#FEF3C7`):** Indikator peringatan dan countdown H-x tagihan.
-
-- **Tipografi Finansial:**
-  - **Plus Jakarta Sans:** Teks antarmuka, judul, dan navigasi.
-  - **JetBrains Mono (`.font-money`):** Format nominal angka dan data tabular monospaced untuk keterbacaan finansial optimal.
-
-- **Finishing Kartu Bank Dinamis:**
-  - Kartu Total Saldo (`.card-all`), BCA (`.card-bca`), SeaBank (`.card-seabank`), Bibit (`.card-bibit`), E-Wallet (`.card-ewallet`), dan Dompet Tunai (`.card-tunai`).
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v2.5.0-141414?style=flat-square" alt="Version v2.5.0" />
+  <img src="https://img.shields.io/badge/Tests-29%2F29%20PASS-648C78?style=flat-square" alt="Tests 29/29 PASS" />
+  <img src="https://img.shields.io/badge/Build-Vite%208%20PASS-141414?style=flat-square" alt="Build PASS" />
+  <img src="https://img.shields.io/badge/React-19-292524?style=flat-square" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7-292524?style=flat-square" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-648C78?style=flat-square" alt="Supabase RLS" />
+  <a href="https://pencatatan-keuangan-phi.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-141414?style=flat-square" alt="Live Demo" /></a>
+</p>
 
 ---
 
-## 🚀 Fitur Utama
+## Table of Contents
 
-1. **Autentikasi Aman:** Login dan Registrasi real-time menggunakan Supabase Auth dengan penanganan sesi otomatis.
-2. **Interactive Swipeable Wallet Cards Carousel:**
-   - Navigasi geser (drag & swipe) kartu perbankan dengan indikator *dots*.
-   - Saldo live real-time dari 5 akun terdaftar.
-   - Tombol instan "+ Catat" dan "Transfer" langsung di setiap kartu.
-3. **Arta Safe-to-Spend Daily Calculator:**
-   - Kalkulasi otomatis batas aman belanja per hari berdasarkan sisa budget dan sisa hari pada bulan berjalan.
-4. **Fast-Tap Quick Templates (1-Tap):**
-   - Pencatatan transaksi rutin instan (Kopi Susu, Makan Siang, Bensin, Parkir) langsung tersimpan ke database.
-5. **Thumb-Zone Bottom Navigation Dock & Center Speed Dial:**
-   - Dock 5 menu ergonomis: Beranda, Riwayat, Tombol Tambah (+), Analitik, dan Dompet.
-   - Speed dial menu dengan animasi rotasi untuk pencatatan cepat Pengeluaran, Pemasukan, Transfer, dan Setor Goals.
-6. **Riwayat Transaksi Multi-Filter:**
-   - Pencarian real-time dan multi-filter (Jenis, Urutan, Akun, Kategori).
-   - Pengelompokan visual berdasarkan tanggal relatif (*Hari Ini*, *Kemarin*, dan tanggal lengkap).
-7. **Laporan & Analitik Interaktif:**
-   - Segmented control Analisis Pengeluaran vs Analisis Pemasukan.
-   - Bar chart mingguan (Minggu 1 s/d 4) interaktif.
-   - Donut Chart per kategori berbasis Chart.js dengan label total di tengah donat dan breakdown persentase.
-8. **Budgeting Bulanan:** Batas anggaran per kategori dengan indikator visual dan peringatan over-budget.
-9. **Goals Tabungan:** Target tabungan impian dengan pelacak progres dan tombol setoran instan.
-10. **Gift Tracker:** Perencanaan kado dan hadiah momen spesial beserta countdown hari.
-11. **Reminder Tagihan & Cicilan:** Pelacak jatuh tempo dengan countdown status (*H-x*, *Hari Ini*, *Terlambat*), serta pemrosesan otomatis recurring monthly bills.
-12. **Arsip Bulanan:** Pengelompokan riwayat per bulan dengan akordeon interaktif dan rekap arus kas.
-13. **Mode Privasi & Dark Mode:**
-    - Tombol sembunyikan saldo (*Privacy Eye*) mengubah nominal menjadi `Rp •••••••`.
-    - Dark mode Obsidian dengan persistensi di `localStorage`.
-14. **Desain Responsif:** Tampilan mobile-first yang adaptif untuk Mobile, Tablet, dan Desktop.
+- [About the Project](#about-the-project)
+- [Key Features](#key-features)
+- [Application Screenshots](#application-screenshots)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Environment Variables](#environment-variables)
+- [Database Setup](#database-setup)
+- [Security](#security)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Roadmap](#roadmap)
+- [Author & Credits](#author--credits)
+- [License](#license)
 
 ---
 
-## 🛠 Tech Stack
+## About the Project
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+), Tailwind CSS (CDN), Lucide Icons
-- **Backend / Database:** Supabase (PostgreSQL & Realtime Auth)
-- **Visualisasi Data:** Chart.js
-- **Typography:** Plus Jakarta Sans & JetBrains Mono
+**Arta** is a personal finance management web application built from the ground up with a **Luxury Minimalist** monochrome editorial aesthetic (`Instrument Serif` + `Plus Jakarta Sans` with tabular numerals). Designed to feel like a modern private-wealth product rather than a generic admin template, Arta centralizes multi-account balance tracking, cash-flow analytics, budgeting, savings goals, bill reminders, and gift planning in one responsive workspace backed by Supabase.
 
 ---
-© Moammar Zulfikar • Catatan Keuangan — Editorial Mobile Neo-Banking
+
+## Key Features
+
+- **Personal Finance Dashboard:** Split Luxury Hero displaying Net Worth (`Assets - Liabilities`), monthly cash-flow summary, contextual Arta Insight, quick-entry chips, and recent activity.
+- **Income & Expense Tracking:** Full CRUD transaction ledger grouped by date with search, account/type filtering, sorting, and duplicate-submit protection.
+- **Custom Bank Accounts & Digital Wallets:** User-specific dynamic accounts (Bank, Cash, E-Wallet, Savings, Investment, Deposit, Credit Card/Liability, or custom types) with custom icons, color accents, balance adjustments, and safe archive/restore.
+- **Internal Account Transfers:** Atomic account-to-account transfers that update both balances while excluding internal transfers from income/expense totals.
+- **Monthly Budget Management:** Category-based monthly limits with real-time spending calculation and `Safe`, `Warning (≥80%)`, and `Over Budget (≥100%)` indicators.
+- **Savings Goals:** Target tracking with contribution and withdrawal workflows linked to source/destination accounts without double counting.
+- **Real-Time Savings Progress Preview:** Instant, client-side segmented progress bar (`existing + delta + remaining`) inside Deposit and Withdrawal modals with automatic thousand-separator formatting, percentage-point delta, `"Target tercapai!"` state, and balance validation.
+- **Bills & Payment Reminders:** Recurring and installment bill tracking with due-date status and integrated payment recording.
+- **Gift Planner:** Event-based gift budgeting with day countdowns and purchase status tracking.
+- **Financial Analytics:** Interactive Recharts visualizations with `privacyMode` support.
+- **Expense Category Distribution:** Donut chart with a deterministic 8-color muted palette supporting custom categories, center total expense readout, proportional slice spacing, and interactive tooltips.
+- **Six-Month Cash Flow Visualization:** Smooth Dual-Line Spline Area Chart (`#648C78` income, `#CB8580` expense) with transparent gradient fills, zero-based Y-axis, and complete 6-month calendar continuity.
+- **Cloud Persistence & Cross-Device Synchronization:** Powered by Supabase PostgreSQL with transparent `accountPersistenceMode` status and `local_fallback` resilience when offline/unmigrated.
+- **Authentication & Row-Level Security:** Email/password authentication with protected routes and strict `auth.uid() = user_id` database isolation.
+- **Light & Dark Mode:** Intentional monochrome surfaces (`#FAFAF9` / `#FFFFFF` in Light Mode; `#101010` / `#181818` in Dark Mode).
+- **Balance Privacy Mode:** One-tap masking (`Rp ••••••`) across dashboards, charts, account cards, and savings progress previews.
+- **Responsive Design:** Adaptive Floating Pill Navigation Dock on desktop and mobile, verified from `320px` to `1440px+` viewports.
+
+---
+
+## Application Screenshots
+
+> All screenshots below use synthetic demonstration data. No personal financial records or credentials are exposed.
+
+### Light Mode vs. Dark Mode
+
+| Desktop — Light Mode | Desktop — Dark Mode |
+|---|---|
+| ![Dashboard Light Mode](docs/screenshots/dashboard-light.png) | ![Dashboard Dark Mode](docs/screenshots/dashboard-dark.png) |
+
+### Mobile Experience & Core Modules
+
+| Mobile Dashboard (`375px`) | Accounts & Wallets |
+|---|---|
+| ![Mobile Dashboard](docs/screenshots/mobile-dashboard.png) | ![Accounts and Wallets](docs/screenshots/accounts.png) |
+
+| Transactions Ledger | Budget Management |
+|---|---|
+| ![Transactions](docs/screenshots/transactions.png) | ![Budgets](docs/screenshots/budgets.png) |
+
+### Savings Goals & Real-Time Progress Preview
+
+| Savings Goals | Real-Time Deposit Progress Preview |
+|---|---|
+| ![Savings Goals](docs/screenshots/goals.png) | ![Savings Progress Preview](docs/screenshots/savings-progress-preview.png) |
+
+### Financial Analytics
+
+| 6-Month Cash Flow (Dual-Line Spline Area) | Expense Category Distribution (Muted Donut) |
+|---|---|
+| ![Cash Flow Area Chart](docs/screenshots/analytics-cashflow.png) | ![Expense Donut Chart](docs/screenshots/analytics-donut.png) |
+
+---
+
+## Technology Stack
+
+Verified against `package.json`:
+
+| Layer | Technology |
+|---|---|
+| **UI Framework** | React 19 (`react`, `react-dom`) |
+| **Language** | TypeScript (`~7.0.2`, strict mode) |
+| **Build Tool** | Vite 8 (`vite`, `@vitejs/plugin-react`) |
+| **Styling** | Tailwind CSS 3 (`tailwindcss`, `autoprefixer`, `postcss`, `clsx`, `tailwind-merge`) |
+| **Icons & Charts** | Lucide React (`lucide-react`), Recharts 3 (`recharts`) |
+| **Validation** | Zod 4 (`zod`) |
+| **Backend & Database** | Supabase (`@supabase/supabase-js` v2, PostgreSQL, Supabase Auth, RLS) |
+| **Testing** | Vitest 5 (`vitest`) |
+| **Hosting** | Vercel (Static SPA + `vercel.json` rewrites) |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U["User (Desktop / Mobile Browser)"] --> FE["React 19 + TypeScript Frontend<br/>(AppShell, Pages, Modals, Privacy Mode)"]
+    FE --> AUTH["Auth Layer<br/>(authService.ts &amp; Protected Routes)"]
+    FE --> SVC["Application Services<br/>(Repositories &amp; Zod Validation)"]
+    SVC --> LEDGER["Financial Ledger Engine<br/>(Net Worth, Balances, Charts, Savings Progress)"]
+    AUTH --> SB["Supabase API<br/>(@supabase/supabase-js)"]
+    SVC --> SB
+    SB --> DB[("PostgreSQL Database<br/>accounts, transactions, budgets,<br/>goals, gift_tracker, payment_reminders")]
+    DB --> RLS["Row-Level Security (RLS)<br/>auth.uid() = user_id &amp; RPC"]
+```
+
+---
+
+## Project Structure
+
+```text
+arta-finance-rebuild/
+├── .github/workflows/       # CI pipeline (build & automated tests)
+├── docs/
+│   ├── screenshots/         # Portfolio banner & synthetic demo screenshots
+│   ├── ARCHITECTURE.md      # System architecture & data flow
+│   ├── DESIGN_SYSTEM.md     # Alternative C Luxury Minimalist tokens & specs
+│   └── ...                  # Audit, schema, migration, security & QA reports
+├── src/
+│   ├── components/
+│   │   ├── layout/          # AppShell (Floating Pill Dock desktop & mobile)
+│   │   ├── modals/          # AccountFormModal, BalanceAdjustmentModal, QuickTransactionModal
+│   │   └── ui/              # Modal, SelectField, AccountBadge, EmptyState, MoneyText
+│   ├── hooks/               # useArtaData, useAuth, useTheme, useToast
+│   ├── lib/                 # utils, savingsProgress, chartSeries & unit tests
+│   ├── pages/               # Auth, Dashboard, Transactions, Accounts, Budgets, Goals,
+│   │                        # Reminders, Gifts, Analytics, Archive, Settings
+│   ├── services/            # Supabase client, repositories, ledgerEngine & tests
+│   ├── types/               # Database types & Zod schemas + tests
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── supabase/migrations/     # Incremental SQL migrations (accounts & RLS remediation)
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── tailwind.config.js
+├── tsconfig.json
+├── vercel.json
+└── vite.config.ts
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** 20+ (LTS recommended) and **npm**
+- A **Supabase** project (URL + anon/publishable key)
+
+### Installation & Local Development
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan.git
+cd Pencatatan-keuangan
+
+# 2. Install dependencies
+npm install
+
+# 3. Configure environment variables
+cp .env.example .env.local
+# Edit .env.local with your Supabase credentials
+
+# 4. Start the development server
+npm run dev
+
+# 5. Run automated tests
+npm test
+
+# 6. Build for production
+npm run build
+```
+
+> On Windows, `START_ARTA.bat` is also included for one-click local launch with automatic Node/npm and port checks.
+
+---
+
+## Environment Variables
+
+Create `.env.local` from `.env.example` (never commit `.env` or `.env.local`):
+
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+---
+
+## Database Setup
+
+Arta integrates with Supabase PostgreSQL across six user-facing tables (`accounts`, `transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`).
+
+### Migration Transparency Note
+
+The `supabase/migrations/` directory contains the incremental migrations introduced during the V2 rebuild:
+
+1. `20261128_create_accounts_table.sql` — Creates `public.accounts`, owner-only RLS policies, `UNIQUE(user_id, name)`, and the atomic `public.rename_user_account(UUID, TEXT)` (`SECURITY INVOKER`) RPC.
+2. `20261202_security_rls_remediation.sql` — Removes legacy permissive `{public}`/`{anon}` policies on `public.transactions` and `public.budgets`, enforcing `((select auth.uid()) = user_id)` for `authenticated` users.
+
+> **Important Limitation:** The five baseline V1 tables (`transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`) were provisioned prior to this repository. Setting up a brand-new empty Supabase project requires creating those baseline tables first (schema reference is documented in `docs/DATABASE_SCHEMA.md`) before applying the two incremental migrations above.
+
+---
+
+## Security
+
+- **Row-Level Security (RLS):** Enabled across all application tables; anonymous (`anon`) queries return `0` rows and authenticated users can only access rows matching `auth.uid() = user_id`.
+- **Input Validation:** Client-side form payloads are validated via Zod schemas (`src/types/schemas.ts`) rejecting `NaN`, non-positive amounts, and self-transfers.
+- **No Frontend Secrets:** Only `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are exposed to the client bundle; `service_role` keys are never included.
+- **Balance Privacy Mode:** Users can mask all monetary figures (`Rp ••••••`) across the dashboard, charts, and modals.
+- **Supabase Free Plan Limitations:** Leaked Password Protection (HaveIBeenPwned) and automated Daily Backups / Point-in-Time Recovery (PITR) require a Supabase Pro Plan or higher and are not enabled on the current Free tier.
+
+---
+
+## Testing
+
+Automated unit and integration tests are powered by **Vitest** (`npx vitest run`):
+
+- **Current Status:** **29 / 29 tests PASS** across **6 test files**:
+  - `src/services/ledgerEngine.test.ts` — Account balances, Net Worth (`Assets - Liabilities`), transfer exclusion, and budget status evaluation.
+  - `src/services/accountRepository.test.ts` — Custom account creation, user isolation, archive/restore lifecycle.
+  - `src/types/schemas.test.ts` — Zod validation for accounts, transactions, transfers, budgets, goals, gifts, and reminders.
+  - `src/lib/chartSeries.test.ts` — 6-month continuous series aggregation and internal transfer exclusion.
+  - `src/lib/savingsProgress.test.ts` — Real-time deposit/withdrawal progress calculations, `>=100%` achievement, zero-target safety, and validation rules.
+  - `src/services/rlsSecurity.test.ts` — RLS remediation policy contract verification.
+
+---
+
+## Deployment
+
+Arta is deployed on **Vercel** as a Vite single-page application (`vercel.json` handles SPA client-side route rewrites):
+
+- **Production URL:** [https://pencatatan-keuangan-phi.vercel.app/](https://pencatatan-keuangan-phi.vercel.app/)
+- Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Environment Variables (`Preview` and `Production`) before deploying.
+
+---
+
+## Roadmap
+
+Planned future enhancements (not yet implemented):
+
+- Multi-currency conversion and FX rate display.
+- Recurring transaction auto-scheduling templates.
+- Full-schema bootstrap SQL migration script for single-command fresh Supabase provisioning.
+- Progressive Web App (PWA) offline caching and install prompt.
+
+---
+
+## Author & Credits
+
+- **Repository Owner:** `moammarzulfikar98-tech`
+- **Development Approach:** Built using an AI-assisted multi-agent workflow (architecture, UI/UX design system, frontend implementation, backend/RLS hardening, and automated verification) under owner supervision and approval.
+
+---
+
+## License
+
+This repository does **not** currently include a public open-source `LICENSE` file (all rights reserved by the owner; `package.json` carries npm's default `ISC` metadata).

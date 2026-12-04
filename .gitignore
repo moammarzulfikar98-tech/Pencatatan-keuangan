@@ -1,0 +1,28 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Tooling, OS & logs
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.pid
+
+# Database backups & dumps
+*backup*.json
+*.dump
+*.sql.bak
+
+# Internal QA screenshots (personal/staging) & prototype scratch files
+docs/qa_shots/
+docs/qa_shots_*/
+docs/prototype_swiss_alternatives.html
+prototypes/
