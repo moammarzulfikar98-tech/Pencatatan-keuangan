@@ -30,7 +30,7 @@ export const reminderRepository = {
         {
           user_id: userId,
           title: input.title,
-          total_amount: input.total_amount ?? null,
+          total_amount: input.total_amount ?? Number(input.monthly_amount),
           monthly_amount: Number(input.monthly_amount),
           tenor_bulan: input.tenor_bulan ?? 0,
           due_date: input.due_date,

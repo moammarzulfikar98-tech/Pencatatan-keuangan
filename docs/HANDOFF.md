@@ -421,3 +421,15 @@
 - **Repository (`PUBLIC`):** `https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan` (branch `main`, Release `v2.5.0`: `https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan/releases/tag/v2.5.0`). *(Repo sementara `arta-finance` tidak digunakan lagi).*
 - **README & Assets (`T12.7`):** Seluruh 11 aset di `docs/screenshots/` (`banner.svg` + 10 demo PNGs), 7 badges, dan Mermaid diagram terverifikasi valid via `gh api` Markdown renderer.
 - **CI & Production:** GitHub Actions CI (`47257170454` & `47256939090`) **completed success**; `npx vitest run` **29/29 PASS**; `npm run build` **PASS**; `https://pencatatan-keuangan-phi.vercel.app/` aktif (`HTTP 200 OK`).
+
+## [Phase 13 - T13.5 & T13.6 Backend/RLS Verification, QA Cleanup & Git Push] — @back-dev
+**Tanggal:** 2026-12-04  
+**Status:** Selesai (`T13.5 [x]`, `T13.6 [x]`, `TC-20 [PASS]`) — Ready for `@feature-analyst` (`T13.7` Consolidated Phase 13 Final Audit Report).
+
+### Hasil Eksekusi & Verifikasi:
+- **RLS & Isolation (`TC-20`):** `anon` SELECT mengembalikan `0` baris pada seluruh 7 tabel (`accounts`, `transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`, `bot_users`); cross-user query dari akun QA ke akun pemilik mengembalikan `0` baris.
+- **Isolated QA Cleanup (`T13.6`):** Seluruh data akun QA (`39ebd4ff-9c8e-4760-8a0b-9743fbb2f297`) dibersihkan (`accounts: 0, transactions: 0, budgets: 0, goals: 0, gift_tracker: 0, payment_reminders: 0`). Akun pribadi pemilik 100% utuh.
+- **Bug Fixes & Regression (`T13.5`):** `BUG-P13-01..04` ter-deploy di production `dpl_Ej2E5zWhZNUbxUpChbXLTNqVcaqu` (`https://pencatatan-keuangan-phi.vercel.app/`), `npx vitest run` **30/30 PASS**, `npm run build` **PASS**, dan di-push ke `moammarzulfikar98-tech/Pencatatan-keuangan` (`main`).
+
+### Handoff Selanjutnya (`T13.7`):
+- **`@feature-analyst`:** Rilis **Consolidated Phase 13 Final Audit Report**.

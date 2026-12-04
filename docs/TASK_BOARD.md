@@ -96,3 +96,12 @@
 - [x] **T12.6** Git Commit, Push & Release `v2.5.0` (`moammarzulfikar98-tech/Pencatatan-keuangan` PUBLIC, commit di atas `c416691` tanpa force push, tag & release `v2.5.0`, 10 topics, description, production URL) — *@back-dev*
 - [x] **T12.7** GitHub & Production Verification (CI `47256939090` & `47257170454` PASS, `gh api` markdown/Mermaid/screenshots verified *@web-designer*, Vercel production HTTP 200 unaffected) — *@back-dev* & *@web-designer*
 - [x] **T12.8** Consolidated Phase 12 Final Report — *@feature-analyst*
+
+## PHASE 13 — Full End-to-End Functional Audit (Live Production)
+- [x] **T13.1** Visual Baseline `AuthPage` (7 viewports & Light/Dark Mode, zero DB mutation) — *@web-designer*
+- [x] **T13.2** Feature Inventory, `FEATURE_TEST_MATRIX.md`, `FULL_FUNCTIONAL_AUDIT.md`, `BUG_REPORT.md`, `FINANCIAL_RECONCILIATION.md`, & `.gitignore` (`docs/qa_full_audit/`) — *@feature-analyst*
+- [x] **T13.3** Headed Chrome E2E Functional Testing (`TC-01` s/d `TC-18` pada akun QA terisolasi di `https://pencatatan-keuangan-phi.vercel.app/` + retest `BUG-P13-01..04`) — *@front-dev*
+- [x] **T13.4** Visual & Interactive Responsive QA (`TC-19` pada 7 viewports `1440px`–`320px`, Light/Dark Mode, Privacy Mode visual check) — *@web-designer*
+- [x] **T13.5** Backend Ledger, Security/RLS Verification & Bug Fix Cycle (`BUG-P13-01..04` fixed, `30/30` Vitest PASS, deployed `dpl_Ej2E5zWhZNUbxUpChbXLTNqVcaqu`, retested PASS, pushed to `moammarzulfikar98-tech/Pencatatan-keuangan`) — *@back-dev* & *@front-dev*
+- [x] **T13.6** Isolated QA Data Cleanup & Final Database Integrity Check (`anon=0`, `cross-user=0`, QA account `0` rows after cleanup, owner account 100% intact) — *@back-dev*
+- [ ] **T13.7** Consolidated Phase 13 Final Audit Report — *@feature-analyst*

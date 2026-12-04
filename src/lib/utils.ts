@@ -85,6 +85,7 @@ export function buildSixMonthSeries(
     transaction_date?: string | null;
     type?: string;
     category?: string | null;
+    description?: string | null;
     amount?: number | string | null;
   }>
 ): MonthlyCashflowPoint[] {
@@ -97,8 +98,15 @@ export function buildSixMonthSeries(
     const period = (tx.transaction_date || '').slice(0, 7);
     if (!/^\d{4}-\d{2}$/.test(period)) continue;
     if (period > latestPeriod) latestPeriod = period;
-    // Exclude internal transfers from income/expense cashflow
-    if (tx.category === 'Transfer') continue;
+    // Exclude internal transfers and savings goal movements from income/expense cashflow
+    if (
+      tx.category === 'Transfer' ||
+      (tx.category === 'Tabungan' &&
+        (tx.description?.startsWith('Setor Goal:') ||
+          tx.description?.startsWith('Cairkan Goal:')))
+    ) {
+      continue;
+    }
     if (!map[period]) map[period] = { income: 0, expense: 0 };
     const amt = Math.abs(Number(tx.amount) || 0);
     if (tx.type === 'income') map[period].income += amt;

@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react';
+import { useState, useEffect, useMemo, type FormEvent } from 'react';
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -54,7 +54,10 @@ export function QuickTransactionModal({
   const { accounts, createTransaction, createTransfer } = useArtaData();
   const { toast } = useToast();
 
-  const activeAccounts = accounts.filter((a) => !a.is_archived);
+  const activeAccounts = useMemo(
+    () => accounts.filter((a) => !a.is_archived),
+    [accounts]
+  );
   const [tab, setTab] = useState<'expense' | 'income' | 'transfer'>(defaultTab);
   const [amount, setAmount] = useState('');
   const [accountName, setAccountName] = useState('');
@@ -67,6 +70,11 @@ export function QuickTransactionModal({
   useEffect(() => {
     if (open) {
       setTab(defaultTab);
+    }
+  }, [open, defaultTab]);
+
+  useEffect(() => {
+    if (open) {
       if (activeAccounts.length > 0 && !accountName) {
         setAccountName(activeAccounts[0].name);
       }
@@ -74,7 +82,7 @@ export function QuickTransactionModal({
         setToAccountName(activeAccounts[1].name);
       }
     }
-  }, [open, defaultTab, activeAccounts, accountName, toAccountName]);
+  }, [open, activeAccounts, accountName, toAccountName]);
 
   useEffect(() => {
     if (tab === 'expense') setCategory(EXPENSE_CATEGORIES[0]);

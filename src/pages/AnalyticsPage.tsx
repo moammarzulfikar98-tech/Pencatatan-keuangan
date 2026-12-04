@@ -29,11 +29,12 @@ export function AnalyticsPage({ privacyMode }: { privacyMode: boolean }) {
   // 6 consecutive calendar months, excluding internal transfers
   const monthlyData = useMemo(() => buildSixMonthSeries(transactions), [transactions]);
 
-  // Aggregate category spending (excluding internal transfers) with deterministic muted colors
+  // Aggregate category spending (excluding internal transfers & goal deposits) with deterministic muted colors
   const categoryData = useMemo(() => {
     const map: Record<string, number> = {};
     for (const tx of transactions) {
       if (tx.type !== 'expense' || tx.category === 'Transfer') continue;
+      if (tx.category === 'Tabungan' && tx.description?.startsWith('Setor Goal:')) continue;
       const cat = (tx.category || 'Lainnya').trim() || 'Lainnya';
       map[cat] = (map[cat] || 0) + (Number(tx.amount) || 0);
     }
@@ -143,7 +144,7 @@ export function AnalyticsPage({ privacyMode }: { privacyMode: boolean }) {
                   tick={{ fontSize: 11, fill: 'var(--color-muted)' }}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(v) => formatCompactRupiah(Number(v) || 0)}
+                  tickFormatter={(v) => (privacyMode ? '•••' : formatCompactRupiah(Number(v) || 0))}
                 />
                 <Tooltip
                   formatter={(val: unknown, name: unknown) => [

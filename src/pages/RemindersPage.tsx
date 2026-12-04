@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Plus, CalendarCheck, CheckCircle2, Trash2, CreditCard } from 'lucide-react';
 import { useArtaData } from '@/hooks/useArtaData';
+import { useToast } from '@/hooks/useToast';
 import { MoneyText } from '@/components/ui/MoneyText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
@@ -10,6 +11,7 @@ import { formatRupiah, cn } from '@/lib/utils';
 
 export function RemindersPage({ privacyMode }: { privacyMode: boolean }) {
   const { accounts, reminders, createReminder, payReminder, deleteReminder } = useArtaData();
+  const { toast } = useToast();
   const activeAccounts = accounts.filter((a) => !a.is_archived);
 
   const [createOpen, setCreateOpen] = useState(false);
@@ -43,6 +45,8 @@ export function RemindersPage({ privacyMode }: { privacyMode: boolean }) {
       setMonthlyAmount('');
       setTotalAmount('');
       setCreateOpen(false);
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Gagal menyimpan tagihan', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -61,6 +65,8 @@ export function RemindersPage({ privacyMode }: { privacyMode: boolean }) {
     try {
       await payReminder(payTarget, Number(payAmount), payAccount, 1);
       setPayTarget(null);
+    } catch (err) {
+      toast(err instanceof Error ? err.message : 'Gagal mencatat pembayaran tagihan', 'error');
     } finally {
       setSubmitting(false);
     }

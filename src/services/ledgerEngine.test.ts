@@ -247,4 +247,54 @@ describe('ledgerEngine — Financial Business Logic', () => {
     const afterEdit = mockTransactions.map((t) => (t.id === 2 ? { ...t, amount: 500000 } : t));
     expect(calculateAccountBalance(mockAccounts[0], afterEdit)).toBe(14000000);
   });
+
+  it('excludes goal deposits/withdrawals from monthly cashflow and preserves net worth without double counting (BUG-P13-02)', () => {
+    const txsWithGoal: Transaction[] = [
+      ...mockTransactions,
+      {
+        id: 101,
+        user_id: 'user-1',
+        type: 'expense',
+        description: 'Setor Goal: Rakit PC QA',
+        amount: 900000,
+        account: 'BCA',
+        category: 'Tabungan',
+        transaction_date: '2026-11-20',
+        created_at: '2026-11-20',
+      },
+      {
+        id: 102,
+        user_id: 'user-1',
+        type: 'income',
+        description: 'Cairkan Goal: Rakit PC QA',
+        amount: 150000,
+        account: 'BCA',
+        category: 'Tabungan',
+        transaction_date: '2026-11-21',
+        created_at: '2026-11-21',
+      },
+    ];
+
+    const cashflow = calculateMonthlyCashflow(txsWithGoal, '2026-11');
+    expect(cashflow.income).toBe(10000000);
+    expect(cashflow.expense).toBe(1800000);
+
+    const summary = calculateNetWorth(mockAccounts, txsWithGoal, [
+      {
+        id: 1,
+        user_id: 'user-1',
+        name: 'Rakit PC QA',
+        target_amount: 2700000,
+        saved_amount: 750000,
+        account: 'BCA',
+        category: 'Elektronik',
+        target_date: '2026-12-31',
+        created_at: '2026-11-01',
+      },
+    ]);
+    // BCA balance dropped by 750k (13jt -> 12.25jt), Goal saved_amount is +750k -> Net Worth stays 12.7jt
+    expect(summary.totalLiquidBalance).toBe(13750000);
+    expect(summary.totalAssets).toBe(13000000);
+    expect(summary.netWorth).toBe(12700000);
+  });
 });

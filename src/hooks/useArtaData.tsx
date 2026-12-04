@@ -184,7 +184,7 @@ export function ArtaDataProvider({ children }: { children: ReactNode }) {
 
   // Computed Financial Metrics via ledgerEngine
   const balances = calculateAllAccountBalances(accounts, transactions);
-  const netWorth = calculateNetWorth(accounts, transactions);
+  const netWorth = calculateNetWorth(accounts, transactions, goals);
   const cashflow = calculateMonthlyCashflow(transactions, selectedPeriod);
   const budgetStatuses = calculateBudgetStatus(budgets, transactions, selectedPeriod);
 

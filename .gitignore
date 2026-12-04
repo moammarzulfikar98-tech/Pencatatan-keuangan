@@ -24,5 +24,6 @@ Thumbs.db
 # Internal QA screenshots (personal/staging) & prototype scratch files
 docs/qa_shots/
 docs/qa_shots_*/
+docs/qa_full_audit/
 docs/prototype_swiss_alternatives.html
 prototypes/

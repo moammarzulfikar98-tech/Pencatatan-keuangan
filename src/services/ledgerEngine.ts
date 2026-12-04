@@ -1,4 +1,18 @@
-import type { Account, Budget, Transaction } from '@/types/database';
+import type { Account, Budget, Goal, Transaction } from '@/types/database';
+
+export function isInternalLedgerMove(
+  tx: Pick<Transaction, 'category' | 'description'>
+): boolean {
+  if (tx.category === 'Transfer') return true;
+  if (
+    tx.category === 'Tabungan' &&
+    (tx.description?.startsWith('Setor Goal:') ||
+      tx.description?.startsWith('Cairkan Goal:'))
+  ) {
+    return true;
+  }
+  return false;
+}
 
 export interface AccountBalanceSummary {
   accountName: string;
@@ -83,7 +97,8 @@ export function calculateAllAccountBalances(
 
 export function calculateNetWorth(
   accounts: Account[],
-  transactions: Transaction[]
+  transactions: Transaction[],
+  goals: Goal[] = []
 ): NetWorthSummary {
   const balances = calculateAllAccountBalances(accounts, transactions);
   let totalAssets = 0;
@@ -104,6 +119,12 @@ export function calculateNetWorth(
     }
   }
 
+  const totalGoalSavings = goals.reduce(
+    (acc, g) => acc + Math.max(0, Number(g.saved_amount) || 0),
+    0
+  );
+  totalAssets += totalGoalSavings;
+
   return {
     totalAssets,
     totalLiabilities,
@@ -121,8 +142,8 @@ export function calculateMonthlyCashflow(
 
   for (const tx of transactions) {
     if (!tx.transaction_date?.startsWith(period)) continue;
-    // Exclude internal transfers from pure income/expense cashflow
-    if (tx.category === 'Transfer') continue;
+    // Exclude internal transfers and savings goal movements from cashflow
+    if (isInternalLedgerMove(tx)) continue;
     const amt = Number(tx.amount) || 0;
     if (tx.type === 'income') income += amt;
     else expense += amt;

@@ -249,7 +249,9 @@ export function DashboardPage({
                         tick={{ fontSize: 10, fill: 'var(--color-muted)' }}
                         tickLine={false}
                         axisLine={false}
-                        tickFormatter={(v) => (v === 0 ? '0' : `${Math.round(v / 1000)}k`)}
+                        tickFormatter={(v) =>
+                          privacyMode ? '•••' : v === 0 ? '0' : `${Math.round(v / 1000)}k`
+                        }
                       />
                       <Tooltip
                         formatter={(val: any) => formatRupiah(Number(val) || 0)}
