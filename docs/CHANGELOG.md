@@ -1,5 +1,33 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## [v2.6.0] — 2026-12-10 (Responsive Desktop Sidebar Navigation)
+
+### Added
+- Responsive desktop sidebar at `1024px+`, with `248px` expanded and `72px` collapsed states.
+- Grouped navigation, accessible active states/tooltips, and persistent collapse preference.
+- Isolated synthetic dashboard fixtures and visual QA captures.
+
+### Changed
+- Dashboard layout now follows available content width.
+- Large financial amounts wrap safely without ellipsis.
+- Chart Y-axis uses localized compact Rupiah formatting.
+- Desktop keeps one primary transaction CTA; mobile navigation and CTA remain preserved.
+
+### Fixed
+- Desktop navigation no longer relies on the floating pill dock.
+- Long nominal values no longer force horizontal overflow.
+
+### Quality Assurance
+- `31/31` automated tests passed.
+- Production build and `git diff --check` passed.
+- Synthetic responsive Light/Dark QA completed.
+- No database, authentication, RLS, or financial ledger changes.
+
+### Known Limitations
+- Real-authenticated production regression remains pending; synthetic QA is not a substitute.
+
+---
+
 ## [v2.5.0] — 2026-12-04 (GitHub Portfolio Integration, CI & v2.5.0 Release)
 
 ### Added & Verified

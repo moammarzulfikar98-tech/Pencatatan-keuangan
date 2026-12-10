@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.5.0**.
+- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.6.0**.
 - **Deskripsi & Tujuan Utama:** Aplikasi web manajemen keuangan pribadi (*personal finance management*) yang dibangun ulang dari nol (*total rebuild*) untuk menggantikan aplikasi V1 (Vanilla JS single-file dengan rekening hardcoded) menjadi aplikasi modern berbasis React + TypeScript dengan desain *Luxury Minimalist* (*Monochrome Edition — Alternative C*).
 - **Permasalahan yang Diselesaikan:**
   1. Menghilangkan keterbatasan 5 rekening hardcoded (`BCA`, `SeaBank`, `Bibit`, `E-Wallet`, `Tunai`) pada V1 menjadi sistem rekening/dompet dinamis yang spesifik per pengguna (*user-specific*) dan tersinkronisasi di cloud.
@@ -238,7 +238,7 @@ Seluruh 6 tabel aplikasi terikat ke `auth.users(id)` melalui kolom `user_id UUID
 
 ## 8. Current Development Progress
 
-- **Status Saat Ini:** **Seluruh Phase 1 s/d Phase 13 SELESAI.** Aplikasi Arta V2 (`v2.5.0`) live di **`https://pencatatan-keuangan-phi.vercel.app/`** dan tersinkron ke GitHub **`https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan`** (branch `main`, visibility `PUBLIC`).
+- **Status Saat Ini:** **Phase 1 s/d Phase 14 selesai.** Aplikasi Arta V2 (`v2.6.0`) live di **`https://pencatatan-keuangan-phi.vercel.app/`** dan tersinkron ke GitHub **`https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan`** (branch `main`, visibility `PUBLIC`).
 - **Fitur Terakhir Dikerjakan:**
   - *Phase 11:* Muted 8-color Donut Chart, Dual-Line Spline Area Chart 6 bulan, dan Real-Time Savings Progress Preview pada modal Setor/Tarik Goal.
   - *Phase 12:* Sanitasi keamanan, `README.md` profesional, 10 demo screenshots sintetis, GitHub Actions CI, dan Release `v2.5.0`.

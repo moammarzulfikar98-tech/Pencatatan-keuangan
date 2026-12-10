@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <strong>Personal Wealth &amp; Cash Flow</strong> — A Luxury Minimalist personal finance web application with dynamic accounts, real-time savings progress previews, interactive analytics, and Supabase cloud synchronization.
+  <strong>Personal Wealth &amp; Cash Flow</strong> — A Luxury Minimalist personal finance web application with responsive desktop sidebar navigation, dynamic accounts, real-time savings progress previews, interactive analytics, and Supabase cloud synchronization.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.5.0-141414?style=flat-square" alt="Version v2.5.0" />
-  <img src="https://img.shields.io/badge/Tests-29%2F29%20PASS-648C78?style=flat-square" alt="Tests 29/29 PASS" />
+  <img src="https://img.shields.io/badge/Version-v2.6.0-141414?style=flat-square" alt="Version v2.6.0" />
+  <img src="https://img.shields.io/badge/Tests-31%2F31%20PASS-648C78?style=flat-square" alt="Tests 31/31 PASS" />
   <img src="https://img.shields.io/badge/Build-Vite%208%20PASS-141414?style=flat-square" alt="Build PASS" />
   <img src="https://img.shields.io/badge/React-19-292524?style=flat-square" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-7-292524?style=flat-square" alt="TypeScript" />
