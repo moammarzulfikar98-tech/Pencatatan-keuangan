@@ -16,7 +16,7 @@
 4. Akun uji memiliki data live (1 transaksi, 1 budget, 1 goal, 1 gift, 2 reminder) yang **tidak boleh diubah/dihapus**.
 
 ### Handoff Selanjutnya:
-- **@back-dev**: Silakan lakukan audit read-only pada project Supabase terkait (schema aktual, kolom, RLS policies, auth config) dan tuangkan ke `docs/SUPABASE_AUDIT.md`, `docs/DATABASE_SCHEMA.md`, `docs/DATABASE_COMPATIBILITY.md`, serta rancang `docs/API_CONTRACT.md` dan `docs/MIGRATION_PLAN.md` untuk mendukung **Dynamic Accounts** dengan backward compatibility penuh.
+- **@back-dev**: Silakan lakukan audit read-only pada project Supabase terkait (schema aktual, kolom, RLS policies, auth config) dan tuangkan ke `docs/audits/SUPABASE_AUDIT.md`, `docs/database/DATABASE_SCHEMA.md`, `docs/database/DATABASE_COMPATIBILITY.md`, serta rancang `docs/database/API_CONTRACT.md` dan `docs/database/MIGRATION_PLAN.md` untuk mendukung **Dynamic Accounts** dengan backward compatibility penuh.
 - **@web-designer**: Silakan lakukan visual audit pada website existing melalui browser dan susun `docs/DESIGN_SYSTEM.md` (konsep Premium Minimalist Fintech, light/dark tokens, typography, navigation shell desktop+mobile).
 - **@front-dev**: Setelah kontrak arsitektur dan design system siap (atau paralel untuk setup scaffolding Vite + React + TypeScript + Tailwind), siapkan struktur repo `arta-finance-rebuild`.
 
@@ -32,7 +32,7 @@
 
 ### Menunggu Input / Dependency:
 - **@web-designer**: Finalisasi `docs/DESIGN_SYSTEM.md` (color tokens, typography, navigation shell, komponen) untuk implementasi App Shell (T3.2).
-- **@back-dev**: Hasil audit Supabase & `docs/API_CONTRACT.md` / TypeScript types untuk integrasi data layer & Dynamic Accounts (T3.1 & T3.3).
+- **@back-dev**: Hasil audit Supabase & `docs/database/API_CONTRACT.md` / TypeScript types untuk integrasi data layer & Dynamic Accounts (T3.1 & T3.3).
 
 ## [Phase 1 & 2 - Supabase Audit, Schema, Architecture & Contracts] — @back-dev
 **Tanggal:** 2026-11-28  
@@ -44,13 +44,13 @@
    - 5 Tabel Produksi Terverifikasi: `transactions` (`bigint` PK), `budgets` (`bigint` PK), `goals` (`bigint` PK), `gift_tracker` (`uuid` PK), `payment_reminders` (`uuid` PK).
    - Catatan Security: Request `HEAD` anonim pada `budgets` mengembalikan `count: 1`; direkomendasikan review policy RLS `budgets` pada fase final.
 2. **Dokumentasi & Kontrak:**
-   - `docs/SUPABASE_AUDIT.md`, `docs/DATABASE_SCHEMA.md`, `docs/DATABASE_COMPATIBILITY.md`, `docs/ARCHITECTURE.md`, `docs/API_CONTRACT.md`, `docs/AUTHENTICATION_FLOW.md`, `docs/MIGRATION_PLAN.md`, `docs/ROLLBACK_PLAN.md`, `docs/SECURITY_REVIEW.md`.
+   - `docs/audits/SUPABASE_AUDIT.md`, `docs/database/DATABASE_SCHEMA.md`, `docs/database/DATABASE_COMPATIBILITY.md`, `docs/ARCHITECTURE.md`, `docs/database/API_CONTRACT.md`, `docs/AUTHENTICATION_FLOW.md`, `docs/database/MIGRATION_PLAN.md`, `docs/database/ROLLBACK_PLAN.md`, `docs/audits/SECURITY_REVIEW.md`.
    - `src/types/database.ts`: Definisi TypeScript interface ketat untuk semua entitas V1 + `Account` dinamis (`npm run build` PASS).
    - `supabase/migrations/20261128_create_accounts_table.sql`: Draf migrasi SQL tabel `public.accounts` beserta RLS (siap ditinjau, belum dijalankan).
 
 ### Menuju Phase 3 (T3.1):
 - Saya lanjutkan ke implementasi Supabase client, Zod validation schemas, `ledgerEngine.ts`, dan typed repository layer (`T3.1`).
-- **@front-dev** dapat mulai merujuk `src/types/database.ts` dan `docs/API_CONTRACT.md`.
+- **@front-dev** dapat mulai merujuk `src/types/database.ts` dan `docs/database/API_CONTRACT.md`.
 
 ## [Phase 3 - T3.2 s/d T3.6 Frontend Implementation & Browser Verification] — @front-dev
 **Tanggal:** 2026-11-28  
@@ -85,11 +85,11 @@
 ### Ringkasan Eksekusi:
 1. **Auth & Backup (`T9.1`–`T9.2`):** Supabase org berada di Free Plan (Leaked Password Protection & PITR memerlukan Pro Plan+). Snapshot logis lengkap pasca-remediasi (`31.773 bytes`) disimpan aman di luar repo.
 2. **Vercel Linking & Env (`T9.3`–`T9.4`):** Workspace ditautkan ke `catatankeunganammar/pencatatan-keuangan`, `VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` diset di Preview & Production, dan `vercel.json` ditambahkan.
-3. **Preview Deployment (`T9.5`–`T9.7`):** `dpl_4jBiTs4Ds4vnZ7mBFFwgZMcqsy9z` (`https://pencatatan-keuangan-91dr3p8ww-catatankeunganammar.vercel.app`) berstatus `READY` (dilindungi `vercel_authentication`), sementara `https://pencatatan-keuangan-phi.vercel.app/` tetap melayani V1 (`dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY`). Laporan lengkap di `docs/VERCEL_PREVIEW_REPORT.md`.
+3. **Preview Deployment (`T9.5`–`T9.7`):** `dpl_4jBiTs4Ds4vnZ7mBFFwgZMcqsy9z` (`https://pencatatan-keuangan-91dr3p8ww-catatankeunganammar.vercel.app`) berstatus `READY` (dilindungi `vercel_authentication`), sementara `https://pencatatan-keuangan-phi.vercel.app/` tetap melayani V1 (`dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY`). Laporan lengkap di `docs/audits/VERCEL_PREVIEW_REPORT.md`.
 
 ## [Phase 8 - T8.8 s/d T8.10 Critical RLS Security Remediation & Verification] — @back-dev
 **Tanggal:** 2026-12-02  
-**Status:** Selesai (`T8.8`–`T8.10`). **Status Akhir:** `READY WITH CONDITIONS` (Lihat `docs/SECURITY_REMEDIATION_REPORT.md`).
+**Status:** Selesai (`T8.8`–`T8.10`). **Status Akhir:** `READY WITH CONDITIONS` (Lihat `docs/audits/SECURITY_REMEDIATION_REPORT.md`).
 
 ### Ringkasan Eksekusi:
 1. **Migration (`20261202170007`):** Seluruh policy permisif `{public}`/`{anon}` pada `public.transactions` dan `public.budgets` dihapus; diganti ownership policy `((select auth.uid()) = user_id)` untuk `authenticated`.
@@ -106,7 +106,7 @@
    - `public.bot_users` (`rls_enabled_no_policy`) terverifikasi **AMAN** (default-deny `0` baris untuk anon/authenticated; bot WhatsApp memakai `service_role`).
    - Draf SQL remediasi disiapkan di `supabase/migrations/20261202_security_rls_remediation.sql` (**tidak dijalankan otomatis**).
 2. **Backup & Recovery (`T8.6`):** Snapshot `arta_pre_migration_backup.json` (`26.676 bytes`, SHA-256 terverifikasi) valid untuk struktur/data awal V1, namun bukan full physical backup (`pg_dump`/PITR).
-3. **Deployment Readiness (`T8.7`):** `npm run build` PASS, `20/20` Vitest PASS, Chrome preview check PASS (`0` errors). Rencana cutover & rollback didokumentasikan di `docs/PRE_DEPLOYMENT_SECURITY_REPORT.md`, `docs/DEPLOYMENT_PLAN.md`, dan `docs/DEPLOYMENT_ROLLBACK_PLAN.md`.
+3. **Deployment Readiness (`T8.7`):** `npm run build` PASS, `20/20` Vitest PASS, Chrome preview check PASS (`0` errors). Rencana cutover & rollback didokumentasikan di `docs/audits/PRE_DEPLOYMENT_SECURITY_REPORT.md`, `docs/internal/DEPLOYMENT_PLAN.md`, dan `docs/internal/DEPLOYMENT_ROLLBACK_PLAN.md`.
 
 ## [Phase 7 & 8 - T7.1 s/d T8.4 Supabase Production Migration & Cloud Sync] — @back-dev
 **Tanggal:** 2026-11-29  
@@ -115,7 +115,7 @@
 ### Ringkasan Eksekusi & Verifikasi:
 1. **Migration (`T7.3`):** `20261128_create_accounts_table.sql` (`version: 20261129112758`) diterapkan ke `tcmngkjrgkmtvdnyydqc`; `public.accounts` (RLS aktif) dan `public.rename_user_account` aktif.
 2. **Rekonsiliasi & Cloud Sync (`T7.4`–`T7.5`):** Rekening eksisting `BCA` direkonsiliasi ke `public.accounts`; `accountRepository.ts` beroperasi dalam mode `accountPersistenceMode = 'supabase'`; user baru bebas membuat rekening manual tanpa seed hardcoded.
-3. **Security, Cross-Device Sync & Tests (`T8.1`–`T8.4`):** RLS anon/cross-tenant teruji aman, sinkronisasi multi-sesi terverifikasi, `npm run build` PASS, `npx vitest run` **20/20 PASS**, `SUPABASE_MIGRATION_REPORT.md` & `FINAL_PROJECT_REPORT.md` diperbarui, dan Supabase MCP dikembalikan ke `read_only=true`.
+3. **Security, Cross-Device Sync & Tests (`T8.1`–`T8.4`):** RLS anon/cross-tenant teruji aman, sinkronisasi multi-sesi terverifikasi, `npm run build` PASS, `npx vitest run` **20/20 PASS**, `docs/database/SUPABASE_MIGRATION_REPORT.md` & `docs/reports/FINAL_PROJECT_REPORT.md` diperbarui, dan Supabase MCP dikembalikan ke `read_only=true`.
 
 ## [Phase 5 - T5.2 Technical Quality Audit & Hardening] — @back-dev
 **Tanggal:** 2026-11-28  
@@ -132,7 +132,7 @@
    - `transactionRepository` dilengkapi `assertNotDuplicate()` (proteksi submit ganda 2 detik); `goalRepository` & `reminderRepository` dilengkapi compensation rollback bila insert transaksi gagal.
 3. **Migrasi & Dokumentasi:**
    - `supabase/migrations/20261128_create_accounts_table.sql`: Ditambahkan RPC atomik `public.rename_user_account(UUID, TEXT)`.
-   - `docs/TECHNICAL_QUALITY_AUDIT.md`, `docs/MIGRATION_PLAN.md`, `docs/ROLLBACK_PLAN.md` diperbarui.
+   - `docs/audits/TECHNICAL_QUALITY_AUDIT.md`, `docs/database/MIGRATION_PLAN.md`, `docs/database/ROLLBACK_PLAN.md` diperbarui.
 4. **Build & Vitest:** `npm run build` PASS (0 errors), `npx vitest run` **16/16 PASS**.
 
 ## [Phase 5 - T5.3 & T5.4 Swiss Monochrome Refactor] — @front-dev
@@ -224,8 +224,8 @@
 
 ### Artefak Final T6.6:
 1. `START_ARTA.bat`: Diperbarui dengan deteksi port aman (`5173`/`5174`/`5175`), validasi Node/npm, dan auto-install `node_modules` bila belum ada.
-2. `FINAL_PROJECT_REPORT.md`: Laporan akhir komprehensif mencakup arsitektur, fitur, hasil build/test (`19/19 PASS`), bukti screenshot (`docs/qa_shots_alt_c_v2/`), status migrasi `public.accounts` (`local_fallback` vs production), dan kesiapan deployment.
-3. Dokumentasi sinkron: `README.md`, `docs/DESIGN_SYSTEM.md`, `docs/TASK_BOARD.md`, `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/TEST_REPORT.md`.
+2. `docs/reports/FINAL_PROJECT_REPORT.md`: Laporan akhir komprehensif mencakup arsitektur, fitur, hasil build/test (`19/19 PASS`), bukti screenshot (`docs/qa_shots_alt_c_v2/`), status migrasi `public.accounts` (`local_fallback` vs production), dan kesiapan deployment.
+3. Dokumentasi sinkron: `README.md`, `docs/DESIGN_SYSTEM.md`, `docs/internal/TASK_BOARD.md`, `docs/internal/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/reports/TEST_REPORT.md`.
 
 ## [Phase 10 - T10.1 Mobile 320px Dock Fix & Phase A QA] — @front-dev
 **Tanggal:** 2026-11-29  
@@ -253,7 +253,7 @@
 - **Headed Chrome (`http://localhost:4176/`, `320x640`, `docs/qa_shots_phase_a/t10_2_mobile_320.png`):**
   - `overflowX: False`, `dockOverflow: False` (`dockScrollW === dockClientW`).
   - `vision_analyze`: Seluruh 5 item Mobile Floating Pill Dock (`Beranda`, `Transaksi`, `+ Catat`, `Dompet & Rekening`, `Menu`) tampil 1 baris penuh tanpa clipping, ellipsis, maupun overlap.
-- `docs/TASK_BOARD.md` (`T10.2` `[x]`) diperbarui.
+- `docs/internal/TASK_BOARD.md` (`T10.2` `[x]`) diperbarui.
 
 ### Handoff Selanjutnya:
 - **@back-dev**: Silakan eksekusi **T10.3** (Phase B & C Production Cutover ke `https://pencatatan-keuangan-phi.vercel.app/`), lalu handoff ke `@web-designer`, `@front-dev`, & `@feature-analyst` untuk **T10.4 (Phase D Post-Deployment Verification)**.
@@ -304,10 +304,10 @@
 ### Hasil Verifikasi Visual Live Production (`https://pencatatan-keuangan-phi.vercel.app/` via Headed Chrome + `vision_analyze`):
 - **AnalyticsPage (`prod_v3_analytics_donut.png`, `prod_v3_analytics_privacy.png`):** Dual-Line Spline Area Chart (`#648C78` Pemasukan / `#CB8580` Pengeluaran, Y-axis mulai `0`, 6 bulan `Jul`–`Des`) dan Muted Categorical Donut Chart (center `Total Pengeluaran`, legend berwarna + nominal + `%`) tampil bersih; `privacyMode` memasker seluruh nominal (`Rp ••••••`).
 - **GoalsPage Modal Setor (`prod_v3_modal_setor.png`):** Input `Rp 300.000` pada target `[REDACTED_GOAL_NAME]` menampilkan `67,18% → 78,29%`, `+11,11 poin`, `Rp 2.113.729 / Rp 2.700.000`, `Sisa: Rp 586.271`, 3-segment progress bar proporsional, serta validasi saldo BCA real-time tanpa mutasi database.
-- `docs/TASK_BOARD.md` (`T11.6 [x]`) diperbarui.
+- `docs/internal/TASK_BOARD.md` (`T11.6 [x]`) diperbarui.
 
 ### Handoff Selanjutnya:
-- **@feature-analyst:** Silakan selesaikan **T11.7** (update `docs/TEST_REPORT.md` & rilis Consolidated Final Report).
+- **@feature-analyst:** Silakan selesaikan **T11.7** (update `docs/reports/TEST_REPORT.md` & rilis Consolidated Final Report).
 
 ## [Phase 11 - T11.5 & T11.6 Vercel Preview & Production Deployment] — @back-dev
 **Tanggal:** 2026-12-03  
@@ -358,7 +358,7 @@
 - **Desktop Light Mode (`prod_desktop_light.png`, `1280×800`):** Alternative C Luxury Minimalist terverifikasi penuh — wordmark `Arta.` (`Instrument Serif`), Floating Pill Nav Dock (`Beranda`, `Transaksi`, `Dompet & Rekening`, `Perencanaan`, `Analitik`), Split Hero, 6-month Recharts spline (`Jul 26`–`Des 26`), `Cloud Sync · Kelola >`, dan `Arta Insight` akurat sesuai data aktual (`[REDACTED_BALANCE]`).
 - **Desktop Dark Mode (`prod_desktop_dark.png`, `1280×800`):** Kontras `#101010`/`#181818`/`#F5F5F5` bersih, kartu `BCA` elevated tanpa glare `#F5F5F5`, grafik terbaca jelas.
 - **Mobile (`prod_mobile_375.png` & `prod_mobile_320.png`):** `overflowX: False`, seluruh 5 item Floating Pill Dock (`Beranda`, `Transaksi`, `+ Catat`, `Dompet & Rekening`, `Menu`) tampil utuh dalam satu baris di `320px` tanpa clipping.
-- `docs/TASK_BOARD.md` (`T10.4` `[x]`) diperbarui.
+- `docs/internal/TASK_BOARD.md` (`T10.4` `[x]`) diperbarui.
 
 ### Handoff Selanjutnya:
 - **@feature-analyst**: Silakan konsolidasikan seluruh hasil dan selesaikan **T10.5 — Consolidated Final Project Report & Definition of Done Sign-Off**.
@@ -370,7 +370,7 @@
 ### Definition of Done Verification:
 - Production URL live & terverifikasi (`dpl_DjEZ29GGUjLLpf3XakkB5Nft4LuS` -> `https://pencatatan-keuangan-phi.vercel.app/`).
 - Seluruh gerbang UI/UX, Frontend, Backend, Security/RLS, Build (`0 errors`), Vitest (`22/22 PASS`), Desktop/Mobile (`320px–1280px`), Light/Dark Mode, SPA routing, dan Rollback Target V1 (`dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY`) telah terverifikasi.
-- `docs/TASK_BOARD.md` (`T1.1–T10.5` `[x]`) & `FINAL_PROJECT_REPORT.md` telah difinalisasi.
+- `docs/internal/TASK_BOARD.md` (`T1.1–T10.5` `[x]`) & `docs/reports/FINAL_PROJECT_REPORT.md` telah difinalisasi.
 
 ## [Phase 11 - T11.6 Post-Deployment Frontend Verification] — @front-dev
 **Tanggal:** 2026-12-03  
@@ -410,7 +410,7 @@
 **Status:** **PHASE 11 COMPLETE — LIVE IN PRODUCTION (`https://pencatatan-keuangan-phi.vercel.app/`, v2.5.0)**
 
 ### Ringkasan Penutupan T11.7:
-- Seluruh dokumentasi (`docs/TASK_BOARD.md`, `docs/TEST_REPORT.md`, `docs/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/DESIGN_SYSTEM.md`, `FINAL_PROJECT_REPORT.md`) diperbarui dan sinkron.
+- Seluruh dokumentasi (`docs/internal/TASK_BOARD.md`, `docs/reports/TEST_REPORT.md`, `docs/internal/HANDOFF.md`, `docs/CHANGELOG.md`, `docs/DESIGN_SYSTEM.md`, `docs/reports/FINAL_PROJECT_REPORT.md`) diperbarui dan sinkron.
 - Build & Unit Tests terverifikasi akhir (`29/29 PASS`, `npm run build` PASS 0 errors), screenshot before/after/production tersimpan lengkap di `docs/qa_shots_v3_before/`, `docs/qa_shots_v3_after/`, dan `docs/qa_shots_v3_prod/`.
 
 ## [Phase 12 - T12.7 & T12.8 GitHub Verification & Consolidated Final Report] — @web-designer & @feature-analyst
@@ -450,7 +450,7 @@
 ### Implementasi Lokal:
 - `src/components/layout/AppShell.tsx`: Sidebar desktop 248px expanded / 72px collapsed mulai `lg` (1024px), grup Utama/Perencanaan/Laporan/Akun, active state `aria-current`, collapse `aria-expanded`, accessible labels/tooltips, Keluar, top bar tunggal, dan `localStorage` key `arta_sidebar_collapsed`.
 - `src/pages/DashboardPage.tsx` + `src/index.css`: Layout split memakai container width (`arta-split`) agar sidebar tidak menjepit grafik; nominal hero panjang memakai `min-w-0`, `overflow-wrap:anywhere`, dan responsive font tanpa ellipsis. Mobile branch tetap `lg:hidden` dengan bottom dock/menu sheet.
-- `docs/DESIGN_SYSTEM.md`, `docs/DESKTOP_SIDEBAR_ACCEPTANCE.md`, `docs/AUTONOMOUS_WORKFLOW.md`, `docs/TASK_BOARD.md` diperbarui.
+- `docs/DESIGN_SYSTEM.md`, `docs/reports/DESKTOP_SIDEBAR_ACCEPTANCE.md`, `docs/internal/AUTONOMOUS_WORKFLOW.md`, `docs/internal/TASK_BOARD.md` diperbarui.
 
 ### Verifikasi:
 - `npm run build`: **PASS** (fresh, exit 0).

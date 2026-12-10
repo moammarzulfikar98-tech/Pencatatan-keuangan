@@ -1,6 +1,6 @@
 # LAPORAN END-TO-END QA & VERIFIKASI FUNGSIONAL — ARTA V2
 
-**Dokumen:** `docs/TEST_REPORT.md`  
+**Dokumen:** `docs/reports/TEST_REPORT.md`
 **Pelaksana:** `@front-dev` (Senior Frontend Developer & QA Engineer)  
 **Lingkungan Uji:** Vite Preview Server (`http://127.0.0.1:4173/`)  
 **Metode:** Visible Chrome Browser Automation (Headed Mode, Isolated Profile) & Vitest Test Suite  

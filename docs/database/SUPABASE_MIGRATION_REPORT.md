@@ -20,7 +20,7 @@
 
 ## 2. Backup & Rollback Status
 - **Pre-Migration Backup:** Logical snapshot lengkap seluruh schema, policies, constraints, dan data eksisting (`transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`) diekspor ke `[LOCAL_BACKUP_DIR]/arta_pre_migration_backup.json` dengan checksum SHA-256 `2af45839800ccfc75c9768b803b5c24a1d287925fbb35df333630422139328d9`.
-- **Rollback Plan:** Tersedia dan tervalidasi di `docs/ROLLBACK_PLAN.md` (`DROP FUNCTION`, `DROP POLICY`, `DROP TABLE public.accounts CASCADE`) tanpa memengaruhi tabel V1 mana pun.
+- **Rollback Plan:** Tersedia dan tervalidasi di `docs/database/ROLLBACK_PLAN.md` (`DROP FUNCTION`, `DROP POLICY`, `DROP TABLE public.accounts CASCADE`) tanpa memengaruhi tabel V1 mana pun.
 
 ---
 

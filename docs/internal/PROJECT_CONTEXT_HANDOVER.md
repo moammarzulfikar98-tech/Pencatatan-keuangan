@@ -119,7 +119,7 @@ arta-finance-rebuild/
 ├── .env.example                     # Placeholder environment variables
 ├── .gitignore                       # Mengecualikan .env, dist, node_modules, backups, qa_shots
 ├── AGENTS.md                        # Instruksi level project untuk multi-agent
-├── FINAL_PROJECT_REPORT.md          # Laporan konsolidasi akhir implementasi
+├── docs/reports/FINAL_PROJECT_REPORT.md          # Laporan konsolidasi akhir implementasi
 ├── index.html                       # HTML entry point & Google Fonts loader
 ├── package.json                     # Dependencies & npm scripts
 ├── START_ARTA.bat                   # Launcher Windows lokal
@@ -188,7 +188,7 @@ arta-finance-rebuild/
 
 Database berjalan di **Supabase PostgreSQL** (project ref `tcmngkjrgkmtvdnyydqc`).
 
-### 6.1 Tabel Utama & Relasi (`src/types/database.ts` & `docs/DATABASE_SCHEMA.md`)
+### 6.1 Tabel Utama & Relasi (`src/types/database.ts` & `docs/database/DATABASE_SCHEMA.md`)
 Seluruh 6 tabel aplikasi terikat ke `auth.users(id)` melalui kolom `user_id UUID`:
 
 1. **`public.accounts`** *(Dibuat oleh V2 via migrasi `20261128_create_accounts_table.sql`, version `20261129112758`)*
@@ -215,7 +215,7 @@ Seluruh 6 tabel aplikasi terikat ke `auth.users(id)` melalui kolom `user_id UUID
 - **Migrasi Tersedia (`supabase/migrations/`):**
   - `20261128_create_accounts_table.sql` (sudah dieksekusi di production: `20261129112758`).
   - `20261202_security_rls_remediation.sql` (sudah dieksekusi di production: `20261202170007`, menghapus policy permisif `{public}`/`{anon}` warisan V1 pada `transactions` & `budgets`).
-- **Keterbatasan Seeding/Bootstrap:** Tidak ada script SQL bootstrap untuk ke-5 tabel warisan V1 di dalam repo (hanya didokumentasikan di `docs/DATABASE_SCHEMA.md`). Tidak ada seeding rekening default paksa bagi user baru.
+- **Keterbatasan Seeding/Bootstrap:** Tidak ada script SQL bootstrap untuk ke-5 tabel warisan V1 di dalam repo (hanya didokumentasikan di `docs/database/DATABASE_SCHEMA.md`). Tidak ada seeding rekening default paksa bagi user baru.
 
 ---
 
@@ -302,7 +302,7 @@ Seluruh 6 tabel aplikasi terikat ke `auth.users(id)` melalui kolom `user_id UUID
 
 ## 11. Developer Preferences and Constraints
 
-Berdasarkan riwayat project dan aturan kerja di `AGENTS.md` / `docs/AUTONOMOUS_WORKFLOW.md`:
+Berdasarkan riwayat project dan aturan kerja di `AGENTS.md` / `docs/internal/AUTONOMOUS_WORKFLOW.md`:
 - **Preferensi Desain:** Pertahankan **Alternative C — Luxury Minimalist (Monochrome Edition)** (*Instrument Serif* + *Plus Jakarta Sans*, `rounded-lux` 20px, `--shadow-lux`, semantic colors terbatas). **Dilarang** mengubah ke desain admin template generik atau palet sky-blue/slate.
 - **Preferensi Bahasa & Mata Uang:** Bahasa Indonesia sebagai bahasa utama UI aplikasi; format Rupiah (`IDR`) dengan angka tabular (`font-numeric`); `README.md` portofolio dalam bahasa Inggris.
 - **Preferensi QA & Keamanan:**

@@ -203,10 +203,13 @@ flowchart LR
 arta-finance-rebuild/
 ├── .github/workflows/       # CI pipeline (build & automated tests)
 ├── docs/
-│   ├── screenshots/         # Portfolio banner & synthetic demo screenshots
 │   ├── ARCHITECTURE.md      # System architecture & data flow
 │   ├── DESIGN_SYSTEM.md     # Alternative C Luxury Minimalist tokens & specs
-│   └── ...                  # Audit, schema, migration, security & QA reports
+│   ├── reports/             # Public project, QA & acceptance reports
+│   ├── audits/              # Audit, security & quality evidence
+│   ├── database/            # Schema, migration & rollback references
+│   ├── internal/            # Agent workflow, handover & operational history
+│   └── screenshots/         # Curated portfolio visuals
 ├── src/
 │   ├── components/
 │   │   ├── layout/          # AppShell (persistent desktop sidebar + mobile dock)
@@ -303,7 +306,7 @@ The `supabase/migrations/` directory contains the incremental migrations introdu
 1. `20261128_create_accounts_table.sql` — Creates `public.accounts`, owner-only RLS policies, `UNIQUE(user_id, name)`, and the atomic `public.rename_user_account(UUID, TEXT)` (`SECURITY INVOKER`) RPC.
 2. `20261202_security_rls_remediation.sql` — Removes legacy permissive `{public}`/`{anon}` policies on `public.transactions` and `public.budgets`, enforcing `((select auth.uid()) = user_id)` for `authenticated` users.
 
-> **Important Limitation:** The five baseline V1 tables (`transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`) were provisioned prior to this repository. Setting up a brand-new empty Supabase project requires creating those baseline tables first (schema reference is documented in `docs/DATABASE_SCHEMA.md`) before applying the two incremental migrations above.
+> **Important Limitation:** The five baseline V1 tables (`transactions`, `budgets`, `goals`, `gift_tracker`, `payment_reminders`) were provisioned prior to this repository. Setting up a brand-new empty Supabase project requires creating those baseline tables first (schema reference is documented in `docs/database/DATABASE_SCHEMA.md`) before applying the two incremental migrations above.
 
 ---
 
@@ -321,7 +324,7 @@ The `supabase/migrations/` directory contains the incremental migrations introdu
 
 Automated unit and integration tests are powered by **Vitest** (`npx vitest run`):
 
-- **Current Status:** **31 / 31 tests PASS** across **7 test files**:
+- **Current Status:** **32 / 32 tests PASS** across **7 test files**:
   - Existing ledger, repository, schema, chart-series, savings-progress, and RLS contract tests.
   - `tests/fixtures/dashboardSynthetic.test.ts` — Reconciled synthetic accounts, transactions, dashboard summary, chart, and activity fixtures.
 - **Synthetic visual QA:** Completed on browser-rendered source UI across desktop/mobile Light and Dark Mode; screenshots are synthetic-only.

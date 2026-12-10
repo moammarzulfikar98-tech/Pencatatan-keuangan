@@ -87,7 +87,7 @@
 
 ### Security
 - **Remediation Migration (`T8.8` — `version: 20261202170007`):** Menghapus seluruh policy permisif `{public}`/`{anon}` warisan V1 pada `public.transactions` dan `public.budgets`, mempertahankan strict owner-only policy `((select auth.uid()) = user_id)` untuk `authenticated`.
-- **Verification & Tests (`T8.9`–`T8.10`):** Menambahkan `src/services/rlsSecurity.test.ts` (**22/22 Vitest PASS**), memverifikasi live Anon/User-A/User-B isolation, memverifikasi kompatibilitas V1 & V2 di Chrome, dan merilis `docs/SECURITY_REMEDIATION_REPORT.md`.
+- **Verification & Tests (`T8.9`–`T8.10`):** Menambahkan `src/services/rlsSecurity.test.ts` (**22/22 Vitest PASS**), memverifikasi live Anon/User-A/User-B isolation, memverifikasi kompatibilitas V1 & V2 di Chrome, dan merilis `docs/audits/SECURITY_REMEDIATION_REPORT.md`.
 
 ---
 
@@ -96,7 +96,7 @@
 ### Added & Migrated
 - **Production Database Migration (`T7.3`):** Menjalankan `supabase/migrations/20261128_create_accounts_table.sql` (`version: 20261129112758`) di Supabase production (`tcmngkjrgkmtvdnyydqc`), membuat tabel `public.accounts` (UUID PK, RLS `auth.uid() = user_id`) dan RPC `public.rename_user_account(UUID, TEXT)`.
 - **Dynamic Accounts Cloud Persistence (`T7.4`–`T7.5`):** Memperbarui `src/services/accountRepository.ts` agar menyimpan rekening custom langsung ke Supabase (`accountPersistenceMode = 'supabase'`), merekonsiliasi akun legacy secara idempoten, dan tidak lagi memaksakan daftar bank default kepada pengguna baru.
-- **Verification & Reporting (`T8.1`–`T8.4`):** Terverifikasi RLS cross-tenant, sinkronisasi lintas perangkat, `npm run build` PASS, `20/20` Vitest PASS, serta merilis `SUPABASE_MIGRATION_REPORT.md`.
+- **Verification & Reporting (`T8.1`–`T8.4`):** Terverifikasi RLS cross-tenant, sinkronisasi lintas perangkat, `npm run build` PASS, `20/20` Vitest PASS, serta merilis `docs/database/SUPABASE_MIGRATION_REPORT.md`.
 
 ---
 
@@ -116,7 +116,7 @@
   - **FIX 3:** Komponen `SelectField` (`appearance-none` + custom SVG chevron) di seluruh form/modal dan `flex-wrap` untuk chip 1-Tap.
   - Menambahkan `src/lib/chartSeries.test.ts` (total **19/19 Vitest PASS**).
 - **Launcher & Documentation (`T6.6`):**
-  - Memperbarui `START_ARTA.bat` dengan pengecekan port otomatis (`5173`/`5174`/`5175`), dan merilis `FINAL_PROJECT_REPORT.md`.
+  - Memperbarui `START_ARTA.bat` dengan pengecekan port otomatis (`5173`/`5174`/`5175`), dan merilis `docs/reports/FINAL_PROJECT_REPORT.md`.
 
 ---
 

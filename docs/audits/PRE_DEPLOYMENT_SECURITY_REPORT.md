@@ -3,7 +3,7 @@
 **Tanggal Audit:** 2026-12-02  
 **Auditor:** `@back-dev` (Supabase MCP `read_only=true`)  
 **Target Project:** `tcmngkjrgkmtvdnyydqc` (`https://tcmngkjrgkmtvdnyydqc.supabase.co`)  
-**Status Akhir:** **READY WITH CONDITIONS** *(Update Pasca-Remediasi `20261202170007`: CRITICAL RLS blockers pada `public.transactions` & `public.budgets` telah ditutup — lihat `docs/SECURITY_REMEDIATION_REPORT.md`).*
+**Status Akhir:** **READY WITH CONDITIONS** *(Update Pasca-Remediasi `20261202170007`: CRITICAL RLS blockers pada `public.transactions` & `public.budgets` telah ditutup — lihat `docs/audits/SECURITY_REMEDIATION_REPORT.md`).*
 
 ---
 
@@ -47,4 +47,4 @@
   - **Git / GitHub:** Workspace lokal `arta-finance-rebuild` **belum diinisialisasi sebagai Git repository** (`.git` tidak ada) dan GitHub MCP dinonaktifkan.
   - **Vercel CLI:** Tidak terpasang di lingkungan lokal (`no vercel cli`).
   - **Routing & Env:** Aplikasi menggunakan state-based navigation (`currentView`) tanpa subpath routing sehingga aman di Vercel, dan memerlukan `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` pada Environment Variables project Vercel existing (`https://pencatatan-keuangan-phi.vercel.app/`).
-- **Deployment Strategy:** Lihat `docs/DEPLOYMENT_PLAN.md` dan `docs/DEPLOYMENT_ROLLBACK_PLAN.md`.
+- **Deployment Strategy:** Lihat `docs/internal/DEPLOYMENT_PLAN.md` dan `docs/internal/DEPLOYMENT_ROLLBACK_PLAN.md`.

@@ -54,7 +54,7 @@
 - [x] **T8.1** Security & RLS Testing (Anon + Cross-Tenant + RPC) — *@back-dev*
 - [x] **T8.2** Cross-Device Synchronization Testing (Multi-Session + Headed Chrome) — *@back-dev*
 - [x] **T8.3** Financial Regression Testing (`npm run build`, `20/20` Vitest PASS) — *@back-dev*
-- [x] **T8.4** Final Production Readiness Report (`SUPABASE_MIGRATION_REPORT.md`, MCP restored to `read_only=true`) — *@back-dev*
+- [x] **T8.4** Final Production Readiness Report (`docs/database/SUPABASE_MIGRATION_REPORT.md`, MCP restored to `read_only=true`) — *@back-dev*
 - [x] **T8.5** Final Security Advisory Audit (`PRE_DEPLOYMENT_SECURITY_REPORT.md`, `20261202_security_rls_remediation.sql`) — *@back-dev*
 - [x] **T8.6** Backup & Recovery Verification (`arta_pre_migration_backup.json` + PITR recommendation) — *@back-dev*
 - [x] **T8.7** Pre-Deployment Readiness Audit (`DEPLOYMENT_PLAN.md`, `DEPLOYMENT_ROLLBACK_PLAN.md`) — *@back-dev*
@@ -69,7 +69,7 @@
 - [x] **T9.4** Environment Configuration (`VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY` in Preview & Production, `vercel.json`) — *@back-dev*
 - [x] **T9.5** Vercel Preview Deployment (`dpl_4jBiTs4Ds4vnZ7mBFFwgZMcqsy9z`) — *@back-dev*
 - [x] **T9.6** Preview Acceptance Testing (Vercel curl 200 + Local Prod Build Headed Chrome) — *@back-dev*
-- [x] **T9.7** Production Cutover Readiness (`docs/VERCEL_PREVIEW_REPORT.md`, V1 Rollback Target `dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY` recorded) — *@back-dev*
+- [x] **T9.7** Production Cutover Readiness (`docs/audits/VERCEL_PREVIEW_REPORT.md`, V1 Rollback Target `dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY` recorded) — *@back-dev*
 
 ## PHASE 10 — Autonomous Preview Acceptance, Production Cutover & Post-Deploy Verification
 - [x] **T10.1** Phase A: Fix `320px` Mobile Floating Pill Dock overflow (`AppShell.tsx`) + Functional QA (`Auth`, 10 pages, Light/Dark, Privacy, `0` console errors, `build` & `22/22` Vitest) — *@front-dev*

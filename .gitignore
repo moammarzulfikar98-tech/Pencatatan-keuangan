@@ -27,3 +27,8 @@ docs/qa_shots_*/
 docs/qa_full_audit/
 docs/prototype_swiss_alternatives.html
 prototypes/
+
+# Local QA artifacts
+docs/qa_sidebar_synthetic/
+.release-notes-*.md
+.vscode/

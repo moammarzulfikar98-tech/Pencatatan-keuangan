@@ -44,7 +44,7 @@ Account balances still include ledger movements because they affect the source a
 
 ## Confirmed defect
 
-See `docs/AUDIT_BUG_REGISTRY.md` for reproduction, root cause, fix, regression test, and retest.
+See `docs/audits/AUDIT_BUG_REGISTRY.md` for reproduction, root cause, fix, regression test, and retest.
 
 - `AUD-ARCH-001` — HIGH — FIXED.
 

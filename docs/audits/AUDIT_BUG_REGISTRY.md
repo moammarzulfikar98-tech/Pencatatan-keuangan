@@ -20,4 +20,4 @@ Audit baseline: `478ef15bf939c5e60abf1e10e6b4c28046e2a260`
 
 ## Audit disposition
 
-No other confirmed production defect was changed in this batch. Items lacking safe authenticated evidence are recorded as NOT VERIFIED in `docs/FULL_SYSTEM_AUDIT_V2_6_1.md`, not treated as defects.
+No other confirmed production defect was changed in this batch. Items lacking safe authenticated evidence are recorded as NOT VERIFIED in `docs/audits/FULL_SYSTEM_AUDIT_V2_6_1.md`, not treated as defects.
