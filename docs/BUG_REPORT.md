@@ -55,6 +55,17 @@
 - **Fix & Regression Test:** Masker `tickFormatter` ke `'•••'` saat `privacyMode === true` di `DashboardPage.tsx` & `AnalyticsPage.tsx`.
 - **Retest Status:** `PASS` — Terverifikasi pada production `dpl_Ej2E5zWhZNUbxUpChbXLTNqVcaqu`: label sumbu-Y termasker `•••`.
 
+## Phase 14 QA Blocker
+- **Defect ID:** `BLOCKER-P14-01`
+- **Severity:** High (release gate)
+- **Affected component:** Authenticated headed-browser QA environment
+- **Reproduction:** Open local preview or production in the managed headed browser; no valid isolated QA session is available. Existing `docs/qa_sidebar/desktop-expanded.png` and `desktop-collapsed.png` captured `ERR_CONNECTION_REFUSED`, not application UI.
+- **Expected:** Authenticated isolated QA session available for sidebar navigation, persistence, keyboard, modal, theme, breakpoint, and long-amount verification.
+- **Actual:** AuthPage renders; authenticated sidebar states cannot be exercised without secure credentials/session.
+- **Resolution status:** Open. No auth bypass, password guessing, manual credential entry, or production mutation performed.
+- **Owner:** @back-dev / @web-designer
+- **Release impact:** T14.4–T14.6 blocked; no commit/push/deployment until retest evidence exists.
+
 ### Template Entri Bug
 - **Defect ID:** `BUG-P13-XX`
 - **Severity:** `Critical | High | Medium | Low`

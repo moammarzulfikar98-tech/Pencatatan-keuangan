@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   LayoutDashboard,
   ReceiptText,
@@ -16,7 +16,7 @@ import {
   Eye,
   EyeOff,
   LogOut,
-  ChevronDown,
+  PanelLeftClose, PanelLeftOpen,
   Menu,
   X,
 } from 'lucide-react';
@@ -89,38 +89,43 @@ export function AppShell({
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<'planning' | 'reports' | null>(null);
-  const dockRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dockRef.current && !dockRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem('arta_sidebar_collapsed') === 'true'; } catch { return false; }
+  });
+  function toggleSidebar() {
+    setCollapsed(!collapsed);
+    try { localStorage.setItem('arta_sidebar_collapsed', String(!collapsed)); } catch { /* Storage optional. */ }
+  }
   const handleSelectNav = (page: ActivePage) => {
     onNavigate(page);
-    setOpenDropdown(null);
     setMobileMenuOpen(false);
   };
 
-  const isPlanningActive = PLANNING_ITEMS.some((i) => i.id === activePage);
-  const isReportActive = REPORT_ITEMS.some((i) => i.id === activePage);
-
+  const labels: Partial<Record<ActivePage, string>> = { budgets: 'Anggaran Bulanan', reminders: 'Tagihan & Cicilan', gifts: 'Rencana Hadiah', analytics: 'Analitik', settings: 'Pengaturan' };
+  const groups = [['Utama', ALL_NAV_ITEMS.slice(0, 3)], ['Perencanaan', PLANNING_ITEMS], ['Laporan', REPORT_ITEMS.slice(0, 2)], ['Akun', REPORT_ITEMS.slice(2)]] as const;
   return (
-    <div className="min-h-screen bg-arta-bg text-arta-fg transition-colors">
-      <div className="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-9 pt-5 sm:pt-7 pb-[calc(9rem+env(safe-area-inset-bottom))] lg:pb-16">
+    <div className={cn('min-h-screen bg-arta-bg text-arta-fg lg:grid motion-safe:transition-[grid-template-columns]', collapsed ? 'lg:grid-cols-[72px_minmax(0,1fr)]' : 'lg:grid-cols-[248px_minmax(0,1fr)]')}>
+      <aside className="hidden lg:flex sticky top-0 h-dvh overflow-y-auto flex-col bg-arta-surface border-r border-arta-border px-3 py-5">
+        <div className="flex items-center justify-between mb-5">
+          {!collapsed && <div className="pl-2"><div className="font-serif text-[28px]">Arta.</div><small className="text-arta-muted">Personal Wealth &amp; Cash Flow</small></div>}
+          <button onClick={toggleSidebar} aria-expanded={!collapsed} aria-controls="desktop-nav" aria-label={collapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'} className="grid place-items-center h-11 w-11 rounded-control hover:bg-arta-elevated">{collapsed ? <PanelLeftOpen size={18}/> : <PanelLeftClose size={18}/>}</button>
+        </div>
+        <nav id="desktop-nav" aria-label="Navigasi utama" className="flex flex-1 flex-col gap-4">
+          {groups.map(([group, items]) => <section key={group} aria-label={group} className={group === 'Akun' ? 'mt-auto border-t border-arta-border pt-3' : ''}>
+            {!collapsed && group !== 'Akun' && <p className="px-3 mb-1 text-xs text-arta-muted">{group}</p>}
+            {items.map(({id,label,icon: Icon}) => <button key={id} title={collapsed ? labels[id] ?? label : undefined} aria-label={labels[id] ?? label} aria-current={activePage === id ? 'page' : undefined} onClick={() => handleSelectNav(id)} className={cn('flex items-center gap-3 h-11 w-full rounded-control border-l-2 hover:bg-arta-elevated focus-visible:outline-current', collapsed ? 'justify-center' : 'px-3', id === activePage ? 'bg-arta-elevated border-arta-fg font-semibold' : 'border-transparent')}><Icon className="w-[18px] h-[18px] shrink-0"/>{!collapsed && <span className="text-sm">{labels[id] ?? label}</span>}</button>)}
+          </section>)}
+        </nav>
+        <button onClick={signOut} aria-label="Keluar" title="Keluar" className={cn('flex items-center gap-3 h-11 shrink-0 rounded-control text-sm hover:bg-arta-elevated',collapsed ? 'justify-center' : 'px-3')}><LogOut size={18}/>{!collapsed && 'Keluar'}</button>
+      </aside>
+      <div className="w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-9 pt-5 sm:pt-7 pb-[calc(9rem+env(safe-area-inset-bottom))] lg:pb-16">
         {/* LUXURY EDITORIAL HEADER + FLOATING PILL NAV DOCK */}
         <header className="flex items-center justify-between gap-4 mb-7 sm:mb-9">
           {/* Brand Wordmark */}
           <button
             type="button"
             onClick={() => handleSelectNav('dashboard')}
-            className="flex items-center gap-3 text-left group shrink-0"
+            className="flex items-center gap-3 text-left group shrink-0 lg:hidden"
           >
             <div className="w-[38px] h-[38px] rounded-full border border-arta-border bg-arta-surface shadow-lux grid place-items-center transition-transform group-hover:scale-105">
               <svg
@@ -140,140 +145,7 @@ export function AppShell({
             </span>
           </button>
 
-          {/* Desktop Floating Pill Navigation Dock */}
-          <nav
-            ref={dockRef}
-            aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-arta-surface border border-arta-border shadow-lux relative"
-          >
-            <button
-              type="button"
-              onClick={() => handleSelectNav('dashboard')}
-              className={cn(
-                'px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors',
-                activePage === 'dashboard'
-                  ? 'bg-arta-primary text-arta-primary-fg'
-                  : 'text-arta-muted hover:text-arta-fg'
-              )}
-            >
-              Beranda
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSelectNav('transactions')}
-              className={cn(
-                'px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors',
-                activePage === 'transactions'
-                  ? 'bg-arta-primary text-arta-primary-fg'
-                  : 'text-arta-muted hover:text-arta-fg'
-              )}
-            >
-              Transaksi
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSelectNav('accounts')}
-              className={cn(
-                'px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-colors',
-                activePage === 'accounts'
-                  ? 'bg-arta-primary text-arta-primary-fg'
-                  : 'text-arta-muted hover:text-arta-fg'
-              )}
-            >
-              Dompet &amp; Rekening
-            </button>
-
-            {/* Perencanaan Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown((prev) => (prev === 'planning' ? null : 'planning'))
-                }
-                aria-expanded={openDropdown === 'planning'}
-                className={cn(
-                  'inline-flex items-center gap-1 px-4 py-2 rounded-full text-[13px] font-semibold transition-colors',
-                  isPlanningActive
-                    ? 'bg-arta-primary text-arta-primary-fg'
-                    : 'text-arta-muted hover:text-arta-fg'
-                )}
-              >
-                Perencanaan <ChevronDown className="w-3.5 h-3.5 opacity-75" />
-              </button>
-
-              {openDropdown === 'planning' && (
-                <div className="absolute left-0 top-full mt-2.5 w-52 p-1.5 rounded-card bg-arta-surface border border-arta-border shadow-lux z-40">
-                  {PLANNING_ITEMS.map((item) => {
-                    const Icon = item.icon;
-                    const active = activePage === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleSelectNav(item.id)}
-                        className={cn(
-                          'w-full flex items-center gap-2.5 px-3 py-2 rounded-control text-xs font-medium transition-colors',
-                          active
-                            ? 'bg-arta-elevated text-arta-fg font-semibold'
-                            : 'text-arta-muted hover:text-arta-fg hover:bg-arta-elevated/60'
-                        )}
-                      >
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Analitik & Pengaturan Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown((prev) => (prev === 'reports' ? null : 'reports'))
-                }
-                aria-expanded={openDropdown === 'reports'}
-                className={cn(
-                  'inline-flex items-center gap-1 px-4 py-2 rounded-full text-[13px] font-semibold transition-colors',
-                  isReportActive
-                    ? 'bg-arta-primary text-arta-primary-fg'
-                    : 'text-arta-muted hover:text-arta-fg'
-                )}
-              >
-                Analitik <ChevronDown className="w-3.5 h-3.5 opacity-75" />
-              </button>
-
-              {openDropdown === 'reports' && (
-                <div className="absolute right-0 top-full mt-2.5 w-52 p-1.5 rounded-card bg-arta-surface border border-arta-border shadow-lux z-40">
-                  {REPORT_ITEMS.map((item) => {
-                    const Icon = item.icon;
-                    const active = activePage === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => handleSelectNav(item.id)}
-                        className={cn(
-                          'w-full flex items-center gap-2.5 px-3 py-2 rounded-control text-xs font-medium transition-colors',
-                          active
-                            ? 'bg-arta-elevated text-arta-fg font-semibold'
-                            : 'text-arta-muted hover:text-arta-fg hover:bg-arta-elevated/60'
-                        )}
-                      >
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </nav>
-
+          <span className="hidden lg:block font-serif text-2xl">{labels[activePage] ?? ALL_NAV_ITEMS.find(item => item.id === activePage)?.label}</span>
           {/* Header Right Actions */}
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -306,7 +178,7 @@ export function AppShell({
               title="Pengaturan Akun"
               aria-label="Pengaturan Akun"
               className={cn(
-                'hidden sm:grid w-[38px] h-[38px] rounded-full border border-arta-border bg-arta-surface shadow-lux place-items-center text-arta-fg hover:bg-arta-elevated transition-colors',
+                'hidden sm:grid lg:hidden w-[38px] h-[38px] rounded-full border border-arta-border bg-arta-surface shadow-lux place-items-center text-arta-fg hover:bg-arta-elevated transition-colors',
                 activePage === 'settings' && 'ring-2 ring-arta-primary'
               )}
             >
@@ -318,7 +190,7 @@ export function AppShell({
               onClick={onOpenQuickEntry}
               className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-4 rounded-full bg-arta-primary hover:bg-arta-primary-hover text-arta-primary-fg text-[13px] font-semibold shadow-lux transition-colors"
             >
-              <Plus className="w-3.5 h-3.5" /> Catat
+              <Plus className="w-3.5 h-3.5" /> Catat<span className="hidden lg:inline"> / Transfer</span>
             </button>
 
             <button

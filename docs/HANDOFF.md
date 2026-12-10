@@ -442,3 +442,25 @@
 - Seluruh 20 test cases (`TC-01`–`TC-20`) berstatus **PASS** (100% pass rate untuk test cases aktif; fitur yang memang tidak ada di UI seperti password reset UI, edit tanggal/kategori/rekening transaksi, filter rentang tanggal, & pagination dicatat transparan sebagai **NOT APPLICABLE** di dalam audit).
 - 4 bug ditemukan (`BUG-P13-01` Critical, `BUG-P13-02` Critical, `BUG-P13-03` High, `BUG-P13-04` Low) — seluruhnya diperbaiki, ditambah regression test (`30/30` Vitest PASS), di-deploy ke production (`dpl_Ej2E5zWhZNUbxUpChbXLTNqVcaqu`), di-retest PASS di headed Chrome, dan disinkronkan ke `moammarzulfikar98-tech/Pencatatan-keuangan`.
 - Akun QA terisolasi bersih (`0` rows sisa) dan data pribadi pemilik **100% utuh**.
+
+## [Phase 14 - T14.1–T14.3 Desktop Sidebar Navigation Redesign] — @front-dev
+**Tanggal:** 2026-12-10
+**Status:** **IN REVIEW / BLOCKED** — Implementasi dan automated checks selesai; headed authenticated visual QA belum dapat dilakukan karena sesi Auth QA tidak tersedia. Tidak ada commit, push, atau deployment.
+
+### Implementasi Lokal:
+- `src/components/layout/AppShell.tsx`: Sidebar desktop 248px expanded / 72px collapsed mulai `lg` (1024px), grup Utama/Perencanaan/Laporan/Akun, active state `aria-current`, collapse `aria-expanded`, accessible labels/tooltips, Keluar, top bar tunggal, dan `localStorage` key `arta_sidebar_collapsed`.
+- `src/pages/DashboardPage.tsx` + `src/index.css`: Layout split memakai container width (`arta-split`) agar sidebar tidak menjepit grafik; nominal hero panjang memakai `min-w-0`, `overflow-wrap:anywhere`, dan responsive font tanpa ellipsis. Mobile branch tetap `lg:hidden` dengan bottom dock/menu sheet.
+- `docs/DESIGN_SYSTEM.md`, `docs/DESKTOP_SIDEBAR_ACCEPTANCE.md`, `docs/AUTONOMOUS_WORKFLOW.md`, `docs/TASK_BOARD.md` diperbarui.
+
+### Verifikasi:
+- `npm run build`: **PASS** (fresh, exit 0).
+- `npx vitest run`: **30/30 PASS** (6 test files).
+- `git diff --check`: **PASS** (hanya line-ending warnings).
+- `git status --short`: perubahan lokal belum commit; QA screenshots ada di `docs/qa_sidebar/`.
+- AuthPage headed smoke: **PASS** (`overflowX=false`, console errors `0`); sidebar authenticated states **NOT VERIFIED**.
+- `T14.4`: **BLOCKED** — memerlukan sesi akun QA terisolasi melalui vault/secure browser session; tidak meminta atau mengetik kredensial di chat.
+
+### Handoff:
+- `@web-designer`: verifikasi headed QA setelah sesi Auth QA tersedia pada 1920/1440/1280/1024/1023/768/430/390/375/320, Light/Dark, expanded/collapsed, navigation, persistence, keyboard, modal, dan nominal panjang.
+- `@feature-analyst`: tahan final acceptance sampai `T14.4` pass.
+- `@back-dev`: jangan commit/push/deploy hingga T14.4 dan cross-agent review pass.

@@ -19,7 +19,7 @@ import {
 import { useArtaData } from '@/hooks/useArtaData';
 import { MoneyText } from '@/components/ui/MoneyText';
 import { SelectField } from '@/components/ui/SelectField';
-import { buildSixMonthSeries, formatRupiah, cn } from '@/lib/utils';
+import { buildSixMonthSeries, formatCompactRupiah, formatRupiah, cn } from '@/lib/utils';
 import type { ActivePage } from '@/components/layout/AppShell';
 
 const INSTANT_CHIPS = [
@@ -143,9 +143,9 @@ export function DashboardPage({
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 [container-type:inline-size]">
       {/* SPLIT LUXURY HERO */}
-      <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-7 items-stretch">
+      <section className="grid grid-cols-1 arta-split gap-7 items-stretch">
         {/* LEFT HERO CARD: Net Worth + Trio Metrics + Dual-Line Spline Chart + Quick Entry */}
         <div className="bg-arta-surface border border-arta-border rounded-lux p-6 sm:p-8 shadow-lux flex flex-col justify-between">
           <div>
@@ -162,7 +162,7 @@ export function DashboardPage({
               </span>
             </div>
 
-            <div className="font-serif font-numeric text-[38px] sm:text-[52px] leading-[1.05] tracking-[-0.02em] text-arta-fg mt-1.5 mb-3.5">
+            <div className="min-w-0 [overflow-wrap:anywhere] font-serif font-numeric text-[clamp(28px,10vw,38px)] sm:text-[52px] leading-[1.05] tracking-[-0.02em] text-arta-fg mt-1.5 mb-3.5">
               <MoneyText amount={netWorth.netWorth} privacy={privacyMode} />
             </div>
 
@@ -250,7 +250,7 @@ export function DashboardPage({
                         tickLine={false}
                         axisLine={false}
                         tickFormatter={(v) =>
-                          privacyMode ? '•••' : v === 0 ? '0' : `${Math.round(v / 1000)}k`
+                          privacyMode ? '•••' : formatCompactRupiah(Number(v))
                         }
                       />
                       <Tooltip
@@ -317,7 +317,7 @@ export function DashboardPage({
               <button
                 type="button"
                 onClick={onOpenQuickEntry}
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-arta-primary hover:bg-arta-primary-hover text-arta-primary-fg text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-arta-primary hover:bg-arta-primary-hover text-arta-primary-fg text-xs font-semibold transition-colors lg:hidden"
               >
                 <Plus className="w-3.5 h-3.5" /> Catat / Transfer
               </button>

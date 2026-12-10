@@ -105,3 +105,13 @@
 - [x] **T13.5** Backend Ledger, Security/RLS Verification & Bug Fix Cycle (`BUG-P13-01..04` fixed, `30/30` Vitest PASS, deployed `dpl_Ej2E5zWhZNUbxUpChbXLTNqVcaqu`, retested PASS, pushed to `moammarzulfikar98-tech/Pencatatan-keuangan`) — *@back-dev* & *@front-dev*
 - [x] **T13.6** Isolated QA Data Cleanup & Final Database Integrity Check (`anon=0`, `cross-user=0`, QA account `0` rows after cleanup, owner account 100% intact) — *@back-dev*
 - [x] **T13.7** Consolidated Phase 13 Final Audit Report — *@feature-analyst*
+
+## PHASE 14 — Desktop Sidebar Navigation Redesign
+- [x] **T14.1** Source Inspection & Acceptance Matrix (`DESKTOP_SIDEBAR_ACCEPTANCE.md`) — *@feature-analyst* & *@web-designer*
+- [x] **T14.2** Desktop Sidebar/Top Bar Implementation (248px/72px, 1024px breakpoint, localStorage collapse, content-width layout, mobile preservation) — *@front-dev*
+- [x] **T14.3** Automated Verification (`30/30` Vitest, production build, `git diff --check`) — *@front-dev* & *@feature-analyst*
+- [ ] **T14.4** Headed Browser Visual & Functional QA (10 viewports, Light/Dark, expanded/collapsed, navigation, keyboard, persistence, 320px nominal) — *@web-designer* & *@front-dev* — **BLOCKED: isolated Auth QA session unavailable**
+- [ ] **T14.5** Cross-Agent Review & Defect Retest — *@feature-analyst* & *@web-designer*
+- [ ] **T14.6** Final Report & Production Readiness Decision — *@feature-analyst* — **BLOCKED by T14.4**
+- [ ] **T14.7** Commit/Push/Deployment — **NOT AUTHORIZED by current mission; do not execute** — *@back-dev* **BLOCKED**
+- **Current status:** IN REVIEW / BLOCKED at headed authenticated browser QA. No commit, push, or deployment performed.

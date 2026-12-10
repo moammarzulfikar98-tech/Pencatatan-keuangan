@@ -28,3 +28,10 @@ Project-level working instructions for all agents (`@feature-analyst`, `@web-des
 - Never delete V1 rollback deployments (`dpl_HRu7aWnggyQPBYrSc35mpFn5Y7XY`).
 - Never modify global Hermes or 9Router configuration.
 - Never use Desktop Computer Use or PyAutoGUI; use Chrome DevTools / headed browser automation.
+
+## 5. Current Autonomous Mission — Phase 14 Sidebar
+- Treat `docs/DESKTOP_SIDEBAR_ACCEPTANCE.md` as the acceptance source of truth.
+- `T14.4` requires an authenticated, isolated QA browser session before visual PASS; AuthPage-only smoke testing is insufficient.
+- Do not type, request, or expose passwords in chat. Use an existing secure vault/session or report the blocker after completing all non-auth work.
+- Do not commit, push, or deploy the sidebar until T14.4 and cross-agent review pass. Update `TASK_BOARD.md`, `HANDOFF.md`, and `docs/DESKTOP_SIDEBAR_FINAL_REPORT.md` with evidence and limitations.
+- Completion claims require fresh output from build, tests, `git diff --check`, `git status --short`, and headed browser evidence.
