@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.6.0-141414?style=flat-square" alt="Version v2.6.0" />
+  <img src="https://img.shields.io/badge/Version-v2.6.1-141414?style=flat-square" alt="Version v2.6.1" />
   <img src="https://img.shields.io/badge/Tests-31%2F31%20PASS-648C78?style=flat-square" alt="Tests 31/31 PASS" />
   <img src="https://img.shields.io/badge/Build-Vite%208%20PASS-141414?style=flat-square" alt="Build PASS" />
   <img src="https://img.shields.io/badge/React-19-292524?style=flat-square" alt="React 19" />
@@ -67,6 +67,13 @@
 - **Mobile Experience:** Existing mobile header, floating bottom dock, menu sheet, and safe-area spacing remain intentionally preserved.
 
 ---
+
+## What's New in v2.6.1
+
+- Local installation hotfix for downloaded ZIP workflows.
+- `START_ARTA.bat` validates Node.js, npm, `.env.local`/`.env` priority, and placeholder configuration.
+- Missing Supabase configuration renders a guided `SetupRequired` screen instead of a blank page.
+- `README.md` includes Windows ZIP installation and local environment setup instructions.
 
 ## What's New in v2.6.0
 

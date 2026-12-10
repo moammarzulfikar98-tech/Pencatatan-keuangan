@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.6.0**.
+- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.6.1**.
 - **Deskripsi & Tujuan Utama:** Aplikasi web manajemen keuangan pribadi (*personal finance management*) yang dibangun ulang dari nol (*total rebuild*) untuk menggantikan aplikasi V1 (Vanilla JS single-file dengan rekening hardcoded) menjadi aplikasi modern berbasis React + TypeScript dengan desain *Luxury Minimalist* (*Monochrome Edition — Alternative C*).
 - **Permasalahan yang Diselesaikan:**
   1. Menghilangkan keterbatasan 5 rekening hardcoded (`BCA`, `SeaBank`, `Bibit`, `E-Wallet`, `Tunai`) pada V1 menjadi sistem rekening/dompet dinamis yang spesifik per pengguna (*user-specific*) dan tersinkronisasi di cloud.

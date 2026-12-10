@@ -1,5 +1,19 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## [v2.6.1] — 2026-12-10 (Local Installation Hotfix)
+
+### Fixed
+- `START_ARTA.bat` now validates Node.js, npm, `.env.local`/`.env` priority, and placeholder Supabase configuration before starting Vite.
+- Missing Supabase configuration now renders the guided `SetupRequired` screen instead of failing with a blank page.
+- Downloaded ZIP installation instructions now document environment setup and safe browser-key boundaries.
+
+### Quality Assurance
+- Installation fix is present on `main` at commit `a07e1739a83447800e8af190bf922609b77566e5`.
+- No database, RLS, authentication-flow, or financial-ledger changes.
+- Real-authenticated QA remains a separate pending limitation.
+
+---
+
 ## [v2.6.0] — 2026-12-10 (Responsive Desktop Sidebar Navigation)
 
 ### Added
