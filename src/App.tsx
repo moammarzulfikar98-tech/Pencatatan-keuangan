@@ -17,6 +17,8 @@ import { AnalyticsPage } from '@/pages/AnalyticsPage';
 import { ArchivePage } from '@/pages/ArchivePage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { QuickTransactionModal } from '@/components/modals/QuickTransactionModal';
+import { SetupRequired } from '@/components/SetupRequired';
+import { hasSupabaseConfig } from '@/config/env';
 
 function MainApp() {
   const { user, loading } = useAuth();
@@ -107,6 +109,8 @@ function MainApp() {
 }
 
 export default function App() {
+  if (!hasSupabaseConfig) return <SetupRequired />;
+
   return (
     <ThemeProvider>
       <ToastProvider>

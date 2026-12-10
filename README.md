@@ -231,6 +231,18 @@ arta-finance-rebuild/
 
 ### Installation & Local Development
 
+#### Option A — GitHub Download ZIP (Windows)
+
+1. Open the repository on GitHub, select **Code → Download ZIP**, then extract the ZIP.
+2. Install Node.js LTS (20+), then double-click `START_ARTA.bat`.
+3. If configuration is missing, the launcher detects `.env.local` or `.env`, explains the setup, and can create `.env.local` from `.env.example`.
+4. Open `.env.local` and replace both placeholders with your Supabase project URL and publishable/anon key. Run `START_ARTA.bat` again.
+5. Never add `.env` or `.env.local` to Git. Never use a `service_role` key in the browser.
+
+The app also renders a setup screen instead of a blank page when Supabase configuration is absent.
+
+#### Option B — Terminal
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan.git
@@ -241,7 +253,7 @@ npm install
 
 # 3. Configure environment variables
 cp .env.example .env.local
-# Edit .env.local with your Supabase credentials
+# Edit .env.local with your Supabase URL and publishable/anon key
 
 # 4. Start the development server
 npm run dev
@@ -253,7 +265,7 @@ npm test
 npm run build
 ```
 
-> On Windows, `START_ARTA.bat` is also included for one-click local launch with automatic Node/npm and port checks.
+> On Windows, `START_ARTA.bat` performs Node/npm checks, detects `.env.local`/`.env`, validates the required variable names, and selects an available port.
 
 ---
 

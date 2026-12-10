@@ -1,6 +1,8 @@
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 
+const missingConfig = 'Supabase belum dikonfigurasi. Isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di .env.local.';
+
 export interface AuthResult {
   user: User | null;
   session: Session | null;
@@ -9,6 +11,7 @@ export interface AuthResult {
 
 export const authService = {
   async signIn(email: string, password: string): Promise<AuthResult> {
+    if (!supabase) return { user: null, session: null, error: missingConfig };
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
