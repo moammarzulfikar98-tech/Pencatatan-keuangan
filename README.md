@@ -62,41 +62,92 @@
 - **Authentication & Row-Level Security:** Email/password authentication with protected routes and strict `auth.uid() = user_id` database isolation.
 - **Light & Dark Mode:** Intentional monochrome surfaces (`#FAFAF9` / `#FFFFFF` in Light Mode; `#101010` / `#181818` in Dark Mode).
 - **Balance Privacy Mode:** One-tap masking (`Rp ••••••`) across dashboards, charts, account cards, and savings progress previews.
-- **Responsive Design:** Adaptive Floating Pill Navigation Dock on desktop and mobile, verified from `320px` to `1440px+` viewports.
+- **Desktop Sidebar Navigation:** Persistent grouped navigation at `1024px+`, expanded `248px` or collapsed `72px`, with accessible active states, keyboard focus, tooltips, and `localStorage` preference persistence.
+- **Responsive Dashboard:** Content-aware split layout, safe large-amount wrapping, localized compact Rupiah chart-axis labels, and one desktop transaction CTA.
+- **Mobile Experience:** Existing mobile header, floating bottom dock, menu sheet, and safe-area spacing remain intentionally preserved.
 
 ---
 
-## Application Screenshots
+## What's New in v2.6.0
 
-> All screenshots below use synthetic demonstration data. No personal financial records or credentials are exposed.
+- Responsive desktop sidebar navigation replaces the former desktop floating dock.
+- Persistent `248px` / `72px` sidebar collapse preference.
+- Grouped navigation for core, planning, reporting, and account actions.
+- Dashboard split layout now follows available content width rather than viewport assumptions.
+- Financial amounts wrap safely; chart axes use localized compact Rupiah notation.
+- Desktop transaction actions are consolidated without removing mobile quick entry.
 
-### Light Mode vs. Dark Mode
+## Desktop Experience
 
-| Desktop — Light Mode | Desktop — Dark Mode |
+At `1024px` and above, Arta uses a persistent sidebar:
+
+- **Expanded:** `248px`; **collapsed:** `72px`.
+- Groups: Utama, Perencanaan, Laporan, and Akun.
+- Active navigation uses `aria-current="page"`; collapse control exposes `aria-expanded`.
+- Collapsed items retain accessible labels and native tooltips.
+- Collapse preference persists in `localStorage`.
+- Light and Dark Mode share the same layout and semantic color system.
+
+| Expanded — Light | Expanded — Dark |
 |---|---|
-| ![Dashboard Light Mode](docs/screenshots/dashboard-light.png) | ![Dashboard Dark Mode](docs/screenshots/dashboard-dark.png) |
+| ![Expanded desktop sidebar light](docs/screenshots/dashboard-light.png) | ![Expanded desktop sidebar dark](docs/screenshots/dashboard-dark.png) |
 
-### Mobile Experience & Core Modules
-
-| Mobile Dashboard (`375px`) | Accounts & Wallets |
+| Collapsed — Light | Collapsed — Dark |
 |---|---|
-| ![Mobile Dashboard](docs/screenshots/mobile-dashboard.png) | ![Accounts and Wallets](docs/screenshots/accounts.png) |
+| ![Collapsed desktop sidebar light](docs/screenshots/dashboard-sidebar-collapsed.png) | ![Collapsed desktop sidebar dark](docs/screenshots/dashboard-sidebar-collapsed-dark.png) |
 
-| Transactions Ledger | Budget Management |
+## Mobile Experience
+
+Below `1024px`, the existing mobile interaction model remains intact:
+
+- Mobile-first header and menu sheet.
+- Floating bottom navigation dock.
+- Safe-area support for gesture-navigation devices.
+- Responsive financial typography and no horizontal overflow.
+
+| Dashboard — Light | Dashboard — Dark | Menu Sheet |
+|---|---|---|
+| ![Mobile dashboard light](docs/screenshots/mobile-dashboard.png) | ![Mobile dashboard dark](docs/screenshots/mobile-dashboard-dark.png) | ![Mobile navigation menu](docs/screenshots/mobile-navigation.png) |
+
+## Application Gallery
+
+> All screenshots use synthetic demonstration data. No personal financial records, credentials, or production-authenticated captures are included.
+
+### Dashboard & Navigation
+
+| Dashboard | Collapsed Sidebar | Mobile Transactions |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard-light.png) | ![Collapsed sidebar](docs/screenshots/dashboard-sidebar-collapsed.png) | ![Mobile transactions](docs/screenshots/mobile-transactions.png) |
+
+### Transactions & Accounts
+
+| Transactions | Accounts | Mobile Accounts |
+|---|---|---|
+| ![Transactions ledger](docs/screenshots/transactions.png) | ![Accounts and wallets](docs/screenshots/accounts.png) | ![Mobile accounts](docs/screenshots/mobile-accounts.png) |
+
+### Budgeting & Savings
+
+| Budgets | Goals | Savings Progress |
+|---|---|---|
+| ![Budget management](docs/screenshots/budgets.png) | ![Savings goals](docs/screenshots/goals.png) | ![Savings progress preview](docs/screenshots/savings-progress-preview.png) |
+
+### Bills & Gift Planning
+
+| Bills & Reminders | Gift Planner |
 |---|---|
-| ![Transactions](docs/screenshots/transactions.png) | ![Budgets](docs/screenshots/budgets.png) |
-
-### Savings Goals & Real-Time Progress Preview
-
-| Savings Goals | Real-Time Deposit Progress Preview |
-|---|---|
-| ![Savings Goals](docs/screenshots/goals.png) | ![Savings Progress Preview](docs/screenshots/savings-progress-preview.png) |
+| ![Payment reminders](docs/screenshots/reminders.png) | ![Gift planner](docs/screenshots/gifts.png) |
 
 ### Financial Analytics
 
-| 6-Month Cash Flow (Dual-Line Spline Area) | Expense Category Distribution (Muted Donut) |
+| Cash Flow | Expense Distribution |
 |---|---|
-| ![Cash Flow Area Chart](docs/screenshots/analytics-cashflow.png) | ![Expense Donut Chart](docs/screenshots/analytics-donut.png) |
+| ![Six-month cash flow](docs/screenshots/analytics-cashflow.png) | ![Expense category donut](docs/screenshots/analytics-donut.png) |
+
+### Settings & Privacy
+
+| Settings | Archive |
+|---|---|
+| ![Settings](docs/screenshots/settings.png) | ![Monthly archive](docs/screenshots/archive.png) |
 
 ---
 
@@ -146,7 +197,7 @@ arta-finance-rebuild/
 │   └── ...                  # Audit, schema, migration, security & QA reports
 ├── src/
 │   ├── components/
-│   │   ├── layout/          # AppShell (Floating Pill Dock desktop & mobile)
+│   │   ├── layout/          # AppShell (persistent desktop sidebar + mobile dock)
 │   │   ├── modals/          # AccountFormModal, BalanceAdjustmentModal, QuickTransactionModal
 │   │   └── ui/              # Modal, SelectField, AccountBadge, EmptyState, MoneyText
 │   ├── hooks/               # useArtaData, useAuth, useTheme, useToast
@@ -246,13 +297,12 @@ The `supabase/migrations/` directory contains the incremental migrations introdu
 
 Automated unit and integration tests are powered by **Vitest** (`npx vitest run`):
 
-- **Current Status:** **29 / 29 tests PASS** across **6 test files**:
-  - `src/services/ledgerEngine.test.ts` — Account balances, Net Worth (`Assets - Liabilities`), transfer exclusion, and budget status evaluation.
-  - `src/services/accountRepository.test.ts` — Custom account creation, user isolation, archive/restore lifecycle.
-  - `src/types/schemas.test.ts` — Zod validation for accounts, transactions, transfers, budgets, goals, gifts, and reminders.
-  - `src/lib/chartSeries.test.ts` — 6-month continuous series aggregation and internal transfer exclusion.
-  - `src/lib/savingsProgress.test.ts` — Real-time deposit/withdrawal progress calculations, `>=100%` achievement, zero-target safety, and validation rules.
-  - `src/services/rlsSecurity.test.ts` — RLS remediation policy contract verification.
+- **Current Status:** **31 / 31 tests PASS** across **7 test files**:
+  - Existing ledger, repository, schema, chart-series, savings-progress, and RLS contract tests.
+  - `tests/fixtures/dashboardSynthetic.test.ts` — Reconciled synthetic accounts, transactions, dashboard summary, chart, and activity fixtures.
+- **Synthetic visual QA:** Completed on browser-rendered source UI across desktop/mobile Light and Dark Mode; screenshots are synthetic-only.
+- **Real-auth QA:** Pending. Synthetic UI QA does not substitute for authenticated production regression testing.
+- **Production safety:** No database, authentication, RLS, or financial ledger changes in v2.6.0.
 
 ---
 
