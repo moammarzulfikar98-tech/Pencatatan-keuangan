@@ -1,5 +1,17 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## [v2.6.2] — 2026-12-10 (Archive Cashflow Integrity Fix)
+
+### Fixed
+- Monthly Archive now excludes internal transfers and savings-goal deposits/withdrawals from consumer income and expense totals via shared ledger classification.
+
+### Quality Assurance
+- Added regression coverage for Archive aggregation in `src/services/ledgerEngine.test.ts`.
+- Full audit identified no database, RLS, authentication-flow, or schema changes.
+- Authenticated production, fresh ZIP browser startup, and fresh responsive visual QA remain separately documented as NOT VERIFIED.
+
+---
+
 ## [v2.6.1] — 2026-12-10 (Local Installation Hotfix)
 
 ### Fixed

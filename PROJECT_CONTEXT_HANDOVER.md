@@ -6,7 +6,7 @@
 
 ## 1. Project Overview
 
-- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.6.1**.
+- **Nama Project:** Arta (`arta-finance-rebuild` / *Arta — Personal Wealth & Cash Flow*), versi rilis **v2.6.2**.
 - **Deskripsi & Tujuan Utama:** Aplikasi web manajemen keuangan pribadi (*personal finance management*) yang dibangun ulang dari nol (*total rebuild*) untuk menggantikan aplikasi V1 (Vanilla JS single-file dengan rekening hardcoded) menjadi aplikasi modern berbasis React + TypeScript dengan desain *Luxury Minimalist* (*Monochrome Edition — Alternative C*).
 - **Permasalahan yang Diselesaikan:**
   1. Menghilangkan keterbatasan 5 rekening hardcoded (`BCA`, `SeaBank`, `Bibit`, `E-Wallet`, `Tunai`) pada V1 menjadi sistem rekening/dompet dinamis yang spesifik per pengguna (*user-specific*) dan tersinkronisasi di cloud.
@@ -180,7 +180,7 @@ arta-finance-rebuild/
 
 ### D. Broken or Not Working Properly
 - **Tidak ada bug Critical/High terbuka saat ini.** Keempat bug yang ditemukan pada Phase 13 (`BUG-P13-01` s/d `BUG-P13-04`) telah diperbaiki, di-deploy ke production, dan lulus retest.
-- **Catatan inkonsistensi minor pada `ArchivePage.tsx`:** Lihat Section 9.
+- `AUD-ARCH-001` — **FIXED:** Archive kini memakai `summarizeArchiveTransactions()` dan `isInternalLedgerMove()`; transfer internal serta Setor/Cairkan Goal dikecualikan dari total cashflow konsumtif. Regression test tersedia di `src/services/ledgerEngine.test.ts`.
 
 ---
 
@@ -257,8 +257,7 @@ Seluruh 6 tabel aplikasi terikat ke `auth.users(id)` melalui kolom `user_id UUID
 ## 9. Known Issues and Technical Debt
 
 ### 9.1 Masalah yang Sudah Terverifikasi dari Inspeksi Kode & Audit Aktual
-1. **Inkonsistensi Perhitungan pada `ArchivePage.tsx` (Verified Code Inspection):**
-   - `src/pages/ArchivePage.tsx` (baris 25–26) menjumlahkan seluruh `tx.type === 'income'` dan `expense` per bulan **tanpa** memanggil `isInternalLedgerMove(tx)`. Akibatnya, transaksi `Transfer` dan `Setor Goal:` / `Cairkan Goal:` masih terhitung sebagai pemasukan/pengeluaran bulanan di halaman **Arsip**, berbeda dengan `DashboardPage` dan `AnalyticsPage` yang sudah mengecualikannya.
+1. **AUD-ARCH-001 — FIXED:** `ArchivePage.tsx` kini memakai `summarizeArchiveTransactions()` dari `ledgerEngine.ts`, yang memanggil `isInternalLedgerMove(tx)`. Transfer internal dan `Setor Goal:` / `Cairkan Goal:` tetap tercatat dalam jumlah mutasi/detail, namun dikecualikan dari total pemasukan/pengeluaran konsumtif. Regression test tersedia di `src/services/ledgerEngine.test.ts`.
 2. **Integritas Relasi Rekening Berbasis Nama (`TEXT`) vs UUID FK:**
    - `transactions.account` dan `goals.account` berelasi via string `name`, bukan foreign key `account_id`. Risiko error bila terjadi perubahan manual langsung di database tanpa melalui `rename_user_account()`.
 3. **Keterbatasan `Privacy Mode` & Layar `320px` (Verified Visual QA Phase 13):**

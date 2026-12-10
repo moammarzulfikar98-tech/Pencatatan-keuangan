@@ -6,6 +6,7 @@ import {
   calculateBudgetStatus,
   calculateMonthlyCashflow,
   calculateNetWorth,
+  summarizeArchiveTransactions,
 } from './ledgerEngine';
 
 describe('ledgerEngine — Financial Business Logic', () => {
@@ -147,6 +148,38 @@ describe('ledgerEngine — Financial Business Logic', () => {
 
     // Total liquid balance (all non-liability accounts: BCA 13jt + Dana Titipan 1.5jt = 14.5jt)
     expect(summary.totalLiquidBalance).toBe(14500000);
+  });
+
+  it('excludes internal transfers and goal movements from archive totals', () => {
+    const summaries = summarizeArchiveTransactions([
+      ...mockTransactions,
+      {
+        id: 101,
+        user_id: 'user-1',
+        type: 'expense',
+        description: 'Setor Goal: Rakit PC QA',
+        amount: 900000,
+        account: 'BCA',
+        category: 'Tabungan',
+        transaction_date: '2026-11-20',
+        created_at: '2026-11-20',
+      },
+      {
+        id: 102,
+        user_id: 'user-1',
+        type: 'income',
+        description: 'Cairkan Goal: Rakit PC QA',
+        amount: 150000,
+        account: 'BCA',
+        category: 'Tabungan',
+        transaction_date: '2026-11-21',
+        created_at: '2026-11-21',
+      },
+    ]);
+
+    expect(summaries).toEqual([
+      { period: '2026-11', income: 10000000, expense: 1800000, count: 7 },
+    ]);
   });
 
   it('calculates monthly cashflow and excludes internal transfers', () => {

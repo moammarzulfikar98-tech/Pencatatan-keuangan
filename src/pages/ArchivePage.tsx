@@ -5,29 +5,16 @@ import { MoneyText } from '@/components/ui/MoneyText';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Modal } from '@/components/ui/Modal';
 import { cn } from '@/lib/utils';
+import { summarizeArchiveTransactions } from '@/services/ledgerEngine';
 
 export function ArchivePage({ privacyMode }: { privacyMode: boolean }) {
   const { transactions } = useArtaData();
   const [selectedPeriod, setSelectedPeriod] = useState<string | null>(null);
 
-  const monthlySummaries = useMemo(() => {
-    const map: Record<
-      string,
-      { period: string; income: number; expense: number; count: number }
-    > = {};
-
-    for (const tx of transactions) {
-      const period = (tx.transaction_date || '').slice(0, 7);
-      if (!period) continue;
-      if (!map[period]) map[period] = { period, income: 0, expense: 0, count: 0 };
-      const amt = Number(tx.amount) || 0;
-      map[period].count += 1;
-      if (tx.type === 'income') map[period].income += amt;
-      else map[period].expense += amt;
-    }
-
-    return Object.values(map).sort((a, b) => b.period.localeCompare(a.period));
-  }, [transactions]);
+  const monthlySummaries = useMemo(
+    () => summarizeArchiveTransactions(transactions),
+    [transactions],
+  );
 
   const detailTransactions = useMemo(() => {
     if (!selectedPeriod) return [];

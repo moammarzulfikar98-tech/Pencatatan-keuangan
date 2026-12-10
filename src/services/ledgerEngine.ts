@@ -45,6 +45,32 @@ export interface BudgetStatusItem {
   status: 'safe' | 'warning' | 'exceeded';
 }
 
+export interface ArchiveMonthlySummary {
+  period: string;
+  income: number;
+  expense: number;
+  count: number;
+}
+
+export function summarizeArchiveTransactions(
+  transactions: Transaction[],
+): ArchiveMonthlySummary[] {
+  const map: Record<string, ArchiveMonthlySummary> = {};
+
+  for (const tx of transactions) {
+    const period = (tx.transaction_date || '').slice(0, 7);
+    if (!period) continue;
+    if (!map[period]) map[period] = { period, income: 0, expense: 0, count: 0 };
+    map[period].count += 1;
+    if (isInternalLedgerMove(tx)) continue;
+    const amount = Number(tx.amount) || 0;
+    if (tx.type === 'income') map[period].income += amount;
+    else map[period].expense += amount;
+  }
+
+  return Object.values(map).sort((a, b) => b.period.localeCompare(a.period));
+}
+
 export function calculateAccountBalance(account: Account, transactions: Transaction[]): number {
   let balance = Number(account.initial_balance) || 0;
   for (const tx of transactions) {
