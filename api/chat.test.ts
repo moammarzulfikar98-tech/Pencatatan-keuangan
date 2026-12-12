@@ -4,7 +4,7 @@ import handler from './chat';
 type MockResponse = {
   statusCode: number;
   body: unknown;
-  setHeader: ReturnType<typeof vi.fn>;
+  setHeader: (name: string, value: string) => void;
   status: (code: number) => MockResponse;
   json: (value: unknown) => MockResponse;
 };
@@ -126,6 +126,34 @@ describe('POST /api/chat', () => {
     await handler(request({ messages: [{ role: 'user', content: 'Halo' }], contextMode: 'general', consent: false }), response);
     expect(response.statusCode).toBe(200);
     expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('/rest/v1/accounts'))).toBe(false);
+  });
+
+  it('loads consented financial context before quota and provider', async () => {
+    const response = makeResponse();
+    await handler(request({ messages: [{ role: 'user', content: 'Keuanganku bulan ini gimana?' }], contextMode: 'financial', consent: true, period: '2026-12' }), response);
+    expect(response.statusCode).toBe(200);
+    const calls = vi.mocked(fetch).mock.calls;
+    const quotaIndex = calls.findIndex(([input]) => String(input).includes('/rest/v1/rpc/consume_ai_quota'));
+    const providerIndex = calls.findIndex(([input]) => String(input).includes('api.groq.com'));
+    expect(calls.some(([input]) => String(input).includes('/rest/v1/accounts'))).toBe(true);
+    expect(quotaIndex).toBeGreaterThan(-1);
+    expect(providerIndex).toBeGreaterThan(quotaIndex);
+    const providerBody = JSON.parse(String(calls[providerIndex]?.[1]?.body));
+    expect(providerBody.messages[0].content).toContain('Konteks finansial terverifikasi');
+  });
+
+  it('fails financial mode before quota when context reads fail', async () => {
+    vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
+      if (String(input).includes('/auth/v1/user')) return new Response(JSON.stringify({ id: 'user-1' }), { status: 200 });
+      if (String(input).includes('/rest/v1/accounts')) return new Response('schema/query failure', { status: 500 });
+      return new Response('unexpected downstream call', { status: 500 });
+    });
+    const response = makeResponse();
+    await handler(request({ messages: [{ role: 'user', content: 'Keuanganku bulan ini gimana?' }], contextMode: 'financial', consent: true, period: '2026-12' }), response);
+    expect(response.statusCode).toBe(502);
+    expect(response.body).toEqual({ error: 'Ringkasan keuangan belum tersedia.' });
+    expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('/rest/v1/rpc/consume_ai_quota'))).toBe(false);
+    expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('api.groq.com'))).toBe(false);
   });
 
   it('treats context as untrusted and rejects arbitrary system or user_id fields', async () => {

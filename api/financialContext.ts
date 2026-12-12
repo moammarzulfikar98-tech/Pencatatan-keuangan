@@ -29,7 +29,7 @@ export async function loadFinancialContext(input: {
   const previousPeriodQuery = `transaction_date=gte.${encodeURIComponent(`${previousPeriod}-01`)}&transaction_date=lt.${encodeURIComponent(nextPeriod(previousPeriod))}`;
   const transactionSelect = 'id,type,description,amount,account,category,transaction_date,created_at';
   const [accounts, allTransactions, transactions, previousTransactions, budgets, goals, reminders] = await Promise.all([
-    get<Account>('accounts', 'id,account_type,initial_balance,initial_balance_date,currency,include_in_net_worth,is_liability,is_archived', userFilter),
+    get<Account>('accounts', 'id,name,account_type,initial_balance,initial_balance_date,currency,include_in_net_worth,is_liability,is_archived', userFilter),
     get<Transaction>('transactions', transactionSelect, userFilter),
     get<Transaction>('transactions', transactionSelect, `${userFilter}&${periodQuery}`),
     get<Transaction>('transactions', transactionSelect, `${userFilter}&${previousPeriodQuery}`),
