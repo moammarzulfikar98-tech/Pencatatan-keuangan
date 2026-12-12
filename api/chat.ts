@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { loadFinancialContext } from './financialContext';
+import { loadFinancialContext } from './financialContext.js';
 
 const MAX_REQUEST_BYTES = 64_000;
 const MAX_MESSAGES = 20;
