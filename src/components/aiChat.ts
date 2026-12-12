@@ -38,8 +38,12 @@ export function buildFinancialContext(input: {
   };
 }
 
-export function canSubmitChat(message: string, loading: boolean): boolean {
-  return Boolean(message.trim()) && !loading;
+export function canSubmitChat(message: string, loading: boolean, remainingQuota: number | null = null): boolean {
+  return Boolean(message.trim()) && !loading && remainingQuota !== 0;
+}
+
+export function quotaIsExhausted(remainingQuota: number | null): boolean {
+  return remainingQuota === 0;
 }
 
 export function createChatPayload(messages: ChatMessage[], includeContext: boolean, context: ArtaFinancialContext | null) {

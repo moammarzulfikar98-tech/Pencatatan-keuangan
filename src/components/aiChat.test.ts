@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildFinancialContext, canSubmitChat, createAssistantRequestPayload, createChatPayload, type ChatMessage } from './aiChat';
+import { buildFinancialContext, canSubmitChat, createAssistantRequestPayload, createChatPayload, quotaIsExhausted, type ChatMessage } from './aiChat';
 import { calculateMonthlyCashflow } from '@/services/ledgerEngine';
 
 const context = buildFinancialContext({ period: '2026-12', netWorth: { totalAssets: 10, totalLiabilities: 2, netWorth: 8, totalLiquidBalance: 9 }, cashflow: { period: '2026-12', income: 4, expense: 1, netCashflow: 3, savingsRate: 75 }, balances: {}, budgetStatuses: [] });
@@ -42,6 +42,13 @@ describe('Arta AI request contract', () => {
       consent: true,
       period: '2026-12',
     });
+  });
+
+  it('blocks submission and labels exhausted quota locally', () => {
+    expect(canSubmitChat('same', false, 0)).toBe(false);
+    expect(canSubmitChat('same', false, 1)).toBe(true);
+    expect(quotaIsExhausted(0)).toBe(true);
+    expect(quotaIsExhausted(null)).toBe(false);
   });
 
   it('keeps duplicate submissions out of payload contract', () => {
