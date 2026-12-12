@@ -1,5 +1,5 @@
-import type { Account, Budget, Goal, PaymentReminder, Transaction } from '../src/types/database';
-import { calculateMonthlyCashflow, calculateNetWorth, isInternalLedgerMove } from '../src/services/ledgerEngine';
+import type { Account, Budget, Goal, PaymentReminder, Transaction } from '../src/types/database.js';
+import { calculateMonthlyCashflow, calculateNetWorth, isInternalLedgerMove } from '../src/services/ledgerEngine.js';
 
 function nextPeriod(period: string): string {
   const [year, month] = period.split('-').map(Number);

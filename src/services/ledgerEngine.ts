@@ -1,4 +1,4 @@
-import type { Account, Budget, Goal, Transaction } from '@/types/database';
+import type { Account, Budget, Goal, Transaction } from '../types/database.js';
 
 export function isInternalLedgerMove(
   tx: Pick<Transaction, 'category' | 'description'>
