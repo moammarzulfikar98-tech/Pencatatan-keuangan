@@ -42,8 +42,18 @@ export function canSubmitChat(message: string, loading: boolean, remainingQuota:
   return Boolean(message.trim()) && !loading && remainingQuota !== 0;
 }
 
+export function isFinancialQuestion(message: string): boolean {
+  return /keuangan|cashflow|pengeluaran|pemasukan|saldo|budget|anggaran|tabungan|tagihan|hemat|kekayaan/i.test(message);
+}
+
 export function quotaIsExhausted(remainingQuota: number | null): boolean {
-  return remainingQuota === 0;
+  return remainingQuota !== null && remainingQuota <= 0;
+}
+
+export function quotaFromResponse(status: number, body: unknown): number | null {
+  if (status !== 429 || !body || typeof body !== 'object') return null;
+  const remaining = (body as { remaining?: unknown }).remaining;
+  return typeof remaining === 'number' && Number.isFinite(remaining) ? Math.max(0, remaining) : null;
 }
 
 export function createChatPayload(messages: ChatMessage[], includeContext: boolean, context: ArtaFinancialContext | null) {

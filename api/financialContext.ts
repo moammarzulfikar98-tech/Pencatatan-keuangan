@@ -22,15 +22,24 @@ export async function loadFinancialContext(input: {
     return (await response.json()) as T[];
   };
 
-  const [accounts, transactions, budgets, goals, reminders] = await Promise.all([
+  const previousPeriod = input.period.endsWith('-01')
+    ? `${Number(input.period.slice(0, 4)) - 1}-12`
+    : `${input.period.slice(0, 5)}${String(Number(input.period.slice(5, 7)) - 1).padStart(2, '0')}`;
+  const periodQuery = `transaction_date=gte.${encodeURIComponent(`${input.period}-01`)}&transaction_date=lt.${encodeURIComponent(nextPeriod(input.period))}`;
+  const previousPeriodQuery = `transaction_date=gte.${encodeURIComponent(`${previousPeriod}-01`)}&transaction_date=lt.${encodeURIComponent(nextPeriod(previousPeriod))}`;
+  const transactionSelect = 'id,type,description,amount,account,category,transaction_date,created_at';
+  const [accounts, allTransactions, transactions, previousTransactions, budgets, goals, reminders] = await Promise.all([
     get<Account>('accounts', 'id,account_type,initial_balance,initial_balance_date,currency,include_in_net_worth,is_liability,is_archived', userFilter),
-    get<Transaction>('transactions', 'id,type,description,amount,account,category,transaction_date,created_at', `${userFilter}&transaction_date=gte.${encodeURIComponent(`${input.period}-01`)}&transaction_date=lt.${encodeURIComponent(nextPeriod(input.period))}`),
+    get<Transaction>('transactions', transactionSelect, userFilter),
+    get<Transaction>('transactions', transactionSelect, `${userFilter}&${periodQuery}`),
+    get<Transaction>('transactions', transactionSelect, `${userFilter}&${previousPeriodQuery}`),
     get<Budget>('budgets', 'id,category,budget_limit,period', `${userFilter}&period=eq.${encodeURIComponent(input.period)}`),
     get<Goal>('goals', 'id,name,target_amount,saved_amount,target_date', userFilter),
     get<PaymentReminder>('payment_reminders', 'id,title,total_amount,paid_amount,due_date,monthly_amount', `${userFilter}&due_date=gte.${new Date().toISOString().slice(0, 10)}`),
   ]);
-  const netWorth = calculateNetWorth(accounts, transactions, goals);
+  const netWorth = calculateNetWorth(accounts, allTransactions, goals);
   const cashflow = calculateMonthlyCashflow(transactions, input.period);
+  const previousCashflow = calculateMonthlyCashflow(previousTransactions, previousPeriod);
   const periodTransactions = transactions.filter((tx) => tx.transaction_date.startsWith(input.period) && !isInternalLedgerMove(tx));
   const spending = new Map<string, number>();
   for (const tx of periodTransactions) if (tx.type === 'expense') spending.set(tx.category, (spending.get(tx.category) ?? 0) + tx.amount);
@@ -44,6 +53,12 @@ export async function loadFinancialContext(input: {
     expense: cashflow.expense,
     surplus: cashflow.netCashflow,
     savingsRate: cashflow.savingsRate,
+    comparison: {
+      period: previousPeriod,
+      income: previousCashflow.income,
+      expense: previousCashflow.expense,
+      surplus: previousCashflow.netCashflow,
+    },
     spendingByCategory: [...spending].map(([category, amount]) => ({ category, amount })).sort((a, b) => b.amount - a.amount).slice(0, 12),
     budgets: budgets.map((budget) => ({ category: budget.category, limit: budget.budget_limit, spent: periodTransactions.filter((tx) => tx.type === 'expense' && tx.category === budget.category).reduce((sum, tx) => sum + tx.amount, 0) })),
     goals: goals.slice(0, 12).map((goal) => ({ name: goal.name, target: goal.target_amount, saved: goal.saved_amount, remaining: Math.max(0, goal.target_amount - goal.saved_amount) })),
