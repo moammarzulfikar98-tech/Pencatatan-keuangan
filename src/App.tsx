@@ -19,6 +19,7 @@ import { SettingsPage } from '@/pages/SettingsPage';
 import { QuickTransactionModal } from '@/components/modals/QuickTransactionModal';
 import { SetupRequired } from '@/components/SetupRequired';
 import { hasSupabaseConfig } from '@/config/env';
+import { ArtaChat } from '@/components/ArtaChat';
 
 function MainApp() {
   const { user, loading } = useAuth();
@@ -103,6 +104,7 @@ function MainApp() {
           onClose={() => setQuickEntryOpen(false)}
           defaultTab={quickEntryTab}
         />
+        <ArtaChat privacyMode={privacyMode} />
       </AppShell>
     </ArtaDataProvider>
   );

@@ -281,6 +281,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
+                aria-label="Tutup menu navigasi"
                 className="p-1.5 rounded-full text-arta-muted hover:text-arta-fg hover:bg-arta-elevated"
               >
                 <X className="w-5 h-5" />
