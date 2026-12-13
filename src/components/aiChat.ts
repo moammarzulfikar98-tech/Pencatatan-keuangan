@@ -43,7 +43,7 @@ export function canSubmitChat(message: string, loading: boolean, remainingQuota:
 }
 
 export function isFinancialQuestion(message: string): boolean {
-  return /keuangan|cashflow|pengeluaran|pemasukan|saldo|budget|anggaran|tabungan|tagihan|hemat|kekayaan/i.test(message);
+  return /keuangan\w*|cashflow|arus kas|pengeluaran\w*|pemasukan\w*|saldo\w*|uang|duit|budget\w*|anggaran\w*|tabungan\w*|tagihan\w*|hemat|boros|kekayaan|net worth|aset|utang|rekening/i.test(message);
 }
 
 export function quotaIsExhausted(remainingQuota: number | null): boolean {
@@ -73,7 +73,8 @@ export function createAssistantRequestPayload(messages: ChatMessage[], consent: 
     messages: messages.slice(-20).map(({ role, content }) => ({ role, content: content.trim().slice(0, 4000) })),
     contextMode: approved ? 'financial' as const : 'general' as const,
     consent: consent && !privacyMode,
-    ...(approved ? { period } : {}),
+    privacyMode,
+    ...(period ? { period } : {}),
   };
 }
 

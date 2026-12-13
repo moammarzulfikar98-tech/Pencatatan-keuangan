@@ -20,6 +20,7 @@ const bodySchema = z.object({
   period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
   contextMode: z.enum(['general', 'financial']).default('general'),
   consent: z.boolean().default(false),
+  privacyMode: z.boolean().default(false),
 }).strict();
 
 export interface QuotaAdapter {
@@ -129,10 +130,24 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
 
     let quota: { allowed: boolean; remaining?: number };
     let contextText = '';
-    if (parsed.contextMode === 'financial' && parsed.consent && parsed.period) {
+    const userMessages = parsed.messages.filter((message) => message.role === 'user');
+    const latestUserMessage = userMessages.at(-1)?.content ?? '';
+    const financeTerms = /\b(keuangan\w*|saldo\w*|uang\w*|duit\w*|pengeluaran\w*|pemasukan\w*|cashflow|arus kas|budget\w*|anggaran\w*|tabungan\w*|tagihan\w*|net worth|aset\w*|utang\w*|boros|hemat|rekening\w*|bulan lalu)\b/i;
+    const financialIntent = financeTerms.test(latestUserMessage)
+      || (userMessages.length > 1 && /\b(berapa|gimana|bagaimana|terus|bandingkan|kenapa|apa)\b/i.test(latestUserMessage)
+        && userMessages.slice(0, -1).some((message) => financeTerms.test(message.content)));
+    const wantsFinancialContext = financialIntent;
+    if (wantsFinancialContext && !parsed.privacyMode) {
+      if (!parsed.period) return json(res, 400, { error: 'Periode ringkasan keuangan tidak valid.' });
       try {
+        const preferenceResponse = await fetch(`${supabaseUrl}/rest/v1/ai_user_preferences?select=financial_context_consent&user_id=eq.${encodeURIComponent(authUser.id)}`, {
+          headers: { apikey: anonKey, Authorization: token }, signal: controller.signal,
+        });
+        if (!preferenceResponse.ok) return json(res, 503, { error: 'Status izin Arta AI tidak dapat diverifikasi.' });
+        const preferences = await preferenceResponse.json() as Array<{ financial_context_consent?: boolean }>;
+        if (preferences[0]?.financial_context_consent !== true) return json(res, 403, { error: 'Izin akses data keuangan belum diberikan.' });
         const context = await loadFinancialContext({ supabaseUrl, anonKey, token, userId: authUser.id, period: parsed.period });
-        contextText = `\nKonteks finansial terverifikasi (periode ${parsed.period}):\n${JSON.stringify(context).slice(0, MAX_CONTEXT_LENGTH)}`;
+        contextText = `\\nKonteks finansial terverifikasi (periode ${parsed.period}):\\n${JSON.stringify(context).slice(0, MAX_CONTEXT_LENGTH)}`;
       } catch {
         return json(res, 502, { error: 'Ringkasan keuangan belum tersedia.' });
       }

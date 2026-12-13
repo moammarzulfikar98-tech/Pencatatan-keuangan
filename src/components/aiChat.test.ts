@@ -32,6 +32,8 @@ describe('Arta AI request contract', () => {
       messages: [{ role: 'user', content: 'hello' }],
       contextMode: 'general',
       consent: false,
+      privacyMode: true,
+      period: '2026-12',
     });
   });
 
@@ -40,6 +42,7 @@ describe('Arta AI request contract', () => {
       messages: [{ role: 'user', content: 'hello' }],
       contextMode: 'financial',
       consent: true,
+      privacyMode: false,
       period: '2026-12',
     });
   });

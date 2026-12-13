@@ -1,6 +1,16 @@
 # PROJECT CONTEXT EXTRACTION & TECHNICAL HANDOVER — ARTA V2
 
-> **Dokumen ini bersifat self-contained dan read-only.** Disusun berdasarkan inspeksi langsung terhadap repository, source code aktual, konfigurasi, skema database/migrasi, Git history, serta hasil audit end-to-end terbaru (`Phase 1` s/d `Phase 13`) tanpa mengubah source code, database, maupun konfigurasi.
+> **Dokumen ini memuat catatan historis read-only dan handover aktif di bawah.** Status implementasi terbaru dicatat terpisah agar klaim lama tidak disalahartikan sebagai status AI saat ini.
+
+## Arta AI — active handover (2026-12-13)
+
+- Produk: unified `Arta AI — Asisten Keuangan Pribadi`; tanpa mode switch atau checkbox konteks per percakapan.
+- Consent per akun: checkout terbaru memuat implementasi lokal, kontrak di `docs/AI_CONSENT_API_CONTRACT.md`, dan migration `supabase/migrations/20261213000000_ai_user_preferences.sql`. Production apply/persistence belum terverifikasi dalam sesi ini.
+- Privacy Mode menangguhkan financial reads/payload tanpa menghapus consent tersimpan. Revocation membersihkan state percakapan dan harus mencegah retrieval berikutnya.
+- Financial reads wajib memakai JWT pengguna dan RLS. Service-role hanya untuk quota RPC internal.
+- Acceptance fixture dan gates: `docs/ARTA_AI_ACCEPTANCE.md`.
+- Uji targeted lokal terakhir: API/chat/ledger `29/29` lulus. Ini bukan bukti production migration, provider payload aktual, maupun production deployment.
+- Jangan tandai Financial Assistant selesai sebelum schema/RLS, consent per akun, cross-user isolation, ledger accuracy, privacy suppression, dan delivery konteks production terbukti.
 
 ---
 

@@ -47,6 +47,7 @@ beforeEach(() => {
       const auth = init?.headers ? new Headers(init.headers).get('Authorization') : null;
       return new Response(JSON.stringify({ id: 'user-1' }), { status: auth === 'Bearer valid-token' ? 200 : 401 });
     }
+    if (String(input).includes('/rest/v1/ai_user_preferences')) return new Response(JSON.stringify([{ financial_context_consent: true }]), { status: 200 });
     if (String(input).includes('/rest/v1/rpc/consume_ai_quota')) return new Response(JSON.stringify({ allowed: true, user_daily_remaining: 9 }), { status: 200 });
     if (String(input).includes('/rest/v1/')) return new Response('[]', { status: 200 });
     return new Response(JSON.stringify({ choices: [{ message: { content: 'Ringkasan aman.' } }] }), { status: 200 });
@@ -128,6 +129,25 @@ describe('POST /api/chat', () => {
     expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('/rest/v1/accounts'))).toBe(false);
   });
 
+  it('denies financial context unless database consent is granted', async () => {
+    vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
+      if (String(input).includes('/auth/v1/user')) return new Response(JSON.stringify({ id: 'user-1' }), { status: 200 });
+      if (String(input).includes('/rest/v1/ai_user_preferences')) return new Response(JSON.stringify([]), { status: 200 });
+      return new Response('unexpected downstream call', { status: 500 });
+    });
+    const response = makeResponse();
+    await handler(request({ messages: [{ role: 'user', content: 'Keuanganku bulan ini gimana?' }], period: '2026-12' }), response);
+    expect(response.statusCode).toBe(403);
+    expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('/rest/v1/accounts'))).toBe(false);
+  });
+
+  it('skips financial preference and data reads in privacy mode', async () => {
+    const response = makeResponse();
+    await handler(request({ messages: [{ role: 'user', content: 'Keuanganku bulan ini gimana?' }], period: '2026-12', privacyMode: true }), response);
+    expect(response.statusCode).toBe(200);
+    expect(vi.mocked(fetch).mock.calls.some(([input]) => String(input).includes('ai_user_preferences') || String(input).includes('/rest/v1/accounts'))).toBe(false);
+  });
+
   it('loads consented financial context before quota and provider', async () => {
     const response = makeResponse();
     await handler(request({ messages: [{ role: 'user', content: 'Keuanganku bulan ini gimana?' }], contextMode: 'financial', consent: true, period: '2026-12' }), response);
@@ -145,6 +165,7 @@ describe('POST /api/chat', () => {
   it('fails financial mode before quota when context reads fail', async () => {
     vi.mocked(fetch).mockImplementation(async (input: RequestInfo | URL) => {
       if (String(input).includes('/auth/v1/user')) return new Response(JSON.stringify({ id: 'user-1' }), { status: 200 });
+      if (String(input).includes('/ai_user_preferences')) return new Response(JSON.stringify([{ financial_context_consent: true }]), { status: 200 });
       if (String(input).includes('/rest/v1/accounts')) return new Response('schema/query failure', { status: 500 });
       return new Response('unexpected downstream call', { status: 500 });
     });

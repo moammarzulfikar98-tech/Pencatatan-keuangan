@@ -16,10 +16,22 @@ export async function loadFinancialContext(input: {
   const base = input.supabaseUrl.replace(/\/$/, '');
   const headers = { apikey: input.anonKey, Authorization: `Bearer ${input.token}` };
   const userFilter = `user_id=eq.${encodeURIComponent(input.userId)}`;
-  const get = async <T>(table: string, select: string, query = ''): Promise<T[]> => {
-    const response = await fetch(`${base}/rest/v1/${table}?select=${encodeURIComponent(select)}${query ? `&${query}` : ''}`, { headers, signal: AbortSignal.timeout(5000) });
-    if (!response.ok) throw new Error('financial_context_unavailable');
-    return (await response.json()) as T[];
+  const get = async <T>(table: string, select: string, query = '', paginated = false): Promise<T[]> => {
+    const pageSize = 1000;
+    const maxRows = 20_000;
+    const rows: T[] = [];
+    for (let offset = 0; ; offset += pageSize) {
+      const range = paginated ? `&limit=${pageSize}&offset=${offset}` : '&limit=1000';
+      const response = await fetch(`${base}/rest/v1/${table}?select=${encodeURIComponent(select)}${query ? `&${query}` : ''}${range}`, {
+        headers: { ...headers, ...(paginated ? { Range: `${offset}-${offset + pageSize - 1}` } : {}) },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) throw new Error('financial_context_unavailable');
+      const page = await response.json() as T[];
+      rows.push(...page);
+      if (!paginated || page.length < pageSize) return rows;
+      if (rows.length >= maxRows) throw new Error('financial_context_limit_exceeded');
+    }
   };
 
   const previousPeriod = input.period.endsWith('-01')
@@ -30,7 +42,7 @@ export async function loadFinancialContext(input: {
   const transactionSelect = 'id,type,description,amount,account,category,transaction_date,created_at';
   const [accounts, allTransactions, transactions, previousTransactions, budgets, goals, reminders] = await Promise.all([
     get<Account>('accounts', 'id,name,account_type,initial_balance,initial_balance_date,currency,include_in_net_worth,is_liability,is_archived', userFilter),
-    get<Transaction>('transactions', transactionSelect, userFilter),
+    get<Transaction>('transactions', transactionSelect, userFilter, true),
     get<Transaction>('transactions', transactionSelect, `${userFilter}&${periodQuery}`),
     get<Transaction>('transactions', transactionSelect, `${userFilter}&${previousPeriodQuery}`),
     get<Budget>('budgets', 'id,category,budget_limit,period', `${userFilter}&period=eq.${encodeURIComponent(input.period)}`),

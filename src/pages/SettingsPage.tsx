@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Download, FileJson, Moon, Sun, Eye, EyeOff, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { useArtaData } from '@/hooks/useArtaData';
 import { useToast } from '@/hooks/useToast';
+import { readAIConsent, subscribeAIConsent, writeAIConsent } from '@/services/aiConsent';
 
 export function SettingsPage({
   privacyMode,
@@ -12,9 +14,30 @@ export function SettingsPage({
   onTogglePrivacy: () => void;
 }) {
   const { user, signOut } = useAuth();
+  const [aiConsent, setAiConsent] = useState<'loading' | 'granted' | 'not_granted' | 'unavailable'>('loading');
+  const [aiConsentBusy, setAiConsentBusy] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { accounts, transactions, budgets, goals, reminders, gifts } = useArtaData();
   const { toast } = useToast();
+
+  useEffect(() => {
+    let active = true;
+    if (!user?.id) { setAiConsent('not_granted'); return; }
+    setAiConsent('loading');
+    readAIConsent(user.id).then((granted) => { if (active) setAiConsent(granted ? 'granted' : 'not_granted'); }).catch(() => { if (active) setAiConsent('unavailable'); });
+    const unsubscribe = subscribeAIConsent((userId, granted) => {
+      if (userId === user?.id) setAiConsent(granted ? 'granted' : 'not_granted');
+    });
+    return () => { active = false; unsubscribe(); };
+  }, [user?.id]);
+
+  const updateAIConsent = async (granted: boolean) => {
+    if (!user?.id || aiConsentBusy) return;
+    setAiConsentBusy(true);
+    try { await writeAIConsent(user.id, granted); setAiConsent(granted ? 'granted' : 'not_granted'); toast(granted ? 'Akses data Arta AI diizinkan' : 'Akses data Arta AI dicabut', 'success'); }
+    catch { toast('Pengaturan izin Arta AI gagal disimpan', 'error'); }
+    finally { setAiConsentBusy(false); }
+  };
 
   const handleExportCSV = () => {
     const headers = ['ID', 'Tanggal', 'Tipe', 'Rekening', 'Kategori', 'Nominal', 'Deskripsi'];
@@ -139,6 +162,15 @@ export function SettingsPage({
           </button>
         </div>
       </div>
+
+      <section aria-labelledby="ai-consent-title" className="p-6 sm:p-7 rounded-lux bg-arta-surface border border-arta-border shadow-lux space-y-4">
+        <h3 id="ai-consent-title" className="font-serif text-xl text-arta-fg">Akses Data Keuangan Arta AI</h3>
+        <p className="text-xs text-arta-muted">Izinkan Arta AI menggunakan ringkasan data keuanganmu untuk memberikan jawaban dan analisis yang lebih relevan melalui GroqCloud. Izin ini dapat dicabut kapan saja.</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-arta-border pt-4">
+          <p role="status" className="text-xs text-arta-muted">{aiConsent === 'loading' ? 'Memuat status izin…' : aiConsent === 'granted' ? 'Akses diizinkan' : aiConsent === 'unavailable' ? 'Status izin tidak tersedia' : 'Akses belum diizinkan'}</p>
+          {aiConsent === 'granted' ? <button type="button" disabled={aiConsentBusy} onClick={() => void updateAIConsent(false)} className="rounded-full border border-arta-border px-4 py-2 text-xs font-semibold text-arta-fg hover:bg-arta-elevated disabled:opacity-50">Cabut akses</button> : <button type="button" disabled={aiConsentBusy || aiConsent === 'loading' || aiConsent === 'unavailable'} onClick={() => void updateAIConsent(true)} className="rounded-full bg-arta-primary px-4 py-2 text-xs font-semibold text-arta-primary-fg disabled:opacity-50">{aiConsentBusy ? 'Menyimpan…' : 'Aktifkan akses'}</button>}
+        </div>
+      </section>
 
       {/* Data & Export */}
       <div className="p-6 sm:p-7 rounded-lux bg-arta-surface border border-arta-border shadow-lux space-y-4">

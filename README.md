@@ -75,6 +75,12 @@
 - Missing Supabase configuration renders a guided `SetupRequired` screen instead of a blank page.
 - `README.md` includes Windows ZIP installation and local environment setup instructions.
 
+## Arta AI — Unified Financial Assistant (development)
+
+Arta AI provides a single conversational interface for general questions and, after explicit per-account consent, relevant deterministic financial summaries from Arta. Privacy Mode temporarily suppresses financial retrieval; revoking consent clears active financial conversation state. Financial data reads remain user-scoped and read-only. GroqCloud receives only the bounded summary needed for the request, not unrestricted database access.
+
+Consent persistence, production migration, financial-context integration, and production verification remain subject to the status recorded in `docs/ARTA_AI_ACCEPTANCE.md` and `docs/AI_CONSENT_API_CONTRACT.md`. Automated or synthetic checks do not prove production readiness.
+
 ## What's New in v2.6.2
 
 - Monthly Archive excludes internal transfers and savings-goal movements from consumer cashflow totals.

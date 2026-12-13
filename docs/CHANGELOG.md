@@ -1,5 +1,18 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## Unreleased — Unified Arta AI development
+
+### Added / Changed
+- Unified chat experience with explicit consent flow and account preference integration in the current working tree.
+- Consent settings and service contract are documented in `docs/AI_CONSENT_API_CONTRACT.md`.
+- Synthetic acceptance criteria cover consent isolation, privacy behavior, financial calculations, internal transfers, and context routing in `docs/ARTA_AI_ACCEPTANCE.md`.
+
+### Verification status
+- Targeted chat, API, and ledger suites: 29/29 passed in this checkout.
+- Production consent migration, production persistence, and actual financial-context provider payload remain unverified; do not treat this development entry as a release.
+
+---
+
 ## [v2.6.2] — 2026-12-10 (Archive Cashflow Integrity Fix)
 
 ### Fixed
