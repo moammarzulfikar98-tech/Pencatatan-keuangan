@@ -20,7 +20,8 @@ export async function loadFinancialContext(input: {
 }) {
   const correlationId = input.correlationId ?? 'unknown';
   const base = input.supabaseUrl.replace(/\/$/, '');
-  const headers = { apikey: input.anonKey, Authorization: `Bearer ${input.token}` };
+  const bearerToken = input.token.startsWith('Bearer ') ? input.token : `Bearer ${input.token}`;
+  const headers = { apikey: input.anonKey, Authorization: bearerToken };
   const userFilter = `user_id=eq.${encodeURIComponent(input.userId)}`;
   const get = async <T>(table: string, select: string, query = '', paginated = false): Promise<T[]> => {
     const pageSize = 1000;

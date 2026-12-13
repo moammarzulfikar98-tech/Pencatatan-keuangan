@@ -16,8 +16,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('loadFinancialContext', () => {
   it('uses deterministic ledger values, excludes transfers, compares periods, and scopes every read', async () => {
-    const fetchMock = vi.fn(async (input: string) => {
+    const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
       const url = new URL(input);
+      expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer user-token');
       expect(url.searchParams.get('user_id')).toBe('eq.user-1');
       if (url.pathname.endsWith('/accounts')) return response(accounts);
       if (url.pathname.endsWith('/transactions')) {
