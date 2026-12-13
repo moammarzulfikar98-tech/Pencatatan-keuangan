@@ -96,6 +96,19 @@ Persisted consent API/table contract: **pending back-end implementation and prod
 - [ ] Rate/quota protection is explicit; no unlimited claim.
 - [ ] `/api/chat` is not rewritten to `index.html`.
 
+## Domain, branding, and response quality
+- [ ] Canonical public URL is `https://www.arta-keuangan.my.id/`; Vercel alias remains infrastructure/rollback only.
+- [ ] Browser title is `Arta — Personal Wealth & Cash Flow`.
+- [ ] Favicon SVG/ICO/16px/32px/apple-touch/icon assets load from production.
+- [ ] Manifest and Open Graph/Twitter metadata use the canonical domain.
+- [ ] Short questions receive proportionate direct answers; no unnecessary full report.
+- [ ] Natural Bahasa Indonesia uses consistent `kamu`, Rupiah formatting, and no fabricated numbers.
+- [ ] Savings rate 0% is not interpreted as zero balance; goals are not liabilities or bills.
+- [ ] Net worth is distinguished from liquid balance; deficit is not assumed to mean debt.
+- [ ] Internal transfers and goal movements are not consumer income/expense.
+- [ ] Truncated provider responses are detected or safely handled without empty headings.
+- [ ] Chat bubble/footer remain readable at desktop, 390px, and 320px widths with no horizontal overflow.
+
 ## Verification evidence
 - [ ] `npm ci`, `npx vitest run`, `npm run build`, `npx tsc --noEmit`, `git diff --check`, `npm audit --audit-level=high`.
 - [ ] Mock API tests distinguish mocked from real Groq verification.

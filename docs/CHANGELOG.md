@@ -1,5 +1,19 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## [v2.7.0] — Unified Financial Intelligence (release preparation)
+
+### Added
+- Unified Arta AI assistant with persistent per-account consent and automatic bounded financial context.
+- Privacy-first financial summaries, read-only ledger analysis, and rich Markdown chat rendering.
+- Official canonical URL: `https://www.arta-keuangan.my.id/`.
+- Arta monogram favicon, web manifest, Open Graph metadata, and responsive chat polish.
+
+### Release status
+- Release notes prepared from current source changes.
+- Production domain routing, authenticated financial QA, and final release publication require fresh external-service evidence.
+
+---
+
 ## Unreleased — Unified Arta AI development
 
 ### Added / Changed

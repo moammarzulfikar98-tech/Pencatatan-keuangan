@@ -122,6 +122,7 @@ describe('POST /api/chat', () => {
     expect(system).toContain('Rp2.353.248');
     expect(system).toContain('Jangan gunakan tabel Markdown panjang');
     expect(system).toContain('Jawab langsung');
+    expect(system).toContain('sapaan kamu');
   });
 
   it('bounds provider input and output token budget', async () => {

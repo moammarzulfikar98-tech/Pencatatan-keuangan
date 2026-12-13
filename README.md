@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/React-19-292524?style=flat-square" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-7-292524?style=flat-square" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-648C78?style=flat-square" alt="Supabase RLS" />
-  <a href="https://pencatatan-keuangan-phi.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-141414?style=flat-square" alt="Live Demo" /></a>
+  <a href="https://www.arta-keuangan.my.id/"><img src="https://img.shields.io/badge/Live%20Demo-Arta-141414?style=flat-square" alt="Live Demo" /></a>
 </p>
 
 ---
@@ -343,7 +343,8 @@ Automated unit and integration tests are powered by **Vitest** (`npx vitest run`
 
 Arta is deployed on **Vercel** as a Vite single-page application (`vercel.json` handles SPA client-side route rewrites):
 
-- **Production URL:** [https://pencatatan-keuangan-phi.vercel.app/](https://pencatatan-keuangan-phi.vercel.app/)
+- **Canonical Production URL:** [https://www.arta-keuangan.my.id/](https://www.arta-keuangan.my.id/)
+- **Vercel infrastructure alias:** `https://pencatatan-keuangan-phi.vercel.app/` (retained for deployment and rollback)
 - Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel Environment Variables (`Preview` and `Production`) before deploying.
 
 ---
