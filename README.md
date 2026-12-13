@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="public/arta-monogram.svg" alt="Arta monogram" width="72" height="72" />
+</p>
+
+<p align="center">
   <img src="docs/screenshots/banner.svg" alt="Arta — Personal Wealth & Cash Flow" width="100%" />
 </p>
 
