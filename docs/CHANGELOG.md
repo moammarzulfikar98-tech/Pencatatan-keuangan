@@ -1,6 +1,6 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
-## [v2.7.0] — Unified Financial Intelligence (release preparation)
+## [v2.7.0] — Unified Financial Intelligence
 
 ### Added
 - Unified Arta AI assistant with persistent per-account consent and automatic bounded financial context.
@@ -9,8 +9,8 @@
 - Arta monogram favicon, web manifest, Open Graph metadata, and responsive chat polish.
 
 ### Release status
-- Release notes prepared from current source changes.
-- Production domain routing, authenticated financial QA, and final release publication require fresh external-service evidence.
+- GitHub release: `v2.7.0` published as a pre-release.
+- Production domain routing and authenticated financial QA are documented separately; stable-release promotion requires fresh owner acceptance evidence.
 
 ---
 
