@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Bot, Loader2, RotateCcw, Send, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useArtaData } from '@/hooks/useArtaData';
@@ -9,8 +9,42 @@ import { readAIConsent, subscribeAIConsent, writeAIConsent, type AIConsentState 
 const generalSuggestions = ['Apa fungsi Arta?', 'Bagaimana cara menyusun budget?', 'Jelaskan cashflow secara sederhana.'];
 const financialSuggestions = ['Keuanganku bulan ini gimana?', 'Pengeluaran terbesarku apa?', 'Apakah budgetku masih aman?', 'Bagaimana progres target tabunganku?'];
 
+function InlineText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|`[^`]+`)/g);
+  return <>{parts.map((part, index) => {
+    if ((part.startsWith('**') && part.endsWith('**')) || (part.startsWith('__') && part.endsWith('__'))) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if ((part.startsWith('*') && part.endsWith('*')) || (part.startsWith('_') && part.endsWith('_'))) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={index} className="rounded bg-arta-bg px-1.5 py-0.5 text-[0.9em]">{part.slice(1, -1)}</code>;
+    return <Fragment key={index}>{part}</Fragment>;
+  })}</>;
+}
+
 function MessageText({ content }: { content: string }) {
-  return <div className="space-y-1">{renderSimpleMarkdown(content).map((line, index) => <p key={index}>{line.split(/(\*\*[^*]+\*\*)/g).map((part, i) => part.startsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part)}</p>)}</div>;
+  const lines = renderSimpleMarkdown(content);
+  const blocks: ReactNode[] = [];
+  for (let index = 0; index < lines.length;) {
+    const line = lines[index].trim();
+    if (!line) { index += 1; continue; }
+    if (/^#{1,3}\s+/.test(line)) {
+      const level = line.match(/^#+/)?.[0].length ?? 2;
+      const Heading = level === 1 ? 'h3' : 'h4';
+      blocks.push(<Heading key={index} className="mt-3 text-sm font-semibold first:mt-0"><InlineText text={line.replace(/^#{1,3}\s+/, '')} /></Heading>); index += 1; continue;
+    }
+    if (/^>\s?/.test(line)) { blocks.push(<blockquote key={index} className="border-l-2 border-arta-border pl-3 text-arta-muted"><InlineText text={line.replace(/^>\s?/, '')} /></blockquote>); index += 1; continue; }
+    if (/^\|.*\|$/.test(line) && index + 1 < lines.length && /^\|?\s*:?-{3,}/.test(lines[index + 1].trim())) {
+      const rows: string[][] = [];
+      while (index < lines.length && /^\|.*\|$/.test(lines[index].trim())) { rows.push(lines[index].trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim())); index += 1; if (index < lines.length && /^\|?\s*:?-{3,}/.test(lines[index].trim())) index += 1; }
+      const [head, ...body] = rows;
+      blocks.push(<div key={`table-${index}`} className="my-2 overflow-x-auto rounded-lg border border-arta-border"><table className="min-w-full text-left text-xs"><thead className="bg-arta-bg"><tr>{head.map((cell, cellIndex) => <th key={cellIndex} className="whitespace-nowrap px-3 py-2 font-semibold"><InlineText text={cell} /></th>)}</tr></thead><tbody>{body.map((row, rowIndex) => <tr key={rowIndex} className="border-t border-arta-border">{row.map((cell, cellIndex) => <td key={cellIndex} className="whitespace-nowrap px-3 py-2"><InlineText text={cell} /></td>)}</tr>)}</tbody></table></div>); continue;
+    }
+    if (/^(?:[-*+]\s+|\d+\.\s+)/.test(line)) {
+      const ordered = /^\d+\.\s+/.test(line); const items: string[] = [];
+      while (index < lines.length && new RegExp(ordered ? '^\\d+\\.\\s+' : '^[-*+]\\s+').test(lines[index].trim())) { items.push(lines[index].trim().replace(ordered ? /^\d+\.\s+/ : /^[-*+]\s+/, '')); index += 1; }
+      const List = ordered ? 'ol' : 'ul'; blocks.push(<List key={index} className="space-y-1 pl-5">{items.map((item, itemIndex) => <li key={itemIndex} className={ordered ? 'list-decimal' : 'list-disc'}><InlineText text={item} /></li>)}</List>); continue;
+    }
+    blocks.push(<p key={index} className="leading-relaxed"><InlineText text={line} /></p>); index += 1;
+  }
+  return <div className="space-y-2 break-words">{blocks}</div>;
 }
 
 export function ArtaChat({ privacyMode }: { privacyMode: boolean }) {

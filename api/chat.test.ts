@@ -111,6 +111,19 @@ describe('POST /api/chat', () => {
     expect(response.body).toEqual({ error: 'Layanan AI sedang sibuk. Coba lagi nanti.' });
   });
 
+  it('uses concise Indonesian Rupiah formatting instructions by default', async () => {
+    const response = makeResponse();
+    await handler(request({ messages: [{ role: 'user', content: 'Halo' }] }), response);
+    expect(response.statusCode).toBe(200);
+    const providerCall = vi.mocked(fetch).mock.calls.at(-1);
+    const body = JSON.parse(String(providerCall?.[1]?.body));
+    const system = body.messages[0].content as string;
+    expect(system).toContain('Bahasa Indonesia natural');
+    expect(system).toContain('Rp2.353.248');
+    expect(system).toContain('Jangan gunakan tabel Markdown panjang');
+    expect(system).toContain('Jawab langsung');
+  });
+
   it('bounds provider input and output token budget', async () => {
     const response = makeResponse();
     await handler(request({ messages: [{ role: 'user', content: 'x'.repeat(4000) }] }), response);
