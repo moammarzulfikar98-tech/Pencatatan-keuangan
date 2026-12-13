@@ -1,6 +1,10 @@
 import type { Account, Budget, Goal, PaymentReminder, Transaction } from '../src/types/database.js';
 import { calculateMonthlyCashflow, calculateNetWorth, isInternalLedgerMove } from '../src/services/ledgerEngine.js';
 
+function diagnostic(correlationId: string, stage: string, fields: Record<string, unknown> = {}) {
+  console.info(JSON.stringify({ service: 'arta-ai', correlationId, stage, ...fields }));
+}
+
 function nextPeriod(period: string): string {
   const [year, month] = period.split('-').map(Number);
   return month === 12 ? `${year + 1}-01-01` : `${year}-${String(month + 1).padStart(2, '0')}-01`;
@@ -12,7 +16,9 @@ export async function loadFinancialContext(input: {
   token: string;
   userId: string;
   period: string;
+  correlationId?: string;
 }) {
+  const correlationId = input.correlationId ?? 'unknown';
   const base = input.supabaseUrl.replace(/\/$/, '');
   const headers = { apikey: input.anonKey, Authorization: `Bearer ${input.token}` };
   const userFilter = `user_id=eq.${encodeURIComponent(input.userId)}`;
@@ -26,9 +32,13 @@ export async function loadFinancialContext(input: {
         headers: { ...headers, ...(paginated ? { Range: `${offset}-${offset + pageSize - 1}` } : {}) },
         signal: AbortSignal.timeout(5000),
       });
-      if (!response.ok) throw new Error('financial_context_unavailable');
+      if (!response.ok) {
+        diagnostic(correlationId, table, { ok: false, status: response.status, offset });
+        throw new Error(`financial_context_${table}_unavailable`);
+      }
       const page = await response.json() as T[];
       rows.push(...page);
+      diagnostic(correlationId, table, { ok: true, offset, count: page.length });
       if (!paginated || page.length < pageSize) return rows;
       if (rows.length >= maxRows) throw new Error('financial_context_limit_exceeded');
     }

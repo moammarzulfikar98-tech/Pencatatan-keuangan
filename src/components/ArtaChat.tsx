@@ -144,7 +144,11 @@ export function ArtaChat({ privacyMode }: { privacyMode: boolean }) {
       if (typeof data.remaining === 'number') setRemainingQuota(data.remaining);
       if (financialRequest) setContextStatus('ready');
       setMessages((prev) => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: data.reply || data.message || 'Tidak ada jawaban.' }]);
-    } catch (err) { setError(err instanceof Error ? err.message : 'Terjadi kesalahan.'); setDraft(message); }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') return;
+      setError(err instanceof Error ? err.message : 'Terjadi kesalahan.');
+      setDraft(message);
+    }
     finally {
       if (activeRequest.current === controller) {
         activeRequest.current = null;

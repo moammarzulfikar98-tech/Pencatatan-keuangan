@@ -67,6 +67,10 @@ interface ResponseLike {
 
 const json = (res: ResponseLike, status: number, value: unknown) => res.status(status).json(value);
 
+function diagnostic(correlationId: string, stage: string, fields: Record<string, unknown> = {}) {
+  console.info(JSON.stringify({ service: 'arta-ai', correlationId, stage, ...fields }));
+}
+
 function boundProviderMessages(systemContent: string, messages: z.infer<typeof bodySchema>['messages']) {
   let remaining = Math.max(0, MAX_INPUT_CHARS - systemContent.length);
   return messages.slice(-MAX_PROVIDER_MESSAGES).map((message) => {
@@ -117,6 +121,8 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
     return json(res, 400, { error: 'Format permintaan tidak valid.' });
   }
 
+  const correlationId = globalThis.crypto?.randomUUID?.() ?? `arta-${Date.now()}`;
+  diagnostic(correlationId, 'request', { method: req.method });
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
@@ -124,9 +130,16 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       headers: { apikey: anonKey, Authorization: token },
       signal: controller.signal,
     });
-    if (!authResponse.ok) return json(res, 401, { error: 'Sesi tidak valid.' });
+    if (!authResponse.ok) {
+      diagnostic(correlationId, 'auth', { ok: false, status: authResponse.status });
+      return json(res, 401, { error: 'Sesi tidak valid.' });
+    }
     const authUser = await authResponse.json() as { id?: string };
-    if (!authUser.id) return json(res, 401, { error: 'Sesi tidak valid.' });
+    if (!authUser.id) {
+      diagnostic(correlationId, 'auth', { ok: false, errorCode: 'missing_user_id' });
+      return json(res, 401, { error: 'Sesi tidak valid.' });
+    }
+    diagnostic(correlationId, 'auth', { ok: true });
 
     let quota: { allowed: boolean; remaining?: number };
     let contextText = '';
@@ -143,12 +156,22 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
         const preferenceResponse = await fetch(`${supabaseUrl}/rest/v1/ai_user_preferences?select=financial_context_consent&user_id=eq.${encodeURIComponent(authUser.id)}`, {
           headers: { apikey: anonKey, Authorization: token }, signal: controller.signal,
         });
-        if (!preferenceResponse.ok) return json(res, 503, { error: 'Status izin Arta AI tidak dapat diverifikasi.' });
+        if (!preferenceResponse.ok) {
+          diagnostic(correlationId, 'consent', { ok: false, status: preferenceResponse.status });
+          return json(res, 503, { error: 'Status izin Arta AI tidak dapat diverifikasi.' });
+        }
         const preferences = await preferenceResponse.json() as Array<{ financial_context_consent?: boolean }>;
-        if (preferences[0]?.financial_context_consent !== true) return json(res, 403, { error: 'Izin akses data keuangan belum diberikan.' });
-        const context = await loadFinancialContext({ supabaseUrl, anonKey, token, userId: authUser.id, period: parsed.period });
+        const consentGranted = preferences[0]?.financial_context_consent === true;
+        diagnostic(correlationId, 'consent', { ok: true, granted: consentGranted });
+        if (!consentGranted) return json(res, 403, { error: 'Izin akses data keuangan belum diberikan.' });
+        const context = await loadFinancialContext({ supabaseUrl, anonKey, token, userId: authUser.id, period: parsed.period, correlationId });
         contextText = `\\nKonteks finansial terverifikasi (periode ${parsed.period}):\\n${JSON.stringify(context).slice(0, MAX_CONTEXT_LENGTH)}`;
-      } catch {
+        diagnostic(correlationId, 'ledger', { ok: true, contextIncluded: true, contextChars: contextText.length });
+      } catch (error) {
+        const code = error instanceof Error && /^financial_context_(accounts|transactions|budgets|goals|payment_reminders)_unavailable$/.test(error.message)
+          ? error.message.replace('financial_context_', '')
+          : 'context_unavailable';
+        diagnostic(correlationId, 'ledger', { ok: false, errorCode: code });
         return json(res, 502, { error: 'Ringkasan keuangan belum tersedia.' });
       }
     }
@@ -157,10 +180,15 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       const providerMessages = boundProviderMessages(systemContent, parsed.messages);
       const reservedInputTokens = Math.ceil((systemContent.length + providerMessages.reduce((sum, message) => sum + message.content.length, 0)) / 4);
       quota = await createDurableQuotaAdapter(supabaseUrl, quotaServiceRoleKey).consume(authUser.id, token, reservedInputTokens, MAX_OUTPUT_TOKENS, controller.signal);
+      diagnostic(correlationId, 'quota', { ok: true, allowed: quota.allowed, remainingPresent: typeof quota.remaining === 'number' });
     } catch {
+      diagnostic(correlationId, 'quota', { ok: false, errorCode: 'reservation_unavailable' });
       return json(res, 503, { error: 'Kuota AI belum tersedia.' });
     }
-    if (!quota.allowed) return json(res, 429, { error: 'Kuota AI harian habis.', remaining: quota.remaining ?? 0 });
+    if (!quota.allowed) {
+      diagnostic(correlationId, 'quota', { ok: true, allowed: false });
+      return json(res, 429, { error: 'Kuota AI harian habis.', remaining: quota.remaining ?? 0 });
+    }
 
     const providerResponse = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -174,9 +202,11 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
       signal: controller.signal,
     });
     if (!providerResponse.ok) {
+      diagnostic(correlationId, 'provider', { ok: false, status: providerResponse.status });
       const failure = providerError(providerResponse.status);
       return json(res, failure.status, { error: failure.error });
     }
+    diagnostic(correlationId, 'provider', { ok: true, status: providerResponse.status, contextIncluded: contextText.length > 0 });
 
     const result: unknown = await providerResponse.json();
     const content = z.object({ choices: z.array(z.object({ message: z.object({ content: z.string() }) })).min(1) }).safeParse(result);
