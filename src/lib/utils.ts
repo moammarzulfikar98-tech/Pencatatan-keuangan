@@ -126,9 +126,12 @@ export function buildSixMonthSeries(
       continue;
     }
     if (!map[period]) map[period] = { income: 0, expense: 0 };
-    const amt = Math.abs(Number(tx.amount) || 0);
-    if (tx.type === 'income') map[period].income += amt;
-    else map[period].expense += amt;
+    const amt = assertSafeFinancialAmount(tx.amount ?? 0);
+    if (tx.type === 'income') {
+      map[period].income = addSafeFinancialAmounts(map[period].income, amt);
+    } else {
+      map[period].expense = addSafeFinancialAmounts(map[period].expense, amt);
+    }
   }
 
   if (!latestPeriod) return [];
