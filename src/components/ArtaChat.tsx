@@ -51,11 +51,12 @@ function MessageText({ content }: { content: string }) {
   return <div className="space-y-2 break-words">{blocks}</div>;
 }
 
-export function ArtaChat({ privacyMode }: { privacyMode: boolean }) {
+export function ArtaChat({ privacyMode, openOnMount = false }: { privacyMode: boolean; openOnMount?: boolean }) {
   const { session } = useAuth();
   const { selectedPeriod } = useArtaData();
   const contextPeriod = privacyMode ? undefined : selectedPeriod;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(openOnMount);
+  useEffect(() => { if (openOnMount) setOpen(true); }, [openOnMount]);
   const [consent, setConsent] = useState<AIConsentState>('loading');
   const [consentDialog, setConsentDialog] = useState(false);
   const [consentBusy, setConsentBusy] = useState(false);
@@ -209,7 +210,7 @@ export function ArtaChat({ privacyMode }: { privacyMode: boolean }) {
   const isAndroid = Capacitor.getPlatform() === 'android';
 
   return <>
-    <button ref={launcherRef} type="button" onClick={() => setOpen(true)} aria-label="Buka Arta AI" className={cn('fixed z-40 flex items-center gap-2 bg-arta-primary text-sm font-semibold text-arta-primary-fg shadow-lux transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arta-primary focus-visible:ring-offset-2', isAndroid ? 'bottom-[calc(5.8rem+env(safe-area-inset-bottom))] right-4 rounded-2xl px-4 py-3' : 'bottom-20 right-4 rounded-full px-4 py-3 lg:bottom-7 lg:right-8')}><Sparkles size={16} /> Arta AI</button>
+    {!isAndroid && <button ref={launcherRef} type="button" onClick={() => setOpen(true)} aria-label="Buka Arta AI" className="fixed bottom-20 right-4 z-40 flex items-center gap-2 rounded-full bg-arta-primary px-4 py-3 text-sm font-semibold text-arta-primary-fg shadow-lux transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-arta-primary focus-visible:ring-offset-2 lg:bottom-7 lg:right-8"><Sparkles size={16} /> Arta AI</button>}
     {consentDialog && <div className="fixed inset-0 z-[130] grid place-items-center bg-black/45 p-4"><section role="dialog" aria-modal="true" aria-labelledby="arta-consent-title" className="w-full max-w-md space-y-4 rounded-lux border border-arta-border bg-arta-surface p-6 shadow-lux"><h2 id="arta-consent-title" className="font-serif text-2xl text-arta-fg">Aktifkan Arta AI</h2><p className="text-sm leading-relaxed text-arta-muted">Arta AI dapat memahami kondisi keuanganmu menggunakan ringkasan data yang tersedia di Arta. Ringkasan yang relevan akan dikirim ke GroqCloud untuk menghasilkan jawaban.</p><p className="text-xs text-arta-muted">Persetujuan tersimpan pada akunmu dan dapat dicabut kapan saja di Pengaturan. Privacy Mode menangguhkan akses.</p><div className="flex justify-end gap-2"><button type="button" onClick={() => { pendingConsentSubmit.current = false; setConsentDialog(false); }} className="rounded-full border border-arta-border px-4 py-2 text-xs">Nanti saja</button><button type="button" disabled={consentBusy || consent === 'unavailable'} onClick={() => void updateConsent(true)} className="rounded-full bg-arta-primary px-4 py-2 text-xs font-semibold text-arta-primary-fg disabled:opacity-50">{consentBusy ? 'Menyimpan…' : 'Izinkan dan lanjutkan'}</button></div></section></div>}
     {open && <div className="fixed inset-0 z-[110] bg-black/35 lg:bg-transparent" onClick={(event) => { if (event.target === event.currentTarget) closePanel(); }}>
       <section role="dialog" aria-modal="true" aria-labelledby="arta-ai-title" className={cn('absolute flex flex-col border border-arta-border bg-arta-surface shadow-lux', isAndroid ? 'inset-0 h-dvh w-full pb-[env(safe-area-inset-bottom)]' : 'inset-x-0 bottom-0 h-[min(86dvh,760px)] rounded-t-[28px] pb-[env(safe-area-inset-bottom)] lg:inset-y-4 lg:right-6 lg:left-auto lg:bottom-auto lg:w-[420px] lg:rounded-[24px]')}>

@@ -1,6 +1,7 @@
 import type { Transaction } from '@/types/database';
 import type { CreateTransactionInput, CreateTransferInput } from '@/types/schemas';
 import { supabase } from './supabase';
+import { assertSafeFinancialAmount } from '@/lib/utils';
 
 export interface TransactionFilter {
   startDate?: string;
@@ -78,7 +79,8 @@ export const transactionRepository = {
   },
 
   async createTransaction(userId: string, input: CreateTransactionInput): Promise<Transaction> {
-    const dedupKey = `tx:${userId}:${input.type}:${input.account}:${input.category}:${input.amount}:${input.description}:${input.transaction_date}`;
+    const amount = assertSafeFinancialAmount(input.amount);
+    const dedupKey = `tx:${userId}:${input.type}:${input.account}:${input.category}:${amount}:${input.description}:${input.transaction_date}`;
     assertNotDuplicate(dedupKey);
 
     const { data, error } = await supabase
@@ -88,7 +90,7 @@ export const transactionRepository = {
           user_id: userId,
           type: input.type,
           description: input.description,
-          amount: Number(input.amount),
+          amount,
           account: input.account,
           category: input.category,
           transaction_date: input.transaction_date,
@@ -111,8 +113,8 @@ export const transactionRepository = {
     if (input.fromAccount === input.toAccount) {
       throw new Error('Rekening asal dan tujuan tidak boleh sama');
     }
-    const amt = Number(input.amount);
-    if (!Number.isFinite(amt) || amt <= 0) {
+    const amt = assertSafeFinancialAmount(input.amount);
+    if (amt <= 0) {
       throw new Error('Nominal transfer harus lebih dari 0');
     }
     const dedupKey = `trf:${userId}:${input.fromAccount}:${input.toAccount}:${amt}:${input.transaction_date}`;

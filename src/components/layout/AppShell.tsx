@@ -34,7 +34,8 @@ export type ActivePage =
   | 'gifts'
   | 'analytics'
   | 'archive'
-  | 'settings';
+  | 'settings'
+  | 'ai';
 
 interface AppShellProps {
   activePage: ActivePage;

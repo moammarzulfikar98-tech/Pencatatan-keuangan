@@ -5,6 +5,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function assertSafeFinancialAmount(value: number | string): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric) || !Number.isSafeInteger(numeric)) {
+    throw new Error('Nominal terlalu besar untuk diproses aman. Gunakan nilai di bawah Rp9.007.199.254.740.991.');
+  }
+  return numeric;
+}
+
 export function formatRupiah(amount: number): string {
   const isNegative = amount < 0;
   const abs = Math.abs(Math.round(amount));
@@ -17,7 +25,7 @@ export function formatCompactRupiah(val: number): string {
   if (abs === 0) return '0';
   if (abs >= 1_000_000_000) {
     const num = (val / 1_000_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 });
-    return `${num}M`;
+    return `${num} miliar`;
   }
   if (abs >= 1_000_000) {
     const num = (val / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 });

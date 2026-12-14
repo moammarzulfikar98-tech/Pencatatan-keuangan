@@ -9,8 +9,11 @@ import { AppShell, type ActivePage } from '@/components/layout/AppShell';
 import { MobileAppShell } from '@/components/layout/MobileAppShell';
 import { AuthPage } from '@/pages/AuthPage';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { MobileDashboardPage } from '@/pages/MobileDashboardPage';
 import { TransactionsPage } from '@/pages/TransactionsPage';
+import { MobileTransactionsPage } from '@/pages/MobileTransactionsPage';
 import { AccountsPage } from '@/pages/AccountsPage';
+import { MobileAccountsPage } from '@/pages/MobileAccountsPage';
 import { BudgetsPage } from '@/pages/BudgetsPage';
 import { GoalsPage } from '@/pages/GoalsPage';
 import { RemindersPage } from '@/pages/RemindersPage';
@@ -40,9 +43,9 @@ function MainApp() {
 
   const pageContent = (
     <>
-      {activePage === 'dashboard' && <DashboardPage privacyMode={privacyMode} onNavigate={setActivePage} onOpenQuickEntry={() => openQuickEntry()} />}
-      {activePage === 'transactions' && <TransactionsPage privacyMode={privacyMode} onOpenNewTransaction={() => openQuickEntry()} />}
-      {activePage === 'accounts' && <AccountsPage privacyMode={privacyMode} onOpenTransfer={() => openQuickEntry('transfer')} />}
+      {activePage === 'dashboard' && (Capacitor.getPlatform() === 'android' ? <MobileDashboardPage privacyMode={privacyMode} onNavigate={setActivePage} onOpenQuickEntry={() => openQuickEntry()} /> : <DashboardPage privacyMode={privacyMode} onNavigate={setActivePage} onOpenQuickEntry={() => openQuickEntry()} />)}
+      {activePage === 'transactions' && (Capacitor.getPlatform() === 'android' ? <MobileTransactionsPage privacyMode={privacyMode} onOpenNewTransaction={() => openQuickEntry()} /> : <TransactionsPage privacyMode={privacyMode} onOpenNewTransaction={() => openQuickEntry()} />)}
+      {activePage === 'accounts' && (Capacitor.getPlatform() === 'android' ? <MobileAccountsPage privacyMode={privacyMode} onOpenTransfer={() => openQuickEntry('transfer')} /> : <AccountsPage privacyMode={privacyMode} onOpenTransfer={() => openQuickEntry('transfer')} />)}
       {activePage === 'budgets' && <BudgetsPage privacyMode={privacyMode} />}
       {activePage === 'goals' && <GoalsPage privacyMode={privacyMode} />}
       {activePage === 'reminders' && <RemindersPage privacyMode={privacyMode} />}
@@ -51,7 +54,7 @@ function MainApp() {
       {activePage === 'archive' && <ArchivePage privacyMode={privacyMode} />}
       {activePage === 'settings' && <SettingsPage privacyMode={privacyMode} onTogglePrivacy={() => setPrivacyMode((prev) => !prev)} />}
       <QuickTransactionModal open={quickEntryOpen} onClose={() => setQuickEntryOpen(false)} defaultTab={quickEntryTab} />
-      <ArtaChat privacyMode={privacyMode} />
+      {Capacitor.getPlatform() === 'android' ? <ArtaChat privacyMode={privacyMode} openOnMount={activePage === 'ai'} /> : <ArtaChat privacyMode={privacyMode} />}
     </>
   );
 
