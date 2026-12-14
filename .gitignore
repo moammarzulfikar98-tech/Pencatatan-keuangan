@@ -30,5 +30,15 @@ prototypes/
 
 # Local QA artifacts
 docs/qa_sidebar_synthetic/
+
+# Android local secrets and signing material
+android/local.properties
+android/**/*.jks
+android/**/*.keystore
+android/**/keystore.properties
+
+# Native build outputs
+android/.gradle/
+android/**/build/
 .release-notes-*.md
 .vscode/

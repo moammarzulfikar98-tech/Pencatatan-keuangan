@@ -299,6 +299,7 @@ Versions are listed newest first. Detailed changes are in [`docs/CHANGELOG.md`](
 - Full-schema bootstrap workflow for fresh Supabase projects.
 - Progressive Web App offline caching and install experience.
 - Continued financial-context acceptance coverage using isolated synthetic fixtures.
+- **v2.8.0 Android Edition:** Capacitor native shell, installable APK, native branding, Android navigation, and device QA. Current setup status is documented in [`docs/ANDROID_SETUP.md`](docs/ANDROID_SETUP.md); APK generation is not yet verified.
 
 ## 19. Developer Information
 

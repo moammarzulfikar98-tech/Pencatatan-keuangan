@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Bot, Loader2, RotateCcw, Send, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,6 +9,9 @@ import { readAIConsent, subscribeAIConsent, writeAIConsent, type AIConsentState 
 
 const generalSuggestions = ['Apa fungsi Arta?', 'Bagaimana cara menyusun budget?', 'Jelaskan cashflow secara sederhana.'];
 const financialSuggestions = ['Keuanganku bulan ini gimana?', 'Pengeluaran terbesarku apa?', 'Apakah budgetku masih aman?', 'Bagaimana progres target tabunganku?'];
+const chatApiUrl = Capacitor.getPlatform() === 'android'
+  ? 'https://www.arta-keuangan.my.id/api/chat'
+  : '/api/chat';
 
 function InlineText({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*|_[^_]+_|`[^`]+`)/g);
@@ -156,7 +160,7 @@ export function ArtaChat({ privacyMode }: { privacyMode: boolean }) {
     activeRequest.current = controller;
     try {
       const requestMessages = existingMessage ? messages : [...messages, userMessage];
-      const response = await fetch('/api/chat', {
+      const response = await fetch(chatApiUrl, {
         method: 'POST', headers: { 'Content-Type': 'application/json', ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}) },
         body: JSON.stringify(createAssistantRequestPayload(requestMessages, consent === 'granted', privacyMode, contextPeriod)),
         signal: controller.signal,

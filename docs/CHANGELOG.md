@@ -1,5 +1,29 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## Unreleased — v2.8.0 Android Edition
+
+### Added
+- Capacitor Android native project on branch `feat/android-edition`.
+- Platform-aware Arta AI API URL: web remains same-origin; Android uses the official HTTPS backend.
+- Android application ID `id.my.artakeuangan.app`, app label `Arta`, and version `2.8.0`.
+- Bundled WebView assets with no `server.url` production dependency.
+- Official monochrome Arta launcher icon resources and native splash resources.
+- Debug APK build workflow and Android setup documentation.
+
+### Verification
+- Existing web suite: 54/54 tests passed.
+- TypeScript and production web build passed.
+- Capacitor Android project generation passed.
+- Gradle debug APK build passed with JDK 21 and Android SDK Platform 36.
+- Device installation, runtime, and responsive Android visual QA remain unverified because no device or emulator is connected.
+
+### Limitations
+- No signed release APK or AAB is generated without authorized signing configuration.
+- Offline synchronization is not implemented; offline state must remain explicit.
+- Android production release remains pending device acceptance.
+
+---
+
 ## [v2.7.0] — Unified Financial Intelligence
 
 ### Added
