@@ -13,6 +13,16 @@ export function assertSafeFinancialAmount(value: number | string): number {
   return numeric;
 }
 
+export function addSafeFinancialAmounts(...values: Array<number | string>): number {
+  return values.reduce<number>((total, value) => {
+    const next = total + assertSafeFinancialAmount(value);
+    if (!Number.isSafeInteger(next)) {
+      throw new Error('Hasil perhitungan melebihi batas presisi aman.');
+    }
+    return next;
+  }, 0);
+}
+
 export function formatRupiah(amount: number): string {
   const isNegative = amount < 0;
   const abs = Math.abs(Math.round(amount));

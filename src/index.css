@@ -95,3 +95,5 @@
   }
 }
 .arta-split > * { min-width: 0; }
+
+@media (max-width: 640px) { .mobile-feature-page > div, .mobile-settings-page > div { max-width: none; margin: 0; } .mobile-feature-page .rounded-lux, .mobile-settings-page .rounded-lux { border-radius: 1.25rem; } .mobile-feature-page h1 { font-size: 1.75rem; } }

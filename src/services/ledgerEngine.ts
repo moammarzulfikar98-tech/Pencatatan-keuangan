@@ -1,4 +1,5 @@
 import type { Account, Budget, Goal, Transaction } from '../types/database.js';
+import { addSafeFinancialAmounts, assertSafeFinancialAmount } from '../lib/utils.js';
 
 export function isInternalLedgerMove(
   tx: Pick<Transaction, 'category' | 'description'>
@@ -63,7 +64,7 @@ export function summarizeArchiveTransactions(
     if (!map[period]) map[period] = { period, income: 0, expense: 0, count: 0 };
     map[period].count += 1;
     if (isInternalLedgerMove(tx)) continue;
-    const amount = Number(tx.amount) || 0;
+    const amount = assertSafeFinancialAmount(tx.amount ?? 0);
     if (tx.type === 'income') map[period].income += amount;
     else map[period].expense += amount;
   }
@@ -72,11 +73,11 @@ export function summarizeArchiveTransactions(
 }
 
 export function calculateAccountBalance(account: Account, transactions: Transaction[]): number {
-  let balance = Number(account.initial_balance) || 0;
+  let balance = assertSafeFinancialAmount(account.initial_balance ?? 0);
   for (const tx of transactions) {
     if (tx.account !== account.name) continue;
-    const amt = Number(tx.amount) || 0;
-    balance += tx.type === 'income' ? amt : -amt;
+    const amt = assertSafeFinancialAmount(tx.amount ?? 0);
+    balance = addSafeFinancialAmounts(balance, tx.type === 'income' ? amt : -amt);
   }
   return balance;
 }
@@ -107,7 +108,7 @@ export function calculateAllAccountBalances(
         transactionCount: 0,
       };
     }
-    const amt = Number(tx.amount) || 0;
+    const amt = assertSafeFinancialAmount(tx.amount ?? 0);
     map[tx.account].transactionCount += 1;
     if (tx.type === 'income') {
       map[tx.account].balance += amt;
@@ -170,7 +171,7 @@ export function calculateMonthlyCashflow(
     if (!tx.transaction_date?.startsWith(period)) continue;
     // Exclude internal transfers and savings goal movements from cashflow
     if (isInternalLedgerMove(tx)) continue;
-    const amt = Number(tx.amount) || 0;
+    const amt = assertSafeFinancialAmount(tx.amount ?? 0);
     if (tx.type === 'income') income += amt;
     else expense += amt;
   }
