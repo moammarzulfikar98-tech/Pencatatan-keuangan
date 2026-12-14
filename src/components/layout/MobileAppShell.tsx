@@ -7,6 +7,8 @@ import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
 import type { ActivePage } from './AppShell';
 
+const MOBILE_DOCK_CLEARANCE = '0.625rem';
+
 interface MobileAppShellProps {
   activePage: ActivePage;
   onNavigate: (page: ActivePage) => void;
@@ -79,7 +81,7 @@ export function MobileAppShell({ activePage, onNavigate, privacyMode, onTogglePr
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl px-4 pb-[calc(6.8rem+env(safe-area-inset-bottom))] pt-5">{children}</main>
+      <main className="mx-auto w-full max-w-2xl px-4 pb-[calc(7.425rem+env(safe-area-inset-bottom))] pt-5">{children}</main>
 
       {moreOpen && <div className="fixed inset-0 z-40 bg-black/45" onClick={() => setMoreOpen(false)}>
         <section role="dialog" aria-modal="true" aria-label="Menu Arta" className="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-arta-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-lux" onClick={(event) => event.stopPropagation()}>
@@ -89,7 +91,7 @@ export function MobileAppShell({ activePage, onNavigate, privacyMode, onTogglePr
         </section>
       </div>}
 
-      <nav aria-label="Navigasi utama Android" className="fixed inset-x-0 bottom-0 z-30 border-t border-arta-border bg-arta-surface/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-md">
+      <nav aria-label="Navigasi utama Android" style={{ paddingBottom: `calc(${MOBILE_DOCK_CLEARANCE} + env(safe-area-inset-bottom))` }} className="fixed inset-x-0 bottom-0 z-30 border-t border-arta-border bg-arta-surface/95 px-2 pt-2 backdrop-blur-md">
         <div className="mx-auto grid max-w-2xl grid-cols-5 items-end gap-1">
           {primaryItems.slice(0, 2).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navigate(id)} aria-current={activePage === id ? 'page' : undefined} className={cn('flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px]', activePage === id ? 'bg-arta-elevated font-semibold text-arta-fg' : 'text-arta-muted')}><Icon size={18} />{label}</button>)}
           <button type="button" onClick={onOpenQuickEntry} aria-label="Catat transaksi" className="-mt-5 flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl bg-arta-primary px-3 text-[10px] font-semibold text-arta-primary-fg shadow-lux"><Plus size={20} />Catat</button>
