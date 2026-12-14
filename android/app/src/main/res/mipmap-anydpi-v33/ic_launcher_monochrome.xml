@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<monochrome xmlns:android="http://schemas.android.com/apk/res/android">
+    <inset android:inset="18dp">
+        <vector
+            android:width="72dp"
+            android:height="72dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M54,28 L29,80 L42,80 L54,51 L66,80 L79,80 L54,28 Z" />
+        </vector>
+    </inset>
+</monochrome>
