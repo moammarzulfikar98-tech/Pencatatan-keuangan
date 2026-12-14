@@ -4,6 +4,8 @@ import { useArtaData } from '@/hooks/useArtaData';
 import { useToast } from '@/hooks/useToast';
 import { MobileAccountPicker } from './MobileAccountPicker';
 
+export const MOBILE_TRANSACTION_TABS = ['expense', 'income', 'transfer'] as const;
+
 const expenseCategories = ['Makanan & Minuman', 'Transportasi', 'Belanja Harian', 'Tagihan & Utilitas', 'Hiburan', 'Kesehatan', 'Pendidikan', 'Hadiah', 'Lainnya'];
 const incomeCategories = ['Gaji', 'Bonus', 'Investasi', 'Bisnis', 'Hadiah', 'Lainnya'];
 const presets = [{ label: 'Kopi', amount: 25000, category: 'Makanan & Minuman' }, { label: 'Makan siang', amount: 45000, category: 'Makanan & Minuman' }, { label: 'Bensin', amount: 50000, category: 'Transportasi' }];
@@ -11,7 +13,7 @@ const presets = [{ label: 'Kopi', amount: 25000, category: 'Makanan & Minuman' }
 export function MobileTransactionEntry({ open, defaultTab = 'expense', onClose }: { open: boolean; defaultTab?: 'expense' | 'income' | 'transfer'; onClose: () => void }) {
   const { accounts, createTransaction, createTransfer } = useArtaData(); const { toast } = useToast(); const active = accounts.filter((item) => !item.is_archived);
   const [tab, setTab] = useState(defaultTab); const [amount, setAmount] = useState(''); const [from, setFrom] = useState(''); const [to, setTo] = useState(''); const [category, setCategory] = useState(expenseCategories[0]); const [description, setDescription] = useState(''); const [date, setDate] = useState(new Date().toISOString().slice(0, 10)); const [showPresets, setShowPresets] = useState(false); const [saving, setSaving] = useState(false);
-  useEffect(() => { if (open) { setTab(defaultTab); setFrom((value) => value || active[0]?.name || ''); setTo((value) => value || active[1]?.name || ''); } }, [open, defaultTab, active]);
+  useEffect(() => { if (open) { setTab(defaultTab); setFrom((value) => value || active[0]?.name || ''); setTo((value) => value || active[1]?.name || ''); } }, [open, defaultTab]);
   useEffect(() => { if (tab !== 'transfer') setCategory(tab === 'income' ? incomeCategories[0] : expenseCategories[0]); }, [tab]);
   const save = async (event: FormEvent) => { event.preventDefault(); if (saving) return; const value = Number(amount); if (!Number.isSafeInteger(value) || value <= 0) { toast('Nominal harus bilangan bulat aman lebih dari Rp 0', 'error'); return; } if (!from || (tab === 'transfer' && (!to || from === to))) { toast('Pilih rekening yang valid', 'error'); return; } setSaving(true); try { if (tab === 'transfer') await createTransfer({ fromAccount: from, toAccount: to, amount: value, transaction_date: date, notes: description || `Transfer ${from} ke ${to}` }); else await createTransaction({ type: tab, amount: value, account: from, category, description: description || category, transaction_date: date }); setAmount(''); setDescription(''); onClose(); } catch (error) { toast(error instanceof Error ? error.message : 'Gagal menyimpan transaksi', 'error'); } finally { setSaving(false); } };
   if (!open) return null;
