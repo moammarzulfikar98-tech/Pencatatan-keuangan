@@ -14,8 +14,8 @@ export function MobileAnalyticsPage({ privacyMode }: { privacyMode: boolean }) {
     return [...totals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
   }, [transactions]);
   const max = Math.max(...months.flatMap((item) => [item.income, item.expense]), 1);
-  return <div className="min-w-0 space-y-4">
-    <div><p className="text-xs text-arta-muted">Gambaran enam bulan</p><h1 className="text-2xl font-semibold tracking-tight">Analitik</h1></div>
+  return <div className="royal-page min-w-0 space-y-5">
+    <header className="royal-page-header"><p className="royal-eyebrow text-xs font-semibold uppercase tracking-[.12em] text-arta-muted">Gambaran enam bulan</p><h1 className="mt-1 text-[1.75rem] font-semibold tracking-tight">Analitik</h1><p className="mt-1 text-xs text-arta-muted">Baca pola arus kas tanpa kehilangan konteks</p></header>
     <section className="grid grid-cols-2 gap-2">
       <div className="min-w-0 rounded-2xl bg-arta-surface p-3 ring-1 ring-arta-border"><p className="text-[11px] text-arta-muted">Pemasukan</p><MobileMoney amount={cashflow.income} privacy={privacyMode} className="mt-1 block truncate text-sm font-semibold text-arta-income" /></div>
       <div className="min-w-0 rounded-2xl bg-arta-surface p-3 ring-1 ring-arta-border"><p className="text-[11px] text-arta-muted">Pengeluaran</p><MobileMoney amount={cashflow.expense} privacy={privacyMode} className="mt-1 block truncate text-sm font-semibold text-arta-expense" /></div>

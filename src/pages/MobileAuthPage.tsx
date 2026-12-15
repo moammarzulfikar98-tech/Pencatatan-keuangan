@@ -27,7 +27,7 @@ export function MobileAuthPage() {
   };
 
   return (
-    <main className="min-h-screen bg-arta-bg px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] text-arta-fg">
+    <main className="android-royal-navy min-h-screen bg-arta-bg px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] text-arta-fg">
       <header className="flex items-center justify-between">
         <button type="button" className="flex min-h-11 items-center gap-2" aria-label="Arta">
           <img src="/arta-monogram.svg" alt="" className="h-9 w-9" aria-hidden="true" /><span className="font-serif text-2xl">Arta.</span>

@@ -65,7 +65,7 @@ export function MobileAppShell({ activePage, onNavigate, privacyMode, onTogglePr
   const navigate = (page: ActivePage) => { onNavigate(page); setMoreOpen(false); };
 
   return (
-    <div className="min-h-screen bg-arta-bg text-arta-fg">
+    <div className="android-royal-navy min-h-screen bg-arta-bg text-arta-fg">
       <header className="sticky top-0 z-30 border-b border-arta-border/70 bg-arta-bg/95 px-4 pb-3 pt-[calc(0.8rem+env(safe-area-inset-top))] backdrop-blur-md">
         <div className="flex items-center justify-between gap-3">
           <button type="button" onClick={() => navigate('dashboard')} className="flex min-h-11 items-center gap-2.5 text-left" aria-label="Ke Beranda">

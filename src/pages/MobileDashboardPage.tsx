@@ -8,7 +8,8 @@ export function MobileDashboardPage({ privacyMode, onNavigate, onOpenQuickEntry 
   const activeAccounts = accounts.filter((account) => !account.is_archived).slice(0, 3);
   const recent = transactions.slice(0, 4);
   return <div className="space-y-4">
-    <section className="rounded-3xl bg-arta-primary p-5 text-arta-primary-fg shadow-lux">
+    <div className="px-1 pt-1"><p className="text-xs font-semibold text-arta-muted">Ruang keuangan pribadi</p><h1 className="mt-1 font-serif text-3xl tracking-tight">Ringkasan keuangan.</h1></div>
+    <section className="royal-hero rounded-3xl bg-arta-primary p-5 text-arta-primary-fg shadow-lux">
       <p className="text-xs opacity-70">Kekayaan bersih</p>
       <MobileMoney amount={netWorth.netWorth} privacy={privacyMode} className="mt-1 block text-[clamp(1.8rem,9vw,2.6rem)] font-semibold tracking-tight" />
       <div className="mt-5 grid grid-cols-2 gap-3 border-t border-arta-primary-fg/20 pt-3">
