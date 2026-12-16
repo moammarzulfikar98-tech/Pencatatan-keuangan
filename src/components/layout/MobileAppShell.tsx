@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
-import { BarChart3, Eye, EyeOff, Home, Menu, Moon, Plus, ReceiptText, Sun, X } from 'lucide-react';
+import { BarChart3, ChevronRight, Eye, EyeOff, Home, Menu, Moon, Plus, ReceiptText, Settings, Sun, WalletCards, Target, CalendarClock, Gift, Archive, PieChart, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/utils';
@@ -24,14 +24,14 @@ const primaryItems: Array<{ id: ActivePage; label: string; icon: typeof Home }> 
   { id: 'analytics', label: 'Analitik', icon: BarChart3 },
 ];
 
-const moreItems: Array<{ id: ActivePage; label: string }> = [
-  { id: 'accounts', label: 'Rekening' },
-  { id: 'budgets', label: 'Anggaran bulanan' },
-  { id: 'goals', label: 'Target tabungan' },
-  { id: 'reminders', label: 'Tagihan & cicilan' },
-  { id: 'gifts', label: 'Rencana hadiah' },
-  { id: 'archive', label: 'Arsip bulanan' },
-  { id: 'settings', label: 'Pengaturan' },
+const moreItems: Array<{ id: ActivePage; label: string; icon: typeof WalletCards }> = [
+  { id: 'accounts', label: 'Rekening', icon: WalletCards },
+  { id: 'budgets', label: 'Anggaran bulanan', icon: PieChart },
+  { id: 'goals', label: 'Target tabungan', icon: Target },
+  { id: 'reminders', label: 'Tagihan & cicilan', icon: CalendarClock },
+  { id: 'gifts', label: 'Rencana hadiah', icon: Gift },
+  { id: 'archive', label: 'Arsip bulanan', icon: Archive },
+  { id: 'settings', label: 'Pengaturan', icon: Settings },
 ];
 
 const pageLabels: Partial<Record<ActivePage, string>> = {
@@ -81,12 +81,12 @@ export function MobileAppShell({ activePage, onNavigate, privacyMode, onTogglePr
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl px-4 pb-[calc(7.425rem+env(safe-area-inset-bottom))] pt-5">{children}</main>
+      <main className="mx-auto w-full max-w-2xl px-4 pb-[calc(9rem+env(safe-area-inset-bottom))] pt-5">{children}</main>
 
       {moreOpen && <div className="fixed inset-0 z-40 bg-black/45" onClick={() => setMoreOpen(false)}>
         <section role="dialog" aria-modal="true" aria-label="Menu Arta" className="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-arta-surface p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-lux" onClick={(event) => event.stopPropagation()}>
           <div className="mb-4 flex items-center justify-between"><h2 className="font-serif text-2xl">Semua fitur</h2><button type="button" onClick={() => setMoreOpen(false)} aria-label="Tutup menu" className="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-arta-elevated"><X size={18} /></button></div>
-          <div className="grid grid-cols-2 gap-2">{moreItems.map((item) => <button key={item.id} type="button" onClick={() => navigate(item.id)} className="min-h-12 rounded-2xl border border-arta-border px-3 text-left text-sm hover:bg-arta-elevated">{item.label}</button>)}</div>
+          <div className="divide-y divide-arta-border rounded-2xl bg-arta-bg ring-1 ring-arta-border">{moreItems.map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navigate(id)} className="flex min-h-14 w-full items-center gap-3 px-3 text-left text-sm first:rounded-t-2xl last:rounded-b-2xl hover:bg-arta-elevated"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-arta-elevated text-arta-primary"><Icon size={17} /></span><span className="min-w-0 flex-1 font-semibold">{label}</span><ChevronRight size={17} className="text-arta-muted" /></button>)}</div>
           <button type="button" onClick={() => void signOut()} className="mt-5 min-h-12 w-full rounded-2xl border border-arta-border text-sm text-arta-muted">Keluar</button>
         </section>
       </div>}

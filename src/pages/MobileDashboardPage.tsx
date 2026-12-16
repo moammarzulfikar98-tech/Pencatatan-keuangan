@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, BarChart3, Plus, Wallet } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarClock, Plus, Target, ArrowLeftRight, Sparkles } from 'lucide-react';
 import { useArtaData } from '@/hooks/useArtaData';
 import { MobileMoney } from '@/components/ui/MobileMoney';
 import type { ActivePage } from '@/components/layout/AppShell';
@@ -8,7 +8,7 @@ export function MobileDashboardPage({ privacyMode, onNavigate, onOpenQuickEntry 
   const activeAccounts = accounts.filter((account) => !account.is_archived).slice(0, 3);
   const recent = transactions.slice(0, 4);
   return <div className="space-y-4">
-    <div className="px-1 pt-1"><p className="text-xs font-semibold text-arta-muted">Ruang keuangan pribadi</p><h1 className="mt-1 font-serif text-3xl tracking-tight">Ringkasan keuangan.</h1></div>
+    <div className="px-1 pt-1"><p className="text-xs font-semibold text-arta-muted">Ruang keuangan pribadi</p><h1 className="mt-1 text-2xl font-semibold tracking-tight">Ringkasan keuangan.</h1></div>
     <section className="royal-hero rounded-3xl bg-arta-primary p-5 text-arta-primary-fg shadow-lux">
       <p className="text-xs opacity-70">Kekayaan bersih</p>
       <MobileMoney amount={netWorth.netWorth} privacy={privacyMode} className="mt-1 block text-[clamp(1.8rem,9vw,2.6rem)] font-semibold tracking-tight" />
@@ -18,11 +18,14 @@ export function MobileDashboardPage({ privacyMode, onNavigate, onOpenQuickEntry 
       </div>
     </section>
 
-    <section className="grid grid-cols-3 gap-2">
-      <button type="button" onClick={onOpenQuickEntry} className="min-h-16 rounded-2xl bg-arta-surface px-2 text-xs font-semibold shadow-sm ring-1 ring-arta-border"><Plus className="mx-auto mb-1" size={18} />Catat</button>
-      <button type="button" onClick={() => onNavigate('accounts')} className="min-h-16 rounded-2xl bg-arta-surface px-2 text-xs font-semibold shadow-sm ring-1 ring-arta-border"><Wallet className="mx-auto mb-1" size={18} />Rekening</button>
-      <button type="button" onClick={() => onNavigate('analytics')} className="min-h-16 rounded-2xl bg-arta-surface px-2 text-xs font-semibold shadow-sm ring-1 ring-arta-border"><BarChart3 className="mx-auto mb-1" size={18} />Analitik</button>
+    <section className="grid grid-cols-4 gap-2">
+      <button type="button" onClick={onOpenQuickEntry} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-arta-surface px-1 text-[11px] font-semibold ring-1 ring-arta-border"><Plus size={18} />Catat</button>
+      <button type="button" onClick={() => onNavigate('accounts')} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-arta-surface px-1 text-[11px] font-semibold ring-1 ring-arta-border"><ArrowLeftRight size={18} />Transfer</button>
+      <button type="button" onClick={() => onNavigate('goals')} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-arta-surface px-1 text-[11px] font-semibold ring-1 ring-arta-border"><Target size={18} />Target</button>
+      <button type="button" onClick={() => onNavigate('reminders')} className="flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl bg-arta-surface px-1 text-[11px] font-semibold ring-1 ring-arta-border"><CalendarClock size={18} />Tagihan</button>
     </section>
+
+    <section className="flex items-start gap-3 rounded-2xl bg-arta-soft p-4 text-arta-fg"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-arta-primary text-arta-primary-fg"><Sparkles size={17} /></span><div><h2 className="text-sm font-semibold">Insight keuangan</h2><p className="mt-1 text-xs leading-5 text-arta-muted">{cashflow.income >= cashflow.expense ? 'Arus kas bulan ini masih surplus. Pertahankan ritme pencatatanmu.' : 'Pengeluaran bulan ini melampaui pemasukan. Tinjau kembali transaksi terbaru.'}</p></div></section>
 
     <section className="rounded-3xl bg-arta-surface p-4 ring-1 ring-arta-border">
       <div className="mb-3 flex items-center justify-between"><h2 className="font-serif text-xl">Rekening</h2><button type="button" onClick={() => onNavigate('accounts')} className="min-h-11 px-2 text-xs font-semibold text-arta-muted">Lihat semua</button></div>

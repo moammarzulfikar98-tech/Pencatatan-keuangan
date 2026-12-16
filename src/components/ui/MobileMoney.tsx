@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cn, formatCompactRupiah, formatRupiah } from '@/lib/utils';
+import { cn, formatRupiah } from '@/lib/utils';
 
 interface MobileMoneyProps {
   amount: number;
@@ -10,7 +10,7 @@ interface MobileMoneyProps {
 
 export function MobileMoney({ amount, privacy = false, signed = false, className }: MobileMoneyProps) {
   const [expanded, setExpanded] = useState(false);
-  const compact = privacy ? 'Rp ••••••' : signed && amount > 0 ? `+ ${formatCompactRupiah(amount)}` : formatCompactRupiah(amount);
+  const compact = privacy ? 'Rp ••••••' : signed && amount > 0 ? `+ ${formatRupiah(amount)}` : formatRupiah(amount);
   const exact = privacy ? 'Nominal disamarkan' : signed && amount > 0 ? `+ ${formatRupiah(amount)}` : formatRupiah(amount);
 
   return <span className="inline-flex min-w-0 max-w-full flex-col items-start align-middle">
