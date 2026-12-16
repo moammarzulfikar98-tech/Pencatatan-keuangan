@@ -91,8 +91,8 @@ export function MobileAppShell({ activePage, onNavigate, privacyMode, onTogglePr
         </section>
       </div>}
 
-      <nav aria-label="Navigasi utama Android" style={{ paddingBottom: `calc(${MOBILE_DOCK_CLEARANCE} + env(safe-area-inset-bottom))` }} className="fixed inset-x-0 bottom-0 z-30 border-t border-arta-border bg-arta-surface/95 px-2 pt-2 backdrop-blur-md">
-        <div className="mx-auto grid max-w-2xl grid-cols-5 items-end gap-1">
+      <nav aria-label="Navigasi utama Android" style={{ paddingBottom: `calc(${MOBILE_DOCK_CLEARANCE} + env(safe-area-inset-bottom))` }} className="fixed inset-x-0 bottom-0 z-30 px-3 pb-1">
+        <div className="mx-auto grid max-w-2xl grid-cols-5 items-end gap-1 rounded-[24px] border border-arta-border bg-arta-surface/95 px-2 pt-2 shadow-lux backdrop-blur-xl">
           {primaryItems.slice(0, 2).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navigate(id)} aria-current={activePage === id ? 'page' : undefined} className={cn('flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px]', activePage === id ? 'bg-arta-elevated font-semibold text-arta-fg' : 'text-arta-muted')}><Icon size={18} />{label}</button>)}
           <button type="button" onClick={onOpenQuickEntry} aria-label="Catat transaksi" className="-mt-5 flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl bg-arta-primary px-3 text-[10px] font-semibold text-arta-primary-fg shadow-lux"><Plus size={20} />Catat</button>
           {primaryItems.slice(2).map(({ id, label, icon: Icon }) => <button key={id} type="button" onClick={() => navigate(id)} aria-current={activePage === id ? 'page' : undefined} className={cn('flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px]', activePage === id ? 'bg-arta-elevated font-semibold text-arta-fg' : 'text-arta-muted')}><Icon size={18} />{label}</button>)}

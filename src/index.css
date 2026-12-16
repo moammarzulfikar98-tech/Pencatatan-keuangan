@@ -232,6 +232,10 @@
 .android-royal-navy .bg-arta-elevated { background: var(--color-surface-elevated); }
 .android-royal-navy .border-arta-border { border-color: var(--color-border); }
 .android-royal-navy .rounded-2xl { border-radius: 19px; }
+.android-royal-navy main .font-serif, .android-royal-navy [role="dialog"] .font-serif { font-family: var(--font-sans); font-weight: 650; }
+.android-royal-navy header .font-serif { font-family: var(--font-serif); }
+.android-royal-navy main button[aria-label*="Tambah"], .android-royal-navy main button[aria-label*="Transfer"] { width: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; aspect-ratio: 1; }
+.android-royal-navy main button[aria-label*="Tambah"] svg, .android-royal-navy main button[aria-label*="Transfer"] svg { flex: 0 0 auto; }
 .android-royal-navy .royal-page-header { margin-bottom: 4px; }
 .android-royal-navy .royal-eyebrow { letter-spacing: .02em; font-weight: 700; }
 .android-royal-navy .royal-page-title { letter-spacing: -.03em; }
