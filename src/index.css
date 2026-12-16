@@ -208,7 +208,7 @@
 .android-royal-navy [class*="bg-arta-primary"]:not(.royal-hero):active { transform: scale(.985); }
 .android-royal-navy [class*="ring-1"][class*="ring-arta-border"] { box-shadow: var(--royal-shadow-card); }
 .android-royal-navy [class*="rounded-full"][class*="px-4"] { min-height: 40px; }
-.android-royal-navy [class*="h-2"][class*="rounded-full"] { background-color: var(--color-primary); }
+.android-royal-navy [class*="h-2"][class*="rounded-full"]:not(.bg-arta-income):not(.bg-arta-expense) { background-color: var(--color-primary); }
 .android-royal-navy [class*="fixed inset-0"] form,
 .android-royal-navy [class*="fixed inset-0"] section { border: 1px solid var(--color-border); }
 .android-royal-navy [class*="fixed inset-0"] input,

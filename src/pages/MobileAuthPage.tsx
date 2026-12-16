@@ -36,7 +36,7 @@ export function MobileAuthPage() {
       </header>
       <section className="mx-auto mt-10 max-w-md">
         <p className="text-xs font-semibold text-arta-muted">RUANG KEUANGAN PRIBADI</p>
-        <h1 className="mt-3 font-serif text-4xl leading-tight">{mode === 'signin' ? 'Masuk ke akun.' : 'Buat akun baru.'}</h1>
+        <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight">{mode === 'signin' ? 'Masuk ke akun.' : 'Buat akun baru.'}</h1>
         <p className="mt-3 text-sm leading-6 text-arta-muted">Kelola rekening, anggaran, dan arus kas dalam satu ruang privat.</p>
         <div className="mt-8 grid grid-cols-2 gap-1 rounded-2xl bg-arta-elevated p-1 text-sm font-semibold">
           {([['signin', 'Masuk'], ['signup', 'Daftar']] as const).map(([value, label]) => <button key={value} type="button" onClick={() => setMode(value)} className={`min-h-12 rounded-xl ${mode === value ? 'bg-arta-primary text-arta-primary-fg' : 'text-arta-muted'}`}>{label}</button>)}
