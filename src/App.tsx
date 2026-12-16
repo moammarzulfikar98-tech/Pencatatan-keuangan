@@ -29,6 +29,7 @@ import { MobileSettingsPage } from '@/pages/MobileSettingsPage';
 import { MobileGoalsPage } from '@/pages/MobileGoalsPage';
 import { MobileBudgetsPage } from '@/pages/MobileBudgetsPage';
 import { MobileBillsPage } from '@/pages/MobileBillsPage';
+import { MobileMenuPage } from '@/pages/MobileMenuPage';
 import { QuickTransactionModal } from '@/components/modals/QuickTransactionModal';
 import { MobileTransactionEntry } from '@/components/mobile/MobileTransactionEntry';
 import { SetupRequired } from '@/components/SetupRequired';
@@ -62,6 +63,7 @@ function MainApp() {
       {activePage === 'analytics' && (Capacitor.getPlatform() === 'android' ? <MobileAnalyticsPage privacyMode={privacyMode} /> : <AnalyticsPage privacyMode={privacyMode} />)}
       {activePage === 'archive' && (Capacitor.getPlatform() === 'android' ? <MobileArchivePage privacyMode={privacyMode} /> : <ArchivePage privacyMode={privacyMode} />)}
       {activePage === 'settings' && (Capacitor.getPlatform() === 'android' ? <MobileSettingsPage privacyMode={privacyMode} onTogglePrivacy={() => setPrivacyMode((prev) => !prev)} /> : <SettingsPage privacyMode={privacyMode} onTogglePrivacy={() => setPrivacyMode((prev) => !prev)} />)}
+      {activePage === 'menu' && Capacitor.getPlatform() === 'android' && <MobileMenuPage onNavigate={setActivePage} />}
       {Capacitor.getPlatform() === 'android' ? <MobileTransactionEntry open={quickEntryOpen} onClose={() => setQuickEntryOpen(false)} defaultTab={quickEntryTab} /> : <QuickTransactionModal open={quickEntryOpen} onClose={() => setQuickEntryOpen(false)} defaultTab={quickEntryTab} />}
       <ArtaChat privacyMode={privacyMode} hidden={Capacitor.getPlatform() === 'android' && quickEntryOpen} />
     </>
