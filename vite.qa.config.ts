@@ -8,6 +8,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
+      { find: '@capacitor/core', replacement: path.resolve(root, 'tests/qa/capacitor-core.ts') },
+      { find: '@capacitor/app', replacement: path.resolve(root, 'tests/qa/capacitor-app.ts') },
       { find: '@/hooks/useArtaData', replacement: path.resolve(root, 'tests/qa/useArtaData.tsx') },
       { find: '@/hooks/useAuth', replacement: path.resolve(root, 'tests/qa/useAuth.ts') },
       { find: '@/hooks/useTheme', replacement: path.resolve(root, 'tests/qa/useTheme.ts') },
