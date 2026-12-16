@@ -1,5 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { Loader2, Check } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
+import { MobileOptionPicker } from '@/components/mobile/MobileOptionPicker';
+import { Banknote, Building2, Check, ChevronDown, CreditCard, Landmark, Loader2, Smartphone, WalletCards } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 import { SelectField } from '@/components/ui/SelectField';
 import { ACCOUNT_COLORS, ACCOUNT_ICONS } from '@/components/ui/AccountBadge';
@@ -47,9 +49,14 @@ export function AccountFormModal({
 }: AccountFormModalProps) {
   const { createAccount, updateAccount } = useArtaData();
   const { toast } = useToast();
+  const isAndroid = Capacitor.getPlatform() === 'android';
+  const accountTypeOptions = ACCOUNT_TYPE_OPTIONS.map((option) => ({ ...option, icon: option.value === 'cash' ? Banknote : option.value === 'ewallet' ? Smartphone : option.value === 'credit_card' ? CreditCard : option.value === 'bank' ? Landmark : option.value === 'savings' ? WalletCards : Building2 }));
+  const institutionOptions = INSTITUTION_SUGGESTIONS.map((value) => ({ value, label: value, icon: Building2 }));
 
   const [name, setName] = useState('');
   const [accountType, setAccountType] = useState<AccountType>('bank');
+  const [accountTypeOpen, setAccountTypeOpen] = useState(false);
+  const [institutionOpen, setInstitutionOpen] = useState(false);
   const [institutionName, setInstitutionName] = useState('');
   const [initialBalance, setInitialBalance] = useState('0');
   const [icon, setIcon] = useState('landmark');
@@ -158,17 +165,16 @@ export function AccountFormModal({
             <label className="block text-xs font-medium text-arta-fg-secondary mb-1.5">
               Jenis Akun
             </label>
-            <SelectField
+            {isAndroid ? <>
+              <button type="button" onClick={() => setAccountTypeOpen(true)} className="flex min-h-12 w-full items-center justify-between rounded-control border border-arta-border bg-arta-surface px-3.5 text-left text-sm text-arta-fg" aria-haspopup="dialog"><span>{ACCOUNT_TYPE_OPTIONS.find((option) => option.value === accountType)?.label}</span><ChevronDown size={16} className="text-arta-muted" /></button>
+              <MobileOptionPicker open={accountTypeOpen} title="Jenis akun" subtitle="Pilih tipe rekening" value={accountType} options={accountTypeOptions} onChange={(value) => setAccountType(value as AccountType)} onClose={() => setAccountTypeOpen(false)} />
+            </> : <SelectField
               value={accountType}
               onChange={(e) => setAccountType(e.target.value as AccountType)}
               className="pl-3.5 py-2.5 rounded-control border border-arta-border bg-arta-surface text-sm text-arta-fg"
             >
-              {ACCOUNT_TYPE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </SelectField>
+              {ACCOUNT_TYPE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+            </SelectField>}
           </div>
         </div>
 
@@ -179,17 +185,14 @@ export function AccountFormModal({
             </label>
             <input
               type="text"
-              list="institution-list"
+              list={isAndroid ? undefined : 'institution-list'}
               value={institutionName}
               onChange={(e) => setInstitutionName(e.target.value)}
               placeholder="Cth: Bank Mandiri, OVO, atau bebas"
               className="w-full px-3.5 py-2.5 rounded-control border border-arta-border bg-arta-surface text-sm text-arta-fg placeholder:text-arta-muted focus:outline-none focus:border-arta-primary transition-colors"
             />
-            <datalist id="institution-list">
-              {INSTITUTION_SUGGESTIONS.map((inst) => (
-                <option key={inst} value={inst} />
-              ))}
-            </datalist>
+            {!isAndroid && <datalist id="institution-list">{INSTITUTION_SUGGESTIONS.map((inst) => <option key={inst} value={inst} />)}</datalist>}
+            {isAndroid && <><button type="button" onClick={() => setInstitutionOpen(true)} className="mt-2 min-h-10 rounded-xl bg-arta-soft px-3 text-xs font-semibold text-arta-primary">Pilih saran institusi</button><MobileOptionPicker open={institutionOpen} title="Pilih institusi" subtitle="Atau ketik nama bebas di kolom manual" value={institutionName} options={institutionOptions} onChange={setInstitutionName} onClose={() => setInstitutionOpen(false)} searchable /></>}
           </div>
 
           <div>

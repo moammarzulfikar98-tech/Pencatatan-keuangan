@@ -1,3 +1,10 @@
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-regular.ttf') format('truetype'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-italic.ttf') format('truetype'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/plus-jakarta-400.ttf') format('truetype'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/plus-jakarta-500.ttf') format('truetype'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/plus-jakarta-600.ttf') format('truetype'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/plus-jakarta-700.ttf') format('truetype'); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -95,3 +102,151 @@
   }
 }
 .arta-split > * { min-width: 0; }
+
+@media (max-width: 640px) { .mobile-feature-page > div, .mobile-settings-page > div { max-width: none; margin: 0; } .mobile-feature-page .rounded-lux, .mobile-settings-page .rounded-lux { border-radius: 1.25rem; } .mobile-feature-page h1 { font-size: 1.75rem; } }
+
+/* Android-only Royal Navy presentation layer. Web tokens remain unchanged. */
+.android-royal-navy {
+  --color-background: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #DCE8F8;
+  --color-fg: #152238;
+  --color-fg-secondary: #314665;
+  --color-muted: #66758A;
+  --color-border: #E5EAF1;
+  --color-border-subtle: #EEF2F7;
+  --color-primary: #142D50;
+  --color-primary-fg: #FFFFFF;
+  --color-primary-hover: #2859A5;
+  --color-income: #157D58;
+  --color-expense: #C63F51;
+  --color-warning: #9B6B1C;
+  --color-transfer: #2859A5;
+  --royal-radius-card: 19px;
+  --royal-radius-control: 14px;
+  --royal-shadow-card: 0 6px 24px rgba(20, 45, 80, .07);
+}
+.android-royal-navy > header { background: color-mix(in srgb, var(--color-background) 94%, transparent); }
+.android-royal-navy .bg-arta-surface,
+.android-royal-navy .bg-white { background-color: var(--color-surface); }
+.android-royal-navy .bg-arta-primary { background-color: var(--color-primary); }
+.android-royal-navy .text-arta-primary { color: var(--color-primary); }
+.android-royal-navy .text-arta-income { color: var(--color-income); }
+.android-royal-navy .text-arta-expense { color: var(--color-expense); }
+.android-royal-navy .text-arta-warning { color: var(--color-warning); }
+.android-royal-navy .ring-arta-border { --tw-ring-color: var(--color-border); }
+.android-royal-navy .shadow-sm,
+.android-royal-navy .shadow-lux { box-shadow: var(--royal-shadow-card); }
+.android-royal-navy .rounded-2xl,
+.android-royal-navy .rounded-3xl { border-radius: var(--royal-radius-card); }
+.android-royal-navy h1,
+.android-royal-navy h2,
+.android-royal-navy h3 { color: var(--color-fg); }
+.android-royal-navy button,
+.android-royal-navy input,
+.android-royal-navy select,
+.android-royal-navy textarea { min-width: 0; }
+.android-royal-navy button:not(.font-serif) { transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease; }
+.android-royal-navy button:active:not(:disabled) { transform: scale(.985); }
+.android-royal-navy input,
+.android-royal-navy select,
+.android-royal-navy textarea { border-radius: var(--royal-radius-control); background-color: var(--color-surface); }
+.android-royal-navy progress { height: 9px; accent-color: var(--color-primary); }
+.android-royal-navy [role="progressbar"] { min-height: 9px; border-radius: 999px; overflow: hidden; }
+@media (max-width: 380px) {
+  .android-royal-navy main { padding-left: 14px; padding-right: 14px; }
+  .android-royal-navy .text-3xl { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .android-royal-navy button:not(.font-serif) { transition: none; }
+}
+.dark .android-royal-navy {
+  --color-background: #101B2D;
+  --color-surface: #19283E;
+  --color-surface-elevated: #253E62;
+  --color-fg: #F1F5FC;
+  --color-fg-secondary: #D8E3F4;
+  --color-muted: #A5B4CA;
+  --color-border: #2B3E58;
+  --color-border-subtle: #22334D;
+  --color-primary: #91B8FF;
+  --color-primary-fg: #10213A;
+  --color-primary-hover: #B4D1FF;
+  --color-income: #76D9AC;
+  --color-expense: #FF9BA6;
+  --color-warning: #EFC57A;
+  --color-transfer: #91B8FF;
+}
+.android-royal-navy {
+  --royal-radius-card: 19px;
+  --royal-radius-control: 14px;
+  --royal-shadow-card: 0 6px 24px rgba(20, 45, 80, .07);
+  color-scheme: light;
+}
+.dark .android-royal-navy { color-scheme: dark; }
+.android-royal-navy .bg-arta-primary { background: #142D50; }
+.android-royal-navy .bg-arta-surface { background-color: var(--color-surface); }
+.android-royal-navy .bg-arta-elevated { background-color: var(--color-surface-elevated); }
+.android-royal-navy [class*="rounded-2xl"],
+.android-royal-navy [class*="rounded-3xl"] { border-radius: var(--royal-radius-card); }
+.android-royal-navy section[class*="bg-arta-surface"],
+.android-royal-navy article[class*="bg-arta-surface"] {
+  box-shadow: var(--royal-shadow-card);
+}
+.android-royal-navy input,
+.android-royal-navy select,
+.android-royal-navy textarea {
+  border-color: var(--color-border);
+  color: var(--color-fg);
+}
+.android-royal-navy input::placeholder,
+.android-royal-navy textarea::placeholder { color: var(--color-muted); }
+.android-royal-navy .text-arta-primary { color: var(--color-primary); }
+.android-royal-navy .text-arta-transfer { color: var(--color-transfer); }
+.android-royal-navy .divide-arta-border > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-border); }
+.android-royal-navy [class*="bg-arta-primary"]:not(.royal-hero) { transition: background-color .2s ease, transform .2s ease; }
+.android-royal-navy [class*="bg-arta-primary"]:not(.royal-hero):active { transform: scale(.985); }
+.android-royal-navy [class*="ring-1"][class*="ring-arta-border"] { box-shadow: var(--royal-shadow-card); }
+.android-royal-navy [class*="rounded-full"][class*="px-4"] { min-height: 40px; }
+.android-royal-navy [class*="h-2"][class*="rounded-full"]:not(.bg-arta-income):not(.bg-arta-expense) { background-color: var(--color-primary); }
+.android-royal-navy [class*="fixed inset-0"] form,
+.android-royal-navy [class*="fixed inset-0"] section { border: 1px solid var(--color-border); }
+.android-royal-navy [class*="fixed inset-0"] input,
+.android-royal-navy [class*="fixed inset-0"] select,
+.android-royal-navy [class*="fixed inset-0"] textarea { background-color: var(--color-surface-elevated); }
+.android-royal-navy .text-arta-income { color: var(--color-income); }
+.android-royal-navy .text-arta-expense { color: var(--color-expense); }
+.android-royal-navy .text-arta-warning { color: var(--color-warning); }
+.android-royal-navy .royal-page-header { padding-inline: 2px; }
+.android-royal-navy .royal-eyebrow { letter-spacing: .12em; }
+.android-royal-navy .royal-transaction-sheet { box-shadow: 0 -12px 40px rgba(20,45,80,.16); }
+.android-royal-navy .royal-transaction-sheet > button[type="submit"] { box-shadow: 0 7px 18px rgba(20,45,80,.18); }
+@media (max-width: 360px) {
+  .android-royal-navy .royal-page { gap: 1rem; }
+  .android-royal-navy .royal-page-header h1 { font-size: 1.55rem; }
+}
+.android-royal-navy .royal-hero { background: linear-gradient(125deg, #142D50, #2859A5); position: relative; overflow: hidden; }
+.android-royal-navy .royal-hero::after { content: ''; position: absolute; width: 210px; height: 210px; right: -95px; bottom: -120px; border: 35px solid rgba(255,255,255,.07); border-radius: 50%; pointer-events: none; }
+.android-royal-navy .royal-hero > * { position: relative; z-index: 1; }
+.android-royal-navy .text-arta-primary { color: #2859A5; }
+.android-royal-navy .bg-arta-elevated { background: var(--color-surface-elevated); }
+.android-royal-navy .border-arta-border { border-color: var(--color-border); }
+.android-royal-navy .rounded-2xl { border-radius: 19px; }
+.android-royal-navy main .font-serif, .android-royal-navy [role="dialog"] .font-serif { font-family: var(--font-sans); font-weight: 650; }
+.android-royal-navy header .font-serif { font-family: var(--font-serif); }
+.android-royal-navy main button[aria-label*="Tambah"], .android-royal-navy main button[aria-label*="Transfer"] { width: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; aspect-ratio: 1; }
+.android-royal-navy main button[aria-label*="Tambah"] svg, .android-royal-navy main button[aria-label*="Transfer"] svg { flex: 0 0 auto; }
+.android-royal-navy .royal-page-header { margin-bottom: 4px; }
+.android-royal-navy .royal-eyebrow { letter-spacing: .02em; font-weight: 700; }
+.android-royal-navy .royal-page-title { letter-spacing: -.03em; }
+.android-royal-navy article { border-color: var(--color-border); box-shadow: 0 5px 22px rgba(20,45,80,.035); }
+.android-royal-navy input, .android-royal-navy select, .android-royal-navy textarea { border-color: var(--color-border); background: var(--color-background); color: var(--color-fg); }
+.android-royal-navy input::placeholder, .android-royal-navy textarea::placeholder { color: var(--color-muted); opacity: .85; }
+.android-royal-navy [role="progressbar"] { height: 9px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.android-royal-navy [role="progressbar"] > div { border-radius: inherit; background: linear-gradient(90deg, #2859A5, #719BE0); }
+.android-royal-navy .fixed.inset-0 > form, .android-royal-navy .fixed.inset-0 > section { border-color: var(--color-border); box-shadow: 0 -8px 30px rgba(16,36,66,.12); }
+.android-royal-navy .fixed.inset-0 input, .android-royal-navy .fixed.inset-0 select, .android-royal-navy .fixed.inset-0 textarea { background: var(--color-background); }
+.android-royal-navy nav { margin-left: 12px; margin-right: 12px; margin-bottom: calc(10px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.android-royal-navy main { padding-top: 10px; }
+.android-royal-navy button:focus-visible, .android-royal-navy input:focus-visible, .android-royal-navy select:focus-visible, .android-royal-navy textarea:focus-visible { outline: 3px solid #709BE8; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .android-royal-navy *, .android-royal-navy *::before, .android-royal-navy *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -1,5 +1,71 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
+## [v2.9.0] — Royal Navy Edition
+
+### Added
+- Complete Android Royal Navy visual redesign on `feat/android-royal-navy`.
+- Dedicated Android Menu page with actual account profile data and grouped finance navigation.
+- Custom transaction, budget, account-type, and searchable institution pickers.
+- Single-layer Android bottom navigation with preserved safe-area clearance.
+- Full Rupiah presentation, Light/Dark Mode, and preserved financial calculations.
+
+### Verification
+- Accepted Android build: `20905`.
+- Project Owner device acceptance: approved.
+- Source regression: `61/61` tests passed.
+- Public APK SHA-256: `09a2a3c388bd2eb43f43f32a4f9577a8b20fae7bf1ab6cdf444b3a6c03fed8f3`.
+- APK remains debug-signed; not production-signed or Google Play-ready.
+
+---
+
+## [v2.8.0] — Android Edition
+
+### Added
+- Capacitor Android native project, platform-aware navigation, launcher resources, and mobile workflows.
+- Android application ID `id.my.artakeuangan.app`, accepted build `20808`.
+
+### Verification
+- Historical accepted APK: `Arta-v2.8.0-Android.apk`.
+- APK remains debug-signed; not production-signed or Google Play-ready.
+
+---
+
+## [v2.7.0] — Unified Financial Intelligence
+
+### Added
+- Unified Arta AI assistant with persistent per-account consent and automatic bounded financial context.
+
+---
+
+## Historical — pre-consolidation Android Edition entry
+
+The original Android Edition working entry follows below for historical implementation notes.
+
+---
+
+
+### Added
+- Capacitor Android native project on branch `feat/android-edition`.
+- Platform-aware Arta AI API URL: web remains same-origin; Android uses the official HTTPS backend.
+- Android application ID `id.my.artakeuangan.app`, app label `Arta`, and version `2.8.0`.
+- Bundled WebView assets with no `server.url` production dependency.
+- Official monochrome Arta launcher icon resources and native splash resources.
+- Debug APK build workflow and Android setup documentation.
+
+### Verification
+- Existing web suite: 54/54 tests passed.
+- TypeScript and production web build passed.
+- Capacitor Android project generation passed.
+- Gradle debug APK build passed with JDK 21 and Android SDK Platform 36.
+- Device installation, runtime, and responsive Android visual QA remain unverified because no device or emulator is connected.
+
+### Limitations
+- No signed release APK or AAB is generated without authorized signing configuration.
+- Offline synchronization is not implemented; offline state must remain explicit.
+- Android production release remains pending device acceptance.
+
+---
+
 ## [v2.7.0] — Unified Financial Intelligence
 
 ### Added

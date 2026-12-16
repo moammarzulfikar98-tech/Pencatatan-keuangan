@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Arta</string>
+    <string name="title_activity_main">Arta</string>
+    <string name="package_name">id.my.artakeuangan.app</string>
+    <string name="custom_url_scheme">id.my.artakeuangan.app</string>
+</resources>

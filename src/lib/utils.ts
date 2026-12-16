@@ -5,6 +5,24 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function assertSafeFinancialAmount(value: number | string): number {
+  const numeric = typeof value === 'number' ? value : Number(value);
+  if (!Number.isFinite(numeric) || !Number.isSafeInteger(numeric)) {
+    throw new Error('Nominal terlalu besar untuk diproses aman. Gunakan nilai di bawah Rp9.007.199.254.740.991.');
+  }
+  return numeric;
+}
+
+export function addSafeFinancialAmounts(...values: Array<number | string>): number {
+  return values.reduce<number>((total, value) => {
+    const next = total + assertSafeFinancialAmount(value);
+    if (!Number.isSafeInteger(next)) {
+      throw new Error('Hasil perhitungan melebihi batas presisi aman.');
+    }
+    return next;
+  }, 0);
+}
+
 export function formatRupiah(amount: number): string {
   const isNegative = amount < 0;
   const abs = Math.abs(Math.round(amount));
@@ -17,7 +35,7 @@ export function formatCompactRupiah(val: number): string {
   if (abs === 0) return '0';
   if (abs >= 1_000_000_000) {
     const num = (val / 1_000_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 });
-    return `${num}M`;
+    return `${num} miliar`;
   }
   if (abs >= 1_000_000) {
     const num = (val / 1_000_000).toLocaleString('id-ID', { maximumFractionDigits: 1 });
@@ -108,9 +126,12 @@ export function buildSixMonthSeries(
       continue;
     }
     if (!map[period]) map[period] = { income: 0, expense: 0 };
-    const amt = Math.abs(Number(tx.amount) || 0);
-    if (tx.type === 'income') map[period].income += amt;
-    else map[period].expense += amt;
+    const amt = assertSafeFinancialAmount(tx.amount ?? 0);
+    if (tx.type === 'income') {
+      map[period].income = addSafeFinancialAmounts(map[period].income, amt);
+    } else {
+      map[period].expense = addSafeFinancialAmounts(map[period].expense, amt);
+    }
   }
 
   if (!latestPeriod) return [];

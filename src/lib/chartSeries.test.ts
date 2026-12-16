@@ -36,6 +36,13 @@ describe('buildSixMonthSeries', () => {
     expect(series[5].expense).toBe(250000);
   });
 
+  it('rejects aggregate overflow instead of silently losing precision', () => {
+    expect(() => buildSixMonthSeries([
+      { transaction_date: '2026-11-01', type: 'income', amount: Number.MAX_SAFE_INTEGER },
+      { transaction_date: '2026-11-02', type: 'income', amount: 1 },
+    ])).toThrow();
+  });
+
   it('handles year boundary and ISO timestamps without timezone drift', () => {
     const series = buildSixMonthSeries([
       { transaction_date: '2026-01-01T00:15:00Z', type: 'expense', amount: 300000 },
