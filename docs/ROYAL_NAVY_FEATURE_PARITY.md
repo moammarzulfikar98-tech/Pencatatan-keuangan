@@ -1,10 +1,10 @@
 # Royal Navy Android Feature Parity Matrix
 
-Status: implementation review on `feat/android-royal-navy`.
+Status: accepted Royal Navy release v2.9.0, build `20905`, source commit `2ca5bede409e301b8f00280a9c3ffc0ba3e33802`.
 
 | Android surface | Production component | Required preserved behavior | Handler/state evidence | Royal Navy status |
 |---|---|---|---|---|
-| Auth | `MobileAuthPage` | Login/register, validation, password visibility, stable CTA, theme | `useAuth`, existing auth handlers | Foundation applied; rendered QA pending |
+| Auth | `MobileAuthPage` | Login/register, validation, password visibility, stable CTA, theme | `useAuth`, existing auth handlers | Accepted in device build 20905 |
 | Dashboard | `MobileDashboardPage` | Net worth, income/expense, quick actions, accounts, recent transactions, privacy | `useArtaData`, `onNavigate`, `onOpenQuickEntry` | Hero/page composition applied; page QA pending |
 | Transactions | `MobileTransactionsPage` | Search/filter, grouped rows, edit/delete, privacy, exact amount disclosure | `deleteTransaction`, edit flow, `MobileMoney` | Dedicated screen; Royal page review pending |
 | Transaction entry | `MobileTransactionEntry` | Expense/income/transfer tabs, account pickers, category, date, note, presets, validation, safe save | `createTransaction`, `createTransfer`, tab state | Dedicated screen; historical tab fix must remain |
@@ -30,7 +30,7 @@ Status: implementation review on `feat/android-royal-navy`.
 ## QA evidence states
 
 - Source parity: reviewed from current route wiring and handler references.
-- Unit/build: latest reported `60/60 PASS`; fresh rerun required after final screen changes.
-- Rendered Android QA: not yet evidenced in this artifact.
-- Actual device QA: owner gate; not claimed.
-- APK v2.9.0: not generated.
+- Unit/build: accepted source baseline recorded `61/61 PASS`; current release documentation verification remains separate from device acceptance.
+- Rendered Android QA: synthetic browser evidence exists for mobile surfaces; this is not native device evidence.
+- Actual device QA: Project Owner approved build `20905`.
+- APK v2.9.0: accepted artifact SHA-256 `09a2a3c388bd2eb43f43f32a4f9577a8b20fae7bf1ab6cdf444b3a6c03fed8f3`; artifact publication remains a back-dev release gate.

@@ -1,6 +1,48 @@
 # CHANGELOG — ARTA V2 (arta-finance-rebuild)
 
-## Unreleased — v2.8.0 Android Edition
+## [v2.9.0] — Royal Navy Edition
+
+### Added
+- Complete Android Royal Navy visual redesign on `feat/android-royal-navy`.
+- Dedicated Android Menu page with actual account profile data and grouped finance navigation.
+- Custom transaction, budget, account-type, and searchable institution pickers.
+- Single-layer Android bottom navigation with preserved safe-area clearance.
+- Full Rupiah presentation, Light/Dark Mode, and preserved financial calculations.
+
+### Verification
+- Accepted Android build: `20905`.
+- Project Owner device acceptance: approved.
+- Source regression: `61/61` tests passed.
+- Public APK SHA-256: `09a2a3c388bd2eb43f43f32a4f9577a8b20fae7bf1ab6cdf444b3a6c03fed8f3`.
+- APK remains debug-signed; not production-signed or Google Play-ready.
+
+---
+
+## [v2.8.0] — Android Edition
+
+### Added
+- Capacitor Android native project, platform-aware navigation, launcher resources, and mobile workflows.
+- Android application ID `id.my.artakeuangan.app`, accepted build `20808`.
+
+### Verification
+- Historical accepted APK: `Arta-v2.8.0-Android.apk`.
+- APK remains debug-signed; not production-signed or Google Play-ready.
+
+---
+
+## [v2.7.0] — Unified Financial Intelligence
+
+### Added
+- Unified Arta AI assistant with persistent per-account consent and automatic bounded financial context.
+
+---
+
+## Historical — pre-consolidation Android Edition entry
+
+The original Android Edition working entry follows below for historical implementation notes.
+
+---
+
 
 ### Added
 - Capacitor Android native project on branch `feat/android-edition`.

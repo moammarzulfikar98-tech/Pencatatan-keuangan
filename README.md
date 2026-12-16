@@ -11,8 +11,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.7.0-141414?style=flat-square" alt="Version v2.7.0" />
-  <img src="https://img.shields.io/badge/Tests-54%2F54%20PASS-648C78?style=flat-square" alt="Tests 54/54 PASS" />
+  <img src="https://img.shields.io/badge/Latest-v2.9.0-142D50?style=flat-square" alt="Latest v2.9.0" />
+  <img src="https://img.shields.io/badge/Android-20905-2859A5?style=flat-square" alt="Android build 20905" />
+  <img src="https://img.shields.io/badge/Tests-61%2F61%20PASS-648C78?style=flat-square" alt="Tests 61/61 PASS" />
   <img src="https://img.shields.io/badge/Build-Vite%208%20PASS-141414?style=flat-square" alt="Build PASS" />
   <img src="https://img.shields.io/badge/React-19-292524?style=flat-square" alt="React 19" />
   <img src="https://img.shields.io/badge/Supabase-RLS%20enabled-648C78?style=flat-square" alt="Supabase RLS enabled" />
@@ -46,15 +47,33 @@ Arta helps users track accounts, transactions, budgets, goals, bills, and financ
 
 ## 3. Technology and Version Badges
 
-- **Application:** v2.7.0
+- **Application:** v2.9.0
+- **Android:** Capacitor native shell, application ID `id.my.artakeuangan.app`, accepted build `20905`
+- **Historical Android:** v2.8.0, accepted build `20808`
 - **Frontend:** React 19 + TypeScript
 - **Build:** Vite 8
 - **Database:** Supabase PostgreSQL, Auth, and Row-Level Security
-- **Testing:** Vitest 5
+- **Testing:** Vitest 5; accepted source regression `61/61` tests pass
 - **Hosting:** Vercel
-- **Current local regression:** 54/54 tests pass
+- **Canonical website:** `https://www.arta-keuangan.my.id/`
 
-## 4. Official Website
+## 4. Latest Releases and Availability
+
+**Latest stable functional release:** Arta v2.9.0 — Royal Navy Edition.
+
+- **Web:** [Open Arta](https://www.arta-keuangan.my.id/)
+- **Android v2.9.0:** [Download `Arta-v2.9.0-Android.apk`](https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan/releases/download/v2.9.0/Arta-v2.9.0-Android.apk)
+- **Android v2.8.0:** [Download `Arta-v2.8.0-Android.apk`](https://github.com/moammarzulfikar98-tech/Pencatatan-keuangan/releases/download/v2.8.0/Arta-v2.8.0-Android.apk)
+
+The Android artifacts are debug-signed APKs for direct installation and testing. They are not production-signed and are not Google Play-ready. Android build `20905` received Project Owner device acceptance. Build `20808` remains available as the historical Android Edition.
+
+### v2.9.0 checksum
+
+```text
+SHA-256: 09a2a3c388bd2eb43f43f32a4f9577a8b20fae7bf1ab6cdf444b3a6c03fed8f3
+```
+
+## 5. Official Website
 
 **Canonical public URL:** [https://www.arta-keuangan.my.id/](https://www.arta-keuangan.my.id/)
 
@@ -99,7 +118,9 @@ Production integration has been exercised through authenticated conversations. R
 - **Bills and reminders:** upcoming and recurring payment tracking.
 - **Financial analytics:** category distribution and six-month cash-flow visualizations.
 - **WhatsApp integration:** existing project integration retained; provider configuration is environment-specific.
-- **Responsive navigation:** desktop sidebar, mobile menu sheet, bottom navigation, and safe-area support.
+- **Responsive navigation:** desktop sidebar, dedicated Android Menu page, Android bottom navigation, and safe-area support.
+- **Android Royal Navy edition:** redesigned mobile dashboard, transactions, accounts, analytics, goals, budgets, bills, gifts, archive, settings, authentication, and Menu surfaces.
+- **Custom mobile pickers:** transaction categories, budget categories, account types, and searchable institution suggestions with free-form institution input.
 - **Light/Dark Mode:** shared design tokens and accessible contrast states.
 
 ## 8. Arta AI — Financial Assistant
@@ -287,6 +308,8 @@ arta-finance-rebuild/
 
 Versions are listed newest first. Detailed changes are in [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
 
+- **v2.9.0 — Royal Navy Edition:** complete Android visual redesign, dedicated Menu page, custom mobile pickers, searchable institution suggestions, single-layer bottom navigation, Light/Dark Mode, and accepted build `20905`.
+- **v2.8.0 — Android Edition:** Capacitor Android shell, native launcher, Android navigation, mobile transaction workflows, and accepted build `20808`.
 - **v2.7.0 — Unified Financial Intelligence:** integrated Arta AI, persistent consent, automatic bounded financial context, privacy controls, rich Markdown, official domain, favicon branding, and responsive chat improvements.
 - **v2.6.2 — Archive Cashflow Integrity:** excludes internal transfers and savings-goal movements from consumer cash-flow totals.
 - **v2.6.1 — Local Installation Hotfix:** improves Windows ZIP startup, environment validation, and missing-configuration guidance.
@@ -299,7 +322,7 @@ Versions are listed newest first. Detailed changes are in [`docs/CHANGELOG.md`](
 - Full-schema bootstrap workflow for fresh Supabase projects.
 - Progressive Web App offline caching and install experience.
 - Continued financial-context acceptance coverage using isolated synthetic fixtures.
-- **v2.8.0 Android Edition:** Capacitor native shell, installable APK, native branding, Android navigation, and device QA. Current setup status is documented in [`docs/ANDROID_SETUP.md`](docs/ANDROID_SETUP.md); APK generation is not yet verified.
+- Continued maintenance of the accepted Android editions. Android development and installation details are documented in [`docs/ANDROID_SETUP.md`](docs/ANDROID_SETUP.md).
 
 ## 19. Developer Information
 

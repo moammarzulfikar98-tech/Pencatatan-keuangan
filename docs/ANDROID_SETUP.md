@@ -1,8 +1,8 @@
-# Arta Android Edition — v2.8.0
+# Arta Android Edition — v2.9.0
 
 ## Status
 
-Android Edition native project is now generated on branch `feat/android-edition`. The web application remains the v2.7.0 baseline while Android work proceeds. A debug APK is buildable; no signed release APK, AAB, or production Android release is claimed.
+The accepted Android source is consolidated on branch `feat/android-royal-navy`. Royal Navy build `20905` received Project Owner device acceptance. The public artifact is debug-signed for direct installation; it is not production-signed, an AAB, or Google Play-ready. Historical Android Edition build `20808` remains documented as v2.8.0.
 
 ## Target architecture
 
@@ -89,8 +89,10 @@ Keep web requests same-origin. Preserve the existing bearer token exactly once. 
 - `npx cap add android`: passed.
 - `./gradlew.bat assembleDebug`: passed.
 - Debug APK: `C:\Users\ammar\.gemini\antigravity\scratch\arta-finance-rebuild\android\app\build\outputs\apk\debug\app-debug.apk`.
-- APK metadata: application ID `id.my.artakeuangan.app`, label `Arta`, version `2.8.0`.
-- Connected Android device: none detected; installation and runtime/device visual QA remain unverified.
+- Android application ID `id.my.artakeuangan.app`, label `Arta`, accepted version `2.9.0`, build `20905`.
+- Accepted device evidence: Project Owner approved build `20905` on an actual Android device.
+- Historical Android Edition: version `2.8.0`, build `20808`.
+- Public v2.9.0 APK SHA-256: `09a2a3c388bd2eb43f43f32a4f9577a8b20fae7bf1ab6cdf444b3a6c03fed8f3`.
 
 ## Known limitations
 
